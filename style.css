@@ -77,6 +77,84 @@
     }
 }
 
+/* ---------- Dark Mode: Pill & Tag Overrides ---------- */
+[data-theme="dark"] .pill-red,
+:root:not([data-theme="light"]) .pill-red {
+    background: rgba(220, 38, 38, 0.15);
+    color: #ff6b6b;
+}
+
+[data-theme="dark"] .pill-purple,
+:root:not([data-theme="light"]) .pill-purple {
+    background: rgba(124, 58, 237, 0.15);
+    color: #a78bfa;
+}
+
+[data-theme="dark"] .pill-green,
+:root:not([data-theme="light"]) .pill-green {
+    background: rgba(5, 150, 105, 0.15);
+    color: #6ee7b7;
+}
+
+[data-theme="dark"] .pill-blue,
+:root:not([data-theme="light"]) .pill-blue {
+    background: rgba(0, 113, 227, 0.15);
+    color: #60a5fa;
+}
+
+[data-theme="dark"] .pill-teal,
+:root:not([data-theme="light"]) .pill-teal {
+    background: rgba(8, 145, 178, 0.15);
+    color: #67e8f9;
+}
+
+[data-theme="dark"] .pill-amber,
+:root:not([data-theme="light"]) .pill-amber {
+    background: rgba(217, 119, 6, 0.15);
+    color: #fbbf24;
+}
+
+[data-theme="dark"] .pill-pink,
+:root:not([data-theme="light"]) .pill-pink {
+    background: rgba(219, 39, 119, 0.15);
+    color: #f472b6;
+}
+
+[data-theme="dark"] .hub-card-icon.blue,
+:root:not([data-theme="light"]) .hub-card-icon.blue {
+    background: rgba(10, 132, 255, 0.15);
+}
+
+[data-theme="dark"] .hub-card-icon.purple,
+:root:not([data-theme="light"]) .hub-card-icon.purple {
+    background: rgba(124, 58, 237, 0.15);
+}
+
+[data-theme="dark"] .hub-card-icon.amber,
+:root:not([data-theme="light"]) .hub-card-icon.amber {
+    background: rgba(217, 119, 6, 0.15);
+}
+
+[data-theme="dark"] .hub-card-icon.green,
+:root:not([data-theme="light"]) .hub-card-icon.green {
+    background: rgba(5, 150, 105, 0.15);
+}
+
+[data-theme="dark"] .hub-card-icon.red,
+:root:not([data-theme="light"]) .hub-card-icon.red {
+    background: rgba(220, 38, 38, 0.15);
+}
+
+[data-theme="dark"] .hub-card-icon.pink,
+:root:not([data-theme="light"]) .hub-card-icon.pink {
+    background: rgba(219, 39, 119, 0.15);
+}
+
+[data-theme="dark"] .hub-card-icon.teal,
+:root:not([data-theme="light"]) .hub-card-icon.teal {
+    background: rgba(8, 145, 178, 0.15);
+}
+
 /* ---------- Reset ---------- */
 *,
 *::before,
@@ -900,4 +978,12 @@ footer .copyright {
 /* Hub card hidden state for search */
 .hub-card.search-hidden {
     display: none;
+}
+
+/* ---------- Disclaimer ---------- */
+.disclaimer {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 10px;
+    opacity: 0.7;
 }
