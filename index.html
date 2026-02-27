@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="极映空间 - 全网影视、动漫、漫画、电子书资源导航站，一站直达">
+    <title>极映空间 - 全网影视资源导航</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+</head>
+
+<body>
+    <nav class="nav-bar" id="nav-bar">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <span class="nav-brand-icon">🚀</span>
+                极映空间
+            </a>
+            <a href="index.html" class="nav-link-hub active">首页</a>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
+        </div>
+    </nav>
+
+    <header class="hub-hero">
+        <div class="container">
+            <h1>极映空间</h1>
+            <p class="hub-hero-desc">全网影视 · 动漫 · 漫画 · 电子书资源一站式导航，精选 200+ 优质站点直达入口</p>
+        </div>
+    </header>
+
+    <main class="container">
+                <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="site-search" placeholder="搜索分类或描述…">
+            <div class="search-count" id="search-count"></div>
+        </div>
+
+        <div class="hub-grid">
+
+            <!-- 综合影视 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon blue">🌐</div>
+                    <div>
+                        <div class="hub-card-title">在线影视导航</div>
+                        <div class="hub-card-sub">多种在线影视资源集合</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">提供 80+ 个在线影视网站的导航入口，涵盖电影、电视剧、美剧、高清资源下载等，满足你的全部观影需求。</div>
+                <div class="hub-card-actions">
+                    <a href="yingshi.html" class="btn-primary">📺 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 电视剧 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon teal">📺</div>
+                    <div>
+                        <div class="hub-card-title">电视剧专区</div>
+                        <div class="hub-card-sub">美剧/港剧/日韩剧及字幕组资源</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">精选美剧天堂、TVB港剧网、字幕组等多个电视剧资源网站的导航入口，涵盖美剧、港剧、日韩剧等。</div>
+                <div class="hub-card-actions">
+                    <a href="dianshiju.html" class="btn-primary">📺 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 动漫 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon amber">🎨</div>
+                    <div>
+                        <div class="hub-card-title">动漫网站大全</div>
+                        <div class="hub-card-sub">热门动漫网站集合</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">包含 AGE、Omofun、樱花动漫等 40+ 个动漫网站的导航入口，在线观看与BT下载一站搞定。</div>
+                <div class="hub-card-actions">
+                    <a href="dongman.html" class="btn-primary">🎨 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 漫画 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon pink">📖</div>
+                    <div>
+                        <div class="hub-card-title">漫画网站大全</div>
+                        <div class="hub-card-sub">日漫/韩漫/国漫在线阅读</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">精选拷贝漫画、Mangabz、包子漫画等 26 个漫画网站，涵盖日漫、韩漫、国漫全品类在线阅读入口。</div>
+                <div class="hub-card-actions">
+                    <a href="manhua.html" class="btn-primary">📖 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 电子书 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon green">📚</div>
+                    <div>
+                        <div class="hub-card-title">电子书网站大全</div>
+                        <div class="hub-card-sub">免费电子书搜索与下载</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">汇集 Z-Library、Library Genesis、鸠摩搜书等 21 个电子书网站，涵盖学术、文学、技术类电子书资源。</div>
+                <div class="hub-card-actions">
+                    <a href="dianzishu.html" class="btn-primary">📚 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 应用工具 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon green">📱</div>
+                    <div>
+                        <div class="hub-card-title">TV/电脑/手机应用</div>
+                        <div class="hub-card-sub">多平台影视客户端与播放器</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">提供 TVBox、ZY Player、海阔视界等多平台影视 APP 及播放器下载入口与安装教程。</div>
+                <div class="hub-card-actions">
+                    <a href="app.html" class="btn-primary">📱 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 体育 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon red">⚽</div>
+                    <div>
+                        <div class="hub-card-title">体育直播&录像</div>
+                        <div class="hub-card-sub">足球/篮球赛事直播与回放</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">涵盖88看球、优直播、JRS直播、直播吧等多个体育直播平台，赛事直播与录像回放一网打尽。</div>
+                <div class="hub-card-actions">
+                    <a href="tiyu.html" class="btn-primary">⚽ 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 纪录片 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon purple">🎬</div>
+                    <div>
+                        <div class="hub-card-title">纪录片资源</div>
+                        <div class="hub-card-sub">主流平台与高清纪录片下载</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">汇集爱奇艺、B站、CCTV等主流平台纪录片频道，以及 Docuwiki、MVGroup 等高清纪录片资源。</div>
+                <div class="hub-card-actions">
+                    <a href="jilupian.html" class="btn-primary">🎬 立即访问</a>
+                </div>
+            </div>
+
+            <!-- 字幕 -->
+            <div class="hub-card">
+                <div class="hub-card-header">
+                    <div class="hub-card-icon teal">💬</div>
+                    <div>
+                        <div class="hub-card-title">字幕资源</div>
+                        <div class="hub-card-sub">中英日韩多语种字幕下载</div>
+                    </div>
+                </div>
+                <div class="hub-card-desc">提供射手网、Sub HD、字幕库、Subscene 等多个字幕资源网站，满足各语种字幕下载需求。</div>
+                <div class="hub-card-actions">
+                    <a href="zimu.html" class="btn-primary">💬 立即访问</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info-box">
+            <div class="info-box-title"><span>💡</span> 使用指南</div>
+            <div class="info-item"><span class="info-check">✅</span>点击"立即访问"按钮可直接跳转至对应资源分类页面</div>
+            <div class="info-item"><span class="info-check">✅</span>每个分类页面内含多个网站导航入口，点击即可访问</div>
+            <div class="info-item"><span class="info-check">✅</span>资源仅供个人学习交流使用，请支持正版</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>资源均来源于网络，仅供学习交流使用，如有侵权请联系删除</p>
+            <p class="copyright">&copy; 2026 极映空间 · 持续更新优质资源</p>
+        </div>
+    </footer>
+
+    <button class="back-to-top" id="back-to-top" title="返回顶部">↑</button>
+    <script>
+        const b = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => b.classList.toggle('visible', scrollY > 300), { passive: true });
+        b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        const n = document.getElementById('nav-bar');
+        window.addEventListener('scroll', () => n.classList.toggle('scrolled', scrollY > 10), { passive: true });
+    </script>
+    <script>
+    // Card entrance animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('card-visible'), i * 40);
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.resource-card, .hub-card').forEach(c => observer.observe(c));
+    </script>
+</body>
+
+</html>

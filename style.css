@@ -1,0 +1,903 @@
+/* ============================================
+   极映空间 – Apple-Inspired Clean Theme
+   ============================================ */
+
+/* Font loaded via <link> in HTML for faster rendering */
+
+/* ---------- Design Tokens ---------- */
+:root {
+    --bg: #ffffff;
+    --bg-secondary: #f5f5f7;
+    --bg-card: #ffffff;
+    --bg-card-hover: #fbfbfd;
+    --border: rgba(0, 0, 0, 0.06);
+    --border-hover: rgba(0, 0, 0, 0.1);
+    --nav-bg: rgba(255, 255, 255, 0.72);
+
+    --blue: #0071e3;
+    --blue-hover: #0077ed;
+    --blue-bg: rgba(0, 113, 227, 0.06);
+    --text-primary: #1d1d1f;
+    --text-secondary: #6e6e73;
+    --text-muted: #86868b;
+
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04);
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 6px 30px rgba(0, 0, 0, 0.1);
+
+    --font: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ---------- Dark Mode ---------- */
+[data-theme="dark"] {
+    --bg: #1c1c1e;
+    --bg-secondary: #2c2c2e;
+    --bg-card: #2c2c2e;
+    --bg-card-hover: #3a3a3c;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.15);
+    --nav-bg: rgba(28, 28, 30, 0.85);
+
+    --blue: #0a84ff;
+    --blue-hover: #409cff;
+    --blue-bg: rgba(10, 132, 255, 0.12);
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-muted: #8e8e93;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+    --shadow-card-hover: 0 6px 30px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #1c1c1e;
+        --bg-secondary: #2c2c2e;
+        --bg-card: #2c2c2e;
+        --bg-card-hover: #3a3a3c;
+        --border: rgba(255, 255, 255, 0.08);
+        --border-hover: rgba(255, 255, 255, 0.15);
+        --nav-bg: rgba(28, 28, 30, 0.85);
+
+        --blue: #0a84ff;
+        --blue-hover: #409cff;
+        --blue-bg: rgba(10, 132, 255, 0.12);
+        --text-primary: #f5f5f7;
+        --text-secondary: #a1a1a6;
+        --text-muted: #8e8e93;
+
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.3);
+        --shadow-card-hover: 0 6px 30px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ============================================
+   HUB – Navbar
+   ============================================ */
+.nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-bar.scrolled {
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.04);
+}
+
+.nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 52px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.nav-brand-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--blue);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+
+.nav-link-hub {
+    margin-left: auto;
+    padding: 5px 14px;
+    border-radius: 980px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    transition: all 0.2s;
+}
+
+.nav-link-hub:hover {
+    color: var(--blue);
+}
+
+.nav-link-hub.active {
+    color: var(--blue);
+}
+
+/* ============================================
+   HUB – Hero
+   ============================================ */
+.hub-hero {
+    padding: 80px 0 20px;
+    text-align: center;
+}
+
+.hub-hero h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    line-height: 1.1;
+}
+
+.hub-hero-desc {
+    color: var(--text-secondary);
+    font-size: 1.15rem;
+    font-weight: 400;
+    margin-top: 14px;
+    letter-spacing: -0.01em;
+}
+
+/* ============================================
+   HUB – Card Grid
+   ============================================ */
+.hub-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    padding: 40px 0;
+}
+
+.hub-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    animation: fadeIn 0.6s ease both;
+}
+
+.hub-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-card-hover);
+    transform: scale(1.015);
+}
+
+.hub-card:nth-child(1) {
+    animation-delay: 0.04s;
+}
+
+.hub-card:nth-child(2) {
+    animation-delay: 0.08s;
+}
+
+.hub-card:nth-child(3) {
+    animation-delay: 0.12s;
+}
+
+.hub-card:nth-child(4) {
+    animation-delay: 0.16s;
+}
+
+.hub-card:nth-child(5) {
+    animation-delay: 0.20s;
+}
+
+.hub-card:nth-child(6) {
+    animation-delay: 0.24s;
+}
+
+.hub-card:nth-child(7) {
+    animation-delay: 0.28s;
+}
+
+.hub-card:nth-child(8) {
+    animation-delay: 0.32s;
+}
+
+.hub-card:nth-child(9) {
+    animation-delay: 0.36s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hub-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.hub-card-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+.hub-card-icon.blue {
+    background: #e8f4fd;
+}
+
+.hub-card-icon.purple {
+    background: #f0eaff;
+}
+
+.hub-card-icon.amber {
+    background: #fef3e2;
+}
+
+.hub-card-icon.green {
+    background: #e6f9f0;
+}
+
+.hub-card-icon.red {
+    background: #fde8e8;
+}
+
+.hub-card-icon.pink {
+    background: #fce7f3;
+}
+
+.hub-card-icon.teal {
+    background: #e0f7fa;
+}
+
+.hub-card-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.hub-card-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 1px;
+    letter-spacing: 0;
+}
+
+.hub-card-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 16px;
+}
+
+.hub-card-actions {
+    display: flex;
+}
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 20px;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 980px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    letter-spacing: 0;
+}
+
+.btn-primary:hover {
+    background: var(--blue-hover);
+    transform: scale(1.04);
+}
+
+/* ============================================
+   HUB – Info & Footer
+   ============================================ */
+.info-box {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    padding: 24px 28px;
+    margin-bottom: 48px;
+}
+
+.info-box-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.info-item {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    padding: 4px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.info-check {
+    flex-shrink: 0;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+footer .copyright {
+    margin-top: 4px;
+}
+
+/* ============================================
+   SUB – Navbar
+   ============================================ */
+.sub-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--nav-bg);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border);
+}
+
+.sub-nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    height: 52px;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.sub-nav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+.sub-nav-brand {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-primary);
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+}
+
+.sub-nav-links {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+}
+
+.sub-nav-link {
+    padding: 5px 12px;
+    border-radius: 980px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    transition: all 0.2s;
+}
+
+.sub-nav-link:hover {
+    color: var(--text-primary);
+}
+
+.sub-nav-link.active {
+    color: var(--blue);
+}
+
+/* ============================================
+   SUB – Hero
+   ============================================ */
+.sub-hero {
+    padding: 56px 0 24px;
+    text-align: center;
+}
+
+.sub-hero h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+}
+
+.sub-hero-desc {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-top: 6px;
+}
+
+.sub-hero-desc strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.sub-hero-tags {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 14px;
+    background: var(--blue-bg);
+    border-radius: 980px;
+    font-size: 0.78rem;
+    color: var(--blue);
+    font-weight: 500;
+}
+
+/* ============================================
+   SUB – Shortcut pills
+   ============================================ */
+.shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 20px 0;
+    justify-content: center;
+}
+
+.shortcut-pill {
+    padding: 6px 16px;
+    border-radius: 980px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: all 0.2s;
+    border: 1px solid transparent;
+}
+
+.pill-red {
+    background: #fde8e8;
+    color: #dc2626;
+}
+
+.pill-purple {
+    background: #f0eaff;
+    color: #7c3aed;
+}
+
+.pill-green {
+    background: #e6f9f0;
+    color: #059669;
+}
+
+.pill-blue {
+    background: #e8f4fd;
+    color: #0071e3;
+}
+
+.pill-teal {
+    background: #e0f7fa;
+    color: #0891b2;
+}
+
+.pill-amber {
+    background: #fef3e2;
+    color: #d97706;
+}
+
+.pill-pink {
+    background: #fce7f3;
+    color: #db2777;
+}
+
+.shortcut-pill:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+}
+
+/* ============================================
+   SUB – Section Bar
+   ============================================ */
+.section-bar {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    padding: 20px 0 14px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-bar::before {
+    content: '';
+    width: 3px;
+    height: 20px;
+    border-radius: 2px;
+    background: var(--blue);
+    flex-shrink: 0;
+}
+
+/* ============================================
+   SUB – Resource Card Grid
+   ============================================ */
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    padding-bottom: 20px;
+}
+
+.resource-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+    text-align: center;
+    transition: all 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.resource-card.card-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.resource-card:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-card-hover);
+    transform: scale(1.015);
+}
+
+.resource-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-sm);
+}
+
+.resource-name {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+}
+
+.resource-desc {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    flex: 1;
+}
+
+.resource-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 9px;
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    border-radius: 980px;
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.btn-visit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 9px 0;
+    background: var(--blue);
+    color: #fff;
+    border-radius: 980px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.btn-visit:hover {
+    background: var(--blue-hover);
+    transform: scale(1.02);
+}
+
+/* ============================================
+   SUB – Hot Nav
+   ============================================ */
+.hot-nav {
+    padding: 8px 0 28px;
+}
+
+.hot-nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+/* ============================================
+   SUB – Footer
+   ============================================ */
+.sub-footer {
+    border-top: 1px solid var(--border);
+    padding: 24px 0;
+    text-align: center;
+}
+
+.sub-footer p {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.bookmark-tip {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.bookmark-tip kbd {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: var(--font);
+    font-size: 0.75rem;
+}
+
+/* ============================================
+   Back to Top
+   ============================================ */
+.back-to-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    border-radius: 50%;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.25s;
+    z-index: 99;
+}
+
+.back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    border-color: var(--border-hover);
+    box-shadow: var(--shadow-card);
+    color: var(--blue);
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 900px) {
+    .hub-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hub-hero h1 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .hub-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resource-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hub-hero h1 {
+        font-size: 1.8rem;
+    }
+
+    .sub-hero h1 {
+        font-size: 1.5rem;
+    }
+
+    .hub-card {
+        padding: 20px;
+    }
+
+    .nav-inner,
+    .sub-nav-inner {
+        padding: 0 16px;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+}
+
+/* ---------- Search Bar ---------- */
+.search-wrap {
+    max-width: 480px;
+    margin: 0 auto 24px;
+    position: relative;
+}
+
+.search-wrap input {
+    width: 100%;
+    padding: 12px 18px 12px 44px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg-card);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-family: var(--font);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-wrap input:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px var(--blue-bg);
+}
+
+.search-wrap input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-wrap .search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-count {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+    min-height: 1.2em;
+}
+
+.resource-card.search-hidden {
+    display: none;
+}
+
+.resource-card.search-highlight {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 2px var(--blue-bg);
+}
+
+/* ---------- Dark Mode Toggle ---------- */
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+.theme-toggle:hover {
+    background: var(--bg-secondary);
+    border-color: var(--border-hover);
+    color: var(--text-primary);
+}
+
+/* Hub card hidden state for search */
+.hub-card.search-hidden {
+    display: none;
+}

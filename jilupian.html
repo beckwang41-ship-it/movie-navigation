@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="极映空间 - 纪录片资源导航，高清纪录片在线观看与下载入口">
+    <title>极映空间 - 纪录片资源</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+</head>
+
+<body>
+    <nav class="sub-nav">
+        <div class="sub-nav-inner">
+            <a href="index.html" class="sub-nav-brand">极映空间</a>
+            <div class="sub-nav-links">
+                <a href="index.html" class="sub-nav-link">首页</a>
+                <a href="#mainstream" class="sub-nav-link">主流平台</a>
+                <a href="#hd" class="sub-nav-link">高清资源</a>
+                <a href="#hot" class="sub-nav-link">热门导航</a>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
+        </div>
+    </nav>
+
+    <section class="sub-hero" id="home">
+        <div class="container">
+            <h1>纪录片资源</h1>
+            <p class="sub-hero-desc"><strong>主流平台纪录片频道与高清资源下载导航</strong></p>
+            <p class="sub-hero-desc">精选爱奇艺、B站、CCTV等主流平台纪录片频道，以及 Docuwiki、MVGroup 等国际高清纪录片下载资源。</p>
+            <div class="sub-hero-tags">【高清·正版·专业】</div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="shortcuts">
+            <a href="yingshi.html" class="shortcut-pill pill-red">🌐 在线影视导航</a>
+            <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫网站大全</a>
+            <a href="dianshiju.html" class="shortcut-pill pill-purple">📺 电视剧专区</a>
+        </div>
+
+                <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="site-search" placeholder="搜索站点名称或描述…">
+            <div class="search-count" id="search-count"></div>
+        </div>
+
+        <div class="section-bar" id="mainstream">主流视频平台</div>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <div class="resource-icon">💚</div>
+                <div class="resource-name">爱奇艺纪录片</div>
+                <div class="resource-desc">爱奇艺官方纪录片频道，涵盖社会、自然、历史等</div>
+                <div class="resource-tags"><span class="tag">主流平台</span></div><a href="https://www.iqiyi.com/jilupian/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🟡</div>
+                <div class="resource-name">优酷纪录片</div>
+                <div class="resource-desc">优酷官方纪录片频道，独家内容资源丰富</div>
+                <div class="resource-tags"><span class="tag">主流平台</span></div><a href="https://jilupian.youku.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🔵</div>
+                <div class="resource-name">腾讯纪录片</div>
+                <div class="resource-desc">腾讯视频纪录片频道，高品质制作精选</div>
+                <div class="resource-tags"><span class="tag">主流平台</span></div><a href="https://v.qq.com/doco/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📺</div>
+                <div class="resource-name">B站纪录片</div>
+                <div class="resource-desc">哔哩哔哩纪录片频道，弹幕互动观看体验独特</div>
+                <div class="resource-tags"><span class="tag">弹幕互动</span></div><a
+                    href="https://www.bilibili.com/documentary/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📡</div>
+                <div class="resource-name">CCTV纪录片（免费下载）</div>
+                <div class="resource-desc">央视官方纪录片频道，支持免费下载高清资源</div>
+                <div class="resource-tags"><span class="tag">免费下载</span><span class="tag">官方</span></div><a
+                    href="https://tv.cctv.com/yxg/index.shtml?spm=C28340.P9dhkRStLqPh.EYq0LGFLODJm.68#datacid=jlp"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+        </div>
+
+        <div class="section-bar" id="hd">高清资源</div>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <div class="resource-icon">📚</div>
+                <div class="resource-name">Docuwiki</div>
+                <div class="resource-desc">国际纪录片Wiki站，信息详尽涵盖BBC/Discovery等</div>
+                <div class="resource-tags"><span class="tag">国际资源</span><span class="tag">Wiki</span></div><a
+                    href="https://docuwiki.net/index.php?title=Main_Page" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎞️</div>
+                <div class="resource-name">MVGroup</div>
+                <div class="resource-desc">高清纪录片BT下载社区，资源质量极高</div>
+                <div class="resource-tags"><span class="tag">BT下载</span><span class="tag">高清</span></div><a
+                    href="https://forums.mvgroup.org/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">⛩️</div>
+                <div class="resource-name">诸神字幕组</div>
+                <div class="resource-desc">专注纪录片字幕翻译的优质字幕组</div>
+                <div class="resource-tags"><span class="tag">字幕组</span></div><a href="http://subs.kamigami.org/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏠</div>
+                <div class="resource-name">纪录片之家</div>
+                <div class="resource-desc">国内知名纪录片社区论坛，资源丰富讨论活跃</div>
+                <div class="resource-tags"><span class="tag">社区论坛</span></div><a href="http://www.jlpzj.net/forum.php"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+        </div>
+
+        <div class="section-bar" id="hot">热门导航大全</div>
+        <div class="hot-nav">
+            <div class="hot-nav-pills">
+                <a href="yingshi.html" class="shortcut-pill pill-red">🌐 影视资源在线看</a>
+                <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫新番导航</a>
+                <a href="dianshiju.html" class="shortcut-pill pill-purple">📺 电视剧专区</a>
+                <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
+                <a href="tiyu.html" class="shortcut-pill pill-teal">⚽ 体育直播</a>
+                <a href="zimu.html" class="shortcut-pill pill-blue">💬 字幕资源</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="sub-footer">
+        <div class="bookmark-tip">提示：建议按住 <kbd>Ctrl+D</kbd> 键，将本站加入收藏夹！</div>
+        <p>Copyright &copy; 2026 极映空间</p>
+    </div>
+
+    <button class="back-to-top" id="back-to-top" title="返回顶部">↑</button>
+    <script>
+        const b = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => b.classList.toggle('visible', scrollY > 400), { passive: true });
+        b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+    <script>
+    // Card entrance animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('card-visible'), i * 40);
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.resource-card, .hub-card').forEach(c => observer.observe(c));
+    </script>
+</body>
+
+</html>

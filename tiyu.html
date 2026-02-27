@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="极映空间 - 体育直播导航，足球/篮球赛事直播与录像回放入口">
+    <title>极映空间 - 体育直播</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+</head>
+
+<body>
+    <nav class="sub-nav">
+        <div class="sub-nav-inner">
+            <a href="index.html" class="sub-nav-brand">极映空间</a>
+            <div class="sub-nav-links">
+                <a href="index.html" class="sub-nav-link">首页</a>
+                <a href="#sites" class="sub-nav-link">直播平台</a>
+                <a href="#hot" class="sub-nav-link">热门导航</a>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
+        </div>
+    </nav>
+
+    <section class="sub-hero" id="home">
+        <div class="container">
+            <h1>体育直播&录像</h1>
+            <p class="sub-hero-desc"><strong>足球/篮球等赛事直播与录像回放导航</strong></p>
+            <p class="sub-hero-desc">汇集多个体育直播平台，涵盖足球、篮球、网球等各类赛事的直播与录像回放资源。</p>
+            <div class="sub-hero-tags">【实时·高清·全赛事】</div>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="shortcuts">
+            <a href="yingshi.html" class="shortcut-pill pill-red">🌐 在线影视导航</a>
+            <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫网站大全</a>
+            <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
+        </div>
+
+                <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="site-search" placeholder="搜索站点名称或描述…">
+            <div class="search-count" id="search-count"></div>
+        </div>
+
+        <div class="section-bar" id="sites">体育直播平台</div>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <div class="resource-icon">💰</div>
+                <div class="resource-name">咪咕/懂球帝会员购买</div>
+                <div class="resource-desc">主流体育平台VIP会员低价购买渠道汇总</div>
+                <div class="resource-tags"><span class="tag">会员优惠</span></div><a
+                    href="http://axu.xpsup.cn/category/index.html" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">⚽</div>
+                <div class="resource-name">88看球</div>
+                <div class="resource-desc">综合体育直播平台，覆盖多种赛事实时转播</div>
+                <div class="resource-tags"><span class="tag">综合直播</span></div><a href="http://www.88kq.net/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📺</div>
+                <div class="resource-name">优直播</div>
+                <div class="resource-desc">高清体育赛事直播，画质流畅操作便捷</div>
+                <div class="resource-tags"><span class="tag">高清直播</span></div><a href="https://www.yoozhibo.net/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏀</div>
+                <div class="resource-name">JRS直播</div>
+                <div class="resource-desc">球迷聚集平台，足球篮球赛事实时直播</div>
+                <div class="resource-tags"><span class="tag">球迷社区</span></div><a href="https://www.doozhibo.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📰</div>
+                <div class="resource-name">直播吧</div>
+                <div class="resource-desc">老牌体育直播与资讯平台，赛事信息全面</div>
+                <div class="resource-tags"><span class="tag">老牌平台</span><span class="tag">体育资讯</span></div><a
+                    href="https://www.zhibo8.com/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎬</div>
+                <div class="resource-name">球迷网（录像下载）</div>
+                <div class="resource-desc">赛事录像回放与下载，错过直播也能看</div>
+                <div class="resource-tags"><span class="tag">录像回放</span><span class="tag">下载</span></div><a
+                    href="http://www.qm5.cc/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+        </div>
+
+        <div class="section-bar" id="hot">热门导航大全</div>
+        <div class="hot-nav">
+            <div class="hot-nav-pills">
+                <a href="yingshi.html" class="shortcut-pill pill-red">🌐 影视资源在线看</a>
+                <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫新番导航</a>
+                <a href="dianshiju.html" class="shortcut-pill pill-purple">📺 电视剧专区</a>
+                <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
+                <a href="jilupian.html" class="shortcut-pill pill-pink">📖 纪录片资源</a>
+                <a href="zimu.html" class="shortcut-pill pill-blue">💬 字幕资源</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="sub-footer">
+        <div class="bookmark-tip">提示：建议按住 <kbd>Ctrl+D</kbd> 键，将本站加入收藏夹！</div>
+        <p>Copyright &copy; 2026 极映空间</p>
+    </div>
+
+    <button class="back-to-top" id="back-to-top" title="返回顶部">↑</button>
+    <script>
+        const b = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => b.classList.toggle('visible', scrollY > 400), { passive: true });
+        b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+    <script>
+    // Card entrance animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('card-visible'), i * 40);
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.resource-card, .hub-card').forEach(c => observer.observe(c));
+    </script>
+</body>
+
+</html>

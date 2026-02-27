@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="极映空间 - 80+在线影视网站导航，电影/电视剧/美剧高清资源直达入口">
+    <title>极映空间 - 影视导航大全</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+</head>
+
+<body>
+    <nav class="sub-nav">
+        <div class="sub-nav-inner">
+            <a href="index.html" class="sub-nav-brand">极映空间</a>
+            <div class="sub-nav-links">
+                <a href="index.html" class="sub-nav-link">首页</a>
+                <a href="#intro" class="sub-nav-link">影视导航介绍</a>
+                <a href="#sites" class="sub-nav-link">影视网站官方入口</a>
+                <a href="#hot" class="sub-nav-link">热门导航大全</a>
+            </div>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
+        </div>
+    </nav>
+
+    <section class="sub-hero" id="home">
+        <div class="container">
+            <h1>影视导航大全</h1>
+            <p class="sub-hero-desc"><strong>聚合全球高清影视、热门剧集及资源索引</strong></p>
+            <p class="sub-hero-desc">为您精选电影、电视剧、美剧、日韩剧等优质观影平台，助您告别片荒，极速直达高清官方阅读入口。</p>
+            <div class="sub-hero-tags">【官方·全能·极速】</div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- 快捷入口 -->
+        <div class="shortcuts">
+            <a href="dongman.html" class="shortcut-pill pill-red">🎨 动漫网站大全</a>
+            <a href="dianshiju.html" class="shortcut-pill pill-purple">📺 电视剧专区</a>
+            <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
+            <a href="zimu.html" class="shortcut-pill pill-blue">💬 字幕资源</a>
+            <a href="tiyu.html" class="shortcut-pill pill-teal">⚽ 体育直播</a>
+            <a href="jilupian.html" class="shortcut-pill pill-amber">📖 纪录片资源</a>
+        </div>
+
+        <!-- 介绍 -->
+        <div class="info-box" id="intro">
+            <div class="info-box-title"><span>📋</span> 影视导航介绍</div>
+            <div class="info-item">
+                影视导航大全致力于为广大影迷提供一站式的影视资源指引。我们深度挖掘并整理了海内外知名影视站点，涵盖电影、电视剧、美剧、动漫等全品类内容。无论您是寻找4K高清画质的影音发烧友，还是追求即时更新的热门剧集党，都能在这里通过官方直达入口安全、快速地开启观影之旅。
+            </div>
+        </div>
+
+        <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="site-search" placeholder="搜索站点名称或描述…">
+            <div class="search-count" id="search-count"></div>
+        </div>
+
+        <!-- 影视网站官方入口 -->
+        <div class="section-bar" id="sites">影视网站官方入口</div>
+        <div class="resource-grid">
+            <div class="resource-card">
+                <div class="resource-icon">💿</div>
+                <div class="resource-name">SeedHub</div>
+                <div class="resource-desc">以影视资源聚合与索引为核心，提供多类型内容的获取线索</div>
+                <div class="resource-tags"><span class="tag">影视索引</span><span class="tag">资源导航</span></div><a
+                    href="https://www.seedhub.cc/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎬</div>
+                <div class="resource-name">厂长资源</div>
+                <div class="resource-desc">在影视爱好者中知名度极高，主打电影与电视剧资源整理</div>
+                <div class="resource-tags"><span class="tag">影视资源</span><span class="tag">电影剧集</span></div><a
+                    href="https://www.czzymovie.com/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🖥️</div>
+                <div class="resource-name">奈飞工厂</div>
+                <div class="resource-desc">海外影视内容整理见长，侧重剧集、电影及相关专题内容</div>
+                <div class="resource-tags"><span class="tag">海外影视</span><span class="tag">剧集整理</span></div><a
+                    href="https://www.netflixgc.com/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📦</div>
+                <div class="resource-name">BTNULL</div>
+                <div class="resource-desc">涵盖电影、电视剧、动画等，方便快速获取目标影片线索</div>
+                <div class="resource-tags"><span class="tag">BT资源</span><span class="tag">影视下载</span></div><a
+                    href="https://www.gyg.la/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🤖</div>
+                <div class="resource-name">爱看机器人</div>
+                <div class="resource-desc">主打影视搜索与推荐，聚合不同来源助您拓展片单</div>
+                <div class="resource-tags"><span class="tag">影视搜索</span><span class="tag">智能推荐</span></div><a
+                    href="https://v.ikanbot.com/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎞️</div>
+                <div class="resource-name">555电影</div>
+                <div class="resource-desc">综合型影视站点，内容涵盖电影与电视剧，页面结构直观</div>
+                <div class="resource-tags"><span class="tag">综合影视</span></div><a href="https://www.55dy9.top/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎭</div>
+                <div class="resource-name">低端影视</div>
+                <div class="resource-desc">以内容整合著称，强调观影体验，适合对画质有要求的用户</div>
+                <div class="resource-tags"><span class="tag">高画质</span><span class="tag">内容整合</span></div><a
+                    href="https://ddys.la/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🌍</div>
+                <div class="resource-name">FMHY</div>
+                <div class="resource-desc">综合型资源导航站，影视内容是其重要的资源组成部分</div>
+                <div class="resource-tags"><span class="tag">资源导航</span></div><a href="https://fmhy.net/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏠</div>
+                <div class="resource-name">BT之家 1LOU</div>
+                <div class="resource-desc">经典影视资源站，内容以电影剧集为主，适合BT用户</div>
+                <div class="resource-tags"><span class="tag">BT下载</span><span class="tag">经典资源</span></div><a
+                    href="https://www.1lou.me/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🔧</div>
+                <div class="resource-name">硬核指南</div>
+                <div class="resource-desc">影视与资源获取方法的系统整理，适合深入了解资源逻辑</div>
+                <div class="resource-tags"><span class="tag">资源指南</span></div><a href="https://yinghezhinan.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📡</div>
+                <div class="resource-name">BT影视</div>
+                <div class="resource-desc">以资源聚合为核心，涵盖多类型影片，信息展示分类清晰</div>
+                <div class="resource-tags"><span class="tag">资源聚合</span></div><a href="https://www.btbtla.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🔥</div>
+                <div class="resource-name">看片狂人</div>
+                <div class="resource-desc">较受欢迎的站点，覆盖新片与热门剧集，日常追剧首选</div>
+                <div class="resource-tags"><span class="tag">热门影视</span><span class="tag">追剧首选</span></div><a
+                    href="https://www.kpkr.com/movies" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📺</div>
+                <div class="resource-name">LIBVIO</div>
+                <div class="resource-desc">偏向高清影视内容展示，界面简洁，注重基础观影体验</div>
+                <div class="resource-tags"><span class="tag">高清影视</span></div><a href="https://www.libvio.cc/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏡</div>
+                <div class="resource-name">在线之家</div>
+                <div class="resource-desc">提供电影与电视剧内容整合，更新节奏非常稳定</div>
+                <div class="resource-tags"><span class="tag">稳定更新</span></div><a href="https://www.zxzjys.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎯</div>
+                <div class="resource-name">缘觉影视</div>
+                <div class="resource-desc">定位为综合影视站，覆盖面广，满足各种看片需求</div>
+                <div class="resource-tags"><span class="tag">综合影视</span></div><a href="https://www.yjys.cc.ua/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🐱</div>
+                <div class="resource-name">追影猫</div>
+                <div class="resource-desc">以影视推荐与整理为主，助您通过分类精准寻找影片</div>
+                <div class="resource-tags"><span class="tag">影视推荐</span></div><a href="https://zhuiyingmao10.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🐈</div>
+                <div class="resource-name">网飞猫</div>
+                <div class="resource-desc">侧重于海外影视内容的整合，适合关注全球剧集的用户</div>
+                <div class="resource-tags"><span class="tag">海外影视</span></div><a href="https://www.ncat22.com"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">⚔️</div>
+                <div class="resource-name">修罗影视</div>
+                <div class="resource-desc">综合型平台，内容覆盖电影、电视剧等，资源丰富</div>
+                <div class="resource-tags"><span class="tag">资源丰富</span></div><a href="https://xl01.com.de/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">⛵</div>
+                <div class="resource-name">爱壹帆</div>
+                <div class="resource-desc">以分类清晰和播放稳定著称，是追剧党的常备入口</div>
+                <div class="resource-tags"><span class="tag">播放稳定</span></div><a href="https://www.yfsp.tv/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">✅</div>
+                <div class="resource-name">FreeOK</div>
+                <div class="resource-desc">整合多类型影视资源，方便快速浏览多风格影片内容</div>
+                <div class="resource-tags"><span class="tag">免费资源</span></div><a href="https://www.freeok.my/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🌐</div>
+                <div class="resource-name">欧乐影院</div>
+                <div class="resource-desc">海外华人追剧追番在线观看网站，影视资源全面</div>
+                <div class="resource-tags"><span class="tag">海外华人</span></div><a href="https://olevod.me/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎥</div>
+                <div class="resource-name">泥巴影院</div>
+                <div class="resource-desc">综合影视站点，提供电影、电视剧在线观看服务</div>
+                <div class="resource-tags"><span class="tag">综合影视</span></div><a href="https://www.nbys.tv/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🇨🇳</div>
+                <div class="resource-name">华人OK影院</div>
+                <div class="resource-desc">华语影视资源平台，主打华人观众的追剧需求</div>
+                <div class="resource-tags"><span class="tag">华语影视</span></div><a href="https://www.huarenok.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🪐</div>
+                <div class="resource-name">映像星球</div>
+                <div class="resource-desc">偏向影视内容的策划展示，适合追求氛围感的影迷</div>
+                <div class="resource-tags"><span class="tag">策划展示</span></div><a href="https://www.yxxq8.cc/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📀</div>
+                <div class="resource-name">4KHDR世界</div>
+                <div class="resource-desc">以高规格4K HDR画质内容为特色，视听享受极佳</div>
+                <div class="resource-tags"><span class="tag">4K HDR</span><span class="tag">高画质</span></div><a
+                    href="https://www.4khdr.cn/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🖥️</div>
+                <div class="resource-name">4K在线影视</div>
+                <div class="resource-desc">同样主打高清及4K影片内容，是高画质党的乐园</div>
+                <div class="resource-tags"><span class="tag">4K在线</span></div><a href="https://www.bbibi.cc/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">⚡</div>
+                <div class="resource-name">即看影视</div>
+                <div class="resource-desc">强调极速观影流程，方便用户即时获取最新的内容</div>
+                <div class="resource-tags"><span class="tag">极速观影</span></div><a href="https://www.jktv.app/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🚫</div>
+                <div class="resource-name">No视频</div>
+                <div class="resource-desc">以极简风格著称，专注于内容本身，无多余干扰</div>
+                <div class="resource-tags"><span class="tag">极简风格</span></div><a href="https://www.novipnoad.cc/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏆</div>
+                <div class="resource-name">电影天堂</div>
+                <div class="resource-desc">老牌资源站，内容极广，找寻经典老片与新资源极佳</div>
+                <div class="resource-tags"><span class="tag">经典老牌</span></div><a href="https://dydytt.net/index.htm"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">👀</div>
+                <div class="resource-name">70看看</div>
+                <div class="resource-desc">综合影视站点，更新节奏非常稳定，适合每日使用</div>
+                <div class="resource-tags"><span class="tag">稳定更新</span></div><a href="https://v2.100fyy8.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🌸</div>
+                <div class="resource-name">花姐影视</div>
+                <div class="resource-desc">资源高度整合，分类齐全，提供一站式的观影选择</div>
+                <div class="resource-tags"><span class="tag">一站式</span></div><a href="https://www.lyjxwl.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎬</div>
+                <div class="resource-name">百思派电影网</div>
+                <div class="resource-desc">定位电影内容整理，提供更纯粹的电影资源获取体验</div>
+                <div class="resource-tags"><span class="tag">电影资源</span></div><a href="https://www.bestpipe.cn/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🔥</div>
+                <div class="resource-name">热播之家</div>
+                <div class="resource-desc">侧重于当下最热门的影视内容，追剧节奏不掉队</div>
+                <div class="resource-tags"><span class="tag">热门追剧</span></div><a href="https://www.rebozj.pro/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📡</div>
+                <div class="resource-name">两个BT</div>
+                <div class="resource-desc">侧重于BT资源的整理与搜索，适合传统的资源获取方式</div>
+                <div class="resource-tags"><span class="tag">BT资源</span></div><a href="https://www.bttwo.me/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏭</div>
+                <div class="resource-name">影视工厂</div>
+                <div class="resource-desc">内容覆盖面广，播放极其稳定，是长期追剧的理想选择</div>
+                <div class="resource-tags"><span class="tag">播放稳定</span></div><a href="https://yingshi.shop/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎞️</div>
+                <div class="resource-name">永乐视频</div>
+                <div class="resource-desc">综合型资源站点，类型丰富多样，适合休闲时观赏</div>
+                <div class="resource-tags"><span class="tag">综合影视</span></div><a href="https://www.ylsp.lv/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏃</div>
+                <div class="resource-name">追剧狂人</div>
+                <div class="resource-desc">以剧集更新为核心，提供快速高效的最新剧集入口</div>
+                <div class="resource-tags"><span class="tag">快速追剧</span></div><a href="https://www.zjkrmv.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">👁️</div>
+                <div class="resource-name">注视影视</div>
+                <div class="resource-desc">偏向高质量内容的聚合与展示，挑选过程更具质感</div>
+                <div class="resource-tags"><span class="tag">高质量</span></div><a href="https://gaze.run/" target="_blank"
+                    class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">⏰</div>
+                <div class="resource-name">嘀嗒影视</div>
+                <div class="resource-desc">综合影视平台，涵盖丰富的电影与电视剧资源</div>
+                <div class="resource-tags"><span class="tag">综合影视</span></div><a href="https://www.didahd.pro/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">💚</div>
+                <div class="resource-name">共青春影院</div>
+                <div class="resource-desc">风格轻松、面向大众的影视站点，观影氛围极佳</div>
+                <div class="resource-tags"><span class="tag">轻松观影</span></div><a href="https://gqc.ink/" target="_blank"
+                    class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🌾</div>
+                <div class="resource-name">大米星球</div>
+                <div class="resource-desc">在影迷圈中拥有极高人气，更新快、资源新，追片利器</div>
+                <div class="resource-tags"><span class="tag">高人气</span><span class="tag">追片利器</span></div><a
+                    href="https://www.damifan.life/" target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏛️</div>
+                <div class="resource-name">影视天堂</div>
+                <div class="resource-desc">集电影电视剧为一体的成熟站点，满足海量用户的需求</div>
+                <div class="resource-tags"><span class="tag">成熟站点</span></div><a href="https://www.ysttv.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎦</div>
+                <div class="resource-name">87电影院</div>
+                <div class="resource-desc">以电影内容为主打，结构简洁、易用性极高的站点</div>
+                <div class="resource-tags"><span class="tag">电影主打</span></div><a href="https://m.87kkt.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">💡</div>
+                <div class="resource-name">爱迪影视</div>
+                <div class="resource-desc">综合型平台，更新节奏稳定，提供全网最新的影视资源</div>
+                <div class="resource-tags"><span class="tag">稳定更新</span></div><a href="https://adys.tv/" target="_blank"
+                    class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🇺🇸</div>
+                <div class="resource-name">91美剧网</div>
+                <div class="resource-desc">专注于美剧资源的整理，是美剧发烧友的最佳聚合地</div>
+                <div class="resource-tags"><span class="tag">美剧专区</span></div><a href="https://91mjw.tv/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎨</div>
+                <div class="resource-name">ScreenMusings</div>
+                <div class="resource-desc">专注于影视分析、色彩研究和精品电影镜头的高端站点</div>
+                <div class="resource-tags"><span class="tag">影视分析</span></div><a href="http://screenmusings.org/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📺</div>
+                <div class="resource-name">Tubi</div>
+                <div class="resource-desc">国际化的正版影视平台入口，提供海量正版电影电视剧</div>
+                <div class="resource-tags"><span class="tag">正版影视</span></div><a href="https://gdpr.tubi.tv/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📸</div>
+                <div class="resource-name">ShotDeck</div>
+                <div class="resource-desc">专注于电影画面素材库，是创作者与影视分析者的圣地</div>
+                <div class="resource-tags"><span class="tag">电影素材</span></div><a href="https://shotdeck.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏰</div>
+                <div class="resource-name">多瑙影院</div>
+                <div class="resource-desc">非常老牌的综合站点，资源更新广泛，深受忠实用户信赖</div>
+                <div class="resource-tags"><span class="tag">老牌站点</span></div><a href="https://www.duonaovod.org/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎩</div>
+                <div class="resource-name">电影先生</div>
+                <div class="resource-desc">偏向精品电影的系统整理，是电影爱好者的绝佳伴侣</div>
+                <div class="resource-tags"><span class="tag">精品电影</span></div><a href="https://dyxs39.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🐱</div>
+                <div class="resource-name">影猫の仓库</div>
+                <div class="resource-desc">主打影视资源整合与云端备份，适合深度影迷收藏</div>
+                <div class="resource-tags"><span class="tag">资源整合</span></div><a href="https://ymck.pro/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎭</div>
+                <div class="resource-name">不太灵影视</div>
+                <div class="resource-desc">综合影视平台，内容多方汇总，看片流程极度顺滑</div>
+                <div class="resource-tags"><span class="tag">流畅体验</span></div><a href="https://shop.tvnomi.shop/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">💎</div>
+                <div class="resource-name">HDmoli</div>
+                <div class="resource-desc">主打高清蓝光画质资源，让您足不出户享受家庭影院</div>
+                <div class="resource-tags"><span class="tag">高清蓝光</span></div><a href="https://hdmoli.org/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎪</div>
+                <div class="resource-name">趣映坊影视</div>
+                <div class="resource-desc">注重内容的推介与展示，让观影选择变得更有乐趣</div>
+                <div class="resource-tags"><span class="tag">趣味推荐</span></div><a href="https://www.xxjio.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">▶️</div>
+                <div class="resource-name">耐看点播</div>
+                <div class="resource-desc">以分类清晰和播放高速为特点，是看片一族的福音</div>
+                <div class="resource-tags"><span class="tag">高速播放</span></div><a href="https://nkvod.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🥇</div>
+                <div class="resource-name">金牌影院</div>
+                <div class="resource-desc">金牌综合平台，热门资源更新神速，界面整洁大方</div>
+                <div class="resource-tags"><span class="tag">热门资源</span></div><a href="https://www.hskjjglo.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🥚</div>
+                <div class="resource-name">蛋蛋剧</div>
+                <div class="resource-desc">专注于各种剧集内容的汇聚，支持快速连载追剧</div>
+                <div class="resource-tags"><span class="tag">剧集追更</span></div><a href="https://www.dandanju.vip/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">☁️</div>
+                <div class="resource-name">IFN影视</div>
+                <div class="resource-desc">全方位影视资源平台，更新频率极快，支持在线云播</div>
+                <div class="resource-tags"><span class="tag">云播放</span></div><a href="https://cn.ifn.watch/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🕐</div>
+                <div class="resource-name">5点电影</div>
+                <div class="resource-desc">精选全球各类佳片，是资深电影迷每日必逛的电影基地</div>
+                <div class="resource-tags"><span class="tag">精选佳片</span></div><a href="https://www.5.movie/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">👍</div>
+                <div class="resource-name">好好看影视</div>
+                <div class="resource-desc">主打轻松、健康的观影环境，海量电影任您挑选观看</div>
+                <div class="resource-tags"><span class="tag">轻松观影</span></div><a href="https://103.194.185.51:51123/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🍈</div>
+                <div class="resource-name">西瓜影院</div>
+                <div class="resource-desc">资深且老牌的平台，电影、连续剧样样俱全且完全免费</div>
+                <div class="resource-tags"><span class="tag">免费观看</span></div><a href="https://sszzyy.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🇹🇭</div>
+                <div class="resource-name">泰小圈</div>
+                <div class="resource-desc">专注于泰剧和东南亚热门剧集的整合站点，泰迷必逛</div>
+                <div class="resource-tags"><span class="tag">泰剧专区</span></div><a href="https://txquu.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🇺🇸</div>
+                <div class="resource-name">美剧粉</div>
+                <div class="resource-desc">面向美剧深度爱好者的站点，提供最全的美剧动态入口</div>
+                <div class="resource-tags"><span class="tag">美剧爱好者</span></div><a href="https://www.mjf2020.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🏠</div>
+                <div class="resource-name">老地方影院</div>
+                <div class="resource-desc">主打怀旧经典与热门资源的结合，是影迷常驻的老地方</div>
+                <div class="resource-tags"><span class="tag">怀旧经典</span></div><a href="https://www.laodifang.tv/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎬</div>
+                <div class="resource-name">捷华影视</div>
+                <div class="resource-desc">更新频率稳定，分类明晰，让观影选择变得简单高效</div>
+                <div class="resource-tags"><span class="tag">高效分类</span></div><a href="https://www.jiehua.tv/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🐦</div>
+                <div class="resource-name">布谷TV</div>
+                <div class="resource-desc">致力于多类型影视资源的快速发布，是新片首发的常客</div>
+                <div class="resource-tags"><span class="tag">新片首发</span></div><a href="https://www.bugutv.vip"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📡</div>
+                <div class="resource-name">新视讯影视</div>
+                <div class="resource-desc">综合影视门户，通过海量资源为您呈现精彩纷呈的影像世界</div>
+                <div class="resource-tags"><span class="tag">影视门户</span></div><a href="https://www.sunnafh.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <!-- 用户原有独有站点 -->
+            <div class="resource-card">
+                <div class="resource-icon">✨</div>
+                <div class="resource-name">魔法解析</div>
+                <div class="resource-desc">影视解析与聚合工具，帮助快速定位可用资源</div>
+                <div class="resource-tags"><span class="tag">影视解析</span></div><a href="https://wantwatch.me/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📺</div>
+                <div class="resource-name">泥视频</div>
+                <div class="resource-desc">高质量影视平台，资源丰富，支持多线路切换观看</div>
+                <div class="resource-tags"><span class="tag">多线路</span></div><a href="https://www.nivod.vip/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🔍</div>
+                <div class="resource-name">搜片</div>
+                <div class="resource-desc">影视聚合搜索引擎，一键查询全网电影电视剧资源</div>
+                <div class="resource-tags"><span class="tag">聚合搜索</span></div><a href="http://soupian.pro/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🔎</div>
+                <div class="resource-name">影搜</div>
+                <div class="resource-desc">全网影视资源搜索工具，快速定位影片下载与观看入口</div>
+                <div class="resource-tags"><span class="tag">资源搜索</span></div><a href="https://xn--p3tv7h.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🌌</div>
+                <div class="resource-name">CHAOSPACE</div>
+                <div class="resource-desc">影视资源下载站，提供高清蓝光电影与剧集下载</div>
+                <div class="resource-tags"><span class="tag">资源下载</span></div><a href="https://www.chaospace.cc/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">🎵</div>
+                <div class="resource-name">音范丝</div>
+                <div class="resource-desc">高品质影音资源分享，适合高清影音发烧友</div>
+                <div class="resource-tags"><span class="tag">高品质影音</span></div><a href="https://www.yinfans.me/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">📀</div>
+                <div class="resource-name">4K世界</div>
+                <div class="resource-desc">4K超高清影视资源下载，画质极致体验</div>
+                <div class="resource-tags"><span class="tag">4K资源</span></div><a href="https://www.4ksj.com/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+            <div class="resource-card">
+                <div class="resource-icon">👥</div>
+                <div class="resource-name">人人影视</div>
+                <div class="resource-desc">知名字幕组与影视资源站，经典老牌深受用户信赖</div>
+                <div class="resource-tags"><span class="tag">经典字幕组</span></div><a href="https://www.yysub.cc/"
+                    target="_blank" class="btn-visit">立即访问</a>
+            </div>
+        </div>
+
+        <!-- 热门导航大全 -->
+        <div class="section-bar" id="hot">热门导航大全</div>
+        <div class="hot-nav">
+            <div class="hot-nav-pills">
+                <a href="dongman.html" class="shortcut-pill pill-red">🎨 动漫新番导航</a>
+                <a href="dianshiju.html" class="shortcut-pill pill-purple">📺 电视剧专区</a>
+                <a href="tiyu.html" class="shortcut-pill pill-teal">⚽ 体育直播</a>
+                <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
+                <a href="jilupian.html" class="shortcut-pill pill-amber">📖 纪录片资源</a>
+                <a href="zimu.html" class="shortcut-pill pill-blue">💬 字幕资源</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="sub-footer">
+        <div class="bookmark-tip">提示：建议按住 <kbd>Ctrl+D</kbd> 键，将本站加入收藏夹，方便随时获取最新影视入口！</div>
+        <p>Copyright &copy; 2026 极映空间</p>
+    </div>
+
+    <button class="back-to-top" id="back-to-top" title="返回顶部">↑</button>
+    <script>
+        const b = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => b.classList.toggle('visible', scrollY > 400), { passive: true });
+        b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+
+    <!-- Theme + Search -->
+    <script>
+        (function () {
+            const saved = localStorage.getItem('theme');
+            if (saved) document.documentElement.setAttribute('data-theme', saved);
+        })();
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const isDark = current === 'dark' ||
+                (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            const next = isDark ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const saved = localStorage.getItem('theme');
+            const isDark = saved === 'dark' ||
+                (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            const btn = document.querySelector('.theme-toggle');
+            if (btn) btn.textContent = isDark ? '☀️' : '🌙';
+        });
+        document.addEventListener('DOMContentLoaded', () => {
+            const input = document.getElementById('site-search');
+            if (!input) return;
+            const counter = document.getElementById('search-count');
+            const cards = document.querySelectorAll('.resource-card');
+            const hubCards = document.querySelectorAll('.hub-card');
+            const allCards = cards.length ? cards : hubCards;
+
+            input.addEventListener('input', () => {
+                const q = input.value.trim().toLowerCase();
+                let shown = 0;
+                allCards.forEach(card => {
+                    const text = card.textContent.toLowerCase();
+                    const match = !q || text.includes(q);
+                    card.classList.toggle('search-hidden', !match);
+                    if (match) shown++;
+                });
+                if (counter) {
+                    counter.textContent = q ? `找到 ${shown} 个结果` : '';
+                }
+            });
+        });
+    </script>
+    <script>
+    // Card entrance animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+                setTimeout(() => e.target.classList.add('card-visible'), i * 40);
+                observer.unobserve(e.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.resource-card, .hub-card').forEach(c => observer.observe(c));
+    </script>
+</body>
+
+</html>
