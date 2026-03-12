@@ -261,7 +261,8 @@ function initDailyRankings() {
     const state = {
         tvTab: '综合',
         showTab: '综合',
-        payload: null
+        payload: null,
+        expandedPanels: { tv: false, show: false, maoyan: false }
     };
 
     const formatTodayUpdateLabel = () => {
@@ -272,7 +273,9 @@ function initDailyRankings() {
         return `更新日期：${y}.${m}.${d}`;
     };
 
-    const topN = () => 10;
+    const COLLAPSED_COUNT = 5;
+    const EXPANDED_COUNT = 10;
+    const topN = (panelKey) => state.expandedPanels[panelKey] ? EXPANDED_COUNT : COLLAPSED_COUNT;
 
     const orderCategories = (mapLike) => {
         const keys = Object.keys(mapLike || {});
@@ -357,7 +360,7 @@ function initDailyRankings() {
 
     const renderPanelLoading = (listNode) => {
         listNode.innerHTML = '';
-        for (let i = 0; i < topN(); i++) {
+        for (let i = 0; i < COLLAPSED_COUNT; i++) {
             const row = document.createElement('div');
             row.className = 'daily-rank-mini-item is-skeleton';
             row.innerHTML = '<span class="daily-rank-mini-rank"></span><div class="daily-rank-mini-cover"></div><div class="daily-rank-mini-meta"><div class="daily-rank-mini-name"></div><div class="daily-rank-mini-sub"></div></div><div class="daily-rank-mini-value"></div>';
@@ -373,10 +376,13 @@ function initDailyRankings() {
         listNode.appendChild(empty);
     };
 
-    const renderPanelItems = (listNode, items, mode) => {
-        const rows = Array.isArray(items) ? items.slice(0, topN()) : [];
+    const renderPanelItems = (listNode, items, mode, panelKey) => {
+        const allRows = Array.isArray(items) ? items.slice(0, EXPANDED_COUNT) : [];
+        const limit = topN(panelKey);
+        const rows = allRows.slice(0, limit);
         if (!rows.length) {
             renderPanelEmpty(listNode, '暂无数据');
+            removeExpandBtn(listNode);
             return;
         }
 
@@ -428,6 +434,13 @@ function initDailyRankings() {
             row.appendChild(value);
             listNode.appendChild(row);
         });
+
+        // Render expand/collapse button if there are more items
+        if (allRows.length > COLLAPSED_COUNT) {
+            renderExpandBtn(listNode, panelKey, mode);
+        } else {
+            removeExpandBtn(listNode);
+        }
     };
 
     const readTvItems = () => {
@@ -448,10 +461,41 @@ function initDailyRankings() {
 
     const readMaoyanItems = () => normalizeMaoyanItems((state.payload && state.payload.maoyan) || []);
 
+    const removeExpandBtn = (listNode) => {
+        const panel = listNode.closest('.daily-rank-panel');
+        if (!panel) return;
+        const existing = panel.querySelector('.daily-rank-expand-btn');
+        if (existing) existing.remove();
+    };
+
+    const renderExpandBtn = (listNode, panelKey, mode) => {
+        const panel = listNode.closest('.daily-rank-panel');
+        if (!panel) return;
+
+        let btn = panel.querySelector('.daily-rank-expand-btn');
+        const isExpanded = state.expandedPanels[panelKey];
+
+        if (!btn) {
+            btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'daily-rank-expand-btn';
+            panel.appendChild(btn);
+        }
+
+        btn.textContent = isExpanded ? '收起 ▲' : '查看完整榜单 ▼';
+        btn.onclick = () => {
+            state.expandedPanels[panelKey] = !state.expandedPanels[panelKey];
+            const readFn = panelKey === 'tv' ? readTvItems
+                        : panelKey === 'show' ? readShowItems
+                        : readMaoyanItems;
+            renderPanelItems(listNode, readFn(), mode, panelKey);
+        };
+    };
+
     const renderAll = () => {
-        renderPanelItems(tvListNode, readTvItems(), 'douban');
-        renderPanelItems(showListNode, readShowItems(), 'douban');
-        renderPanelItems(maoyanListNode, readMaoyanItems(), 'maoyan');
+        renderPanelItems(tvListNode, readTvItems(), 'douban', 'tv');
+        renderPanelItems(showListNode, readShowItems(), 'douban', 'show');
+        renderPanelItems(maoyanListNode, readMaoyanItems(), 'maoyan', 'maoyan');
     };
 
     const initTabsByPayload = () => {
@@ -470,13 +514,13 @@ function initDailyRankings() {
 
         buildTabs(tvTabWrap, tvCategories, 'data-tv-tab', state.tvTab, (next) => {
             state.tvTab = next;
-            renderPanelItems(tvListNode, readTvItems(), 'douban');
+            renderPanelItems(tvListNode, readTvItems(), 'douban', 'tv');
         });
         enhanceTabsScroller(tvTabWrap);
 
         buildTabs(showTabWrap, showCategories, 'data-show-tab', state.showTab, (next) => {
             state.showTab = next;
-            renderPanelItems(showListNode, readShowItems(), 'douban');
+            renderPanelItems(showListNode, readShowItems(), 'douban', 'show');
         });
         enhanceTabsScroller(showTabWrap);
     };
