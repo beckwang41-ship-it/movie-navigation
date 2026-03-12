@@ -4,31 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
     <meta name="description" content="极映空间 - 电视剧资源导航，美剧/港剧/日韩剧/字幕组入口大全">
+    <meta name="keywords" content="电视剧在线看,热门电视剧,国产剧,韩剧,日剧,电视剧导航">
     <title>极映空间 - 电视剧专区</title>
+    <link rel="canonical" href="https://jys66.top/dianshiju.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="极映空间 - 电视剧专区">
     <meta property="og:description" content="美剧/港剧/日韩剧及字幕组资源导航。">
     <meta property="og:site_name" content="极映空间">
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <meta property="og:url" content="https://jys66.top/dianshiju.html">
+    <link rel="icon" href="assets/icons/ui-favicon-premium.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "电视剧专区",
+        "description": "热门电视剧在线观看导航",
+        "url": "https://jys66.top/dianshiju.html",
+        "isPartOf": {
+                "@type": "WebSite",
+                "name": "极映空间",
+                "url": "https://jys66.top/"
+        }
+}
+    </script>
 </head>
 
-<body>
+<body data-page="dianshiju">
+    <a href="#main" class="skip-link">跳到主内容</a>
     <nav class="sub-nav">
         <div class="sub-nav-inner">
-            <a href="index.html" class="sub-nav-brand">极映空间</a>
+            <a href="index.html" class="sub-nav-brand"><img class="ui-icon" src="assets/icons/ui-rocket.svg" alt="" aria-hidden="true"> 极映空间</a>
             <div class="sub-nav-links">
                 <a href="index.html" class="sub-nav-link">首页</a>
                 <a href="#online" class="sub-nav-link">在线观看/下载</a>
                 <a href="#sub" class="sub-nav-link">字幕组资源</a>
                 <a href="#hot" class="sub-nav-link">热门导航大全</a>
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式" aria-label="切换深色/浅色模式"><img class="theme-toggle-icon" src="assets/icons/ui-theme-moon.svg" alt="" aria-hidden="true"></button>
         </div>
     </nav>
 
@@ -41,93 +56,95 @@
         </div>
     </section>
 
-    <main class="container">
+    <main class="container" id="main">
         <div class="shortcuts">
-            <a href="yingshi.html" class="shortcut-pill pill-red">🌐 在线影视导航</a>
-            <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫网站大全</a>
-            <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
-            <a href="zimu.html" class="shortcut-pill pill-blue">💬 字幕资源</a>
+            <a href="yingshi.html" class="shortcut-pill pill-red"><img class="ui-icon" src="assets/icons/category-film.svg" alt="" aria-hidden="true"> 在线影视导航</a>
+            <a href="dongman.html" class="shortcut-pill pill-amber"><img class="ui-icon" src="assets/icons/category-sparkles.svg" alt="" aria-hidden="true"> 动漫网站大全</a>
+            <a href="app.html" class="shortcut-pill pill-green"><img class="ui-icon" src="assets/icons/category-smartphone.svg" alt="" aria-hidden="true"> 影视APP下载</a>
+            <a href="zimu.html" class="shortcut-pill pill-blue"><img class="ui-icon" src="assets/icons/category-subtitles.svg" alt="" aria-hidden="true"> 字幕资源</a>
         </div>
 
-                <div class="search-wrap">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="site-search" placeholder="搜索站点名称或描述…">
-            <div class="search-count" id="search-count"></div>
+        <div class="search-wrap" role="search">
+            <span class="search-icon" aria-hidden="true"><img class="ui-icon" src="assets/icons/ui-search.svg" alt="" aria-hidden="true"></span>
+            <input type="search" id="site-search" name="q" autocomplete="off" aria-label="站内搜索" placeholder="搜索站点名称或描述…">
+            <div class="search-count" id="search-count" aria-live="polite" role="status"></div>
         </div>
 
+        <!-- GENERATED:RESOURCE-SECTIONS:START -->
         <div class="section-bar" id="online">在线观看/下载</div>
         <div class="resource-grid">
             <div class="resource-card">
-                <div class="resource-icon">🇺🇸</div>
+                <div class="resource-icon bg-streaming" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/film_projector_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">美剧天堂</div>
                 <div class="resource-desc">最全的美剧资源聚合站，追美剧首选平台</div>
-                <div class="resource-tags"><span class="tag">美剧</span><span class="tag">资源聚合</span></div><a
-                    href="https://www.meijutt.net/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">美剧</span><span class="tag">资源聚合</span></div>
+                <a href="https://www.meijutt.net/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🇭🇰</div>
+                <div class="resource-icon bg-streaming" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/video_camera_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">TVB港剧网</div>
                 <div class="resource-desc">港剧爱好者的天堂，涵盖TVB经典与热门剧集</div>
-                <div class="resource-tags"><span class="tag">港剧</span><span class="tag">TVB</span></div><a
-                    href="https://01tvb.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">港剧</span><span class="tag">TVB</span></div>
+                <a href="https://01tvb.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🎬</div>
+                <div class="resource-icon bg-hot" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/popcorn_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">港剧网</div>
                 <div class="resource-desc">专注港剧资源整理，更新及时分类清晰</div>
-                <div class="resource-tags"><span class="tag">港剧</span></div><a href="https://www.gangjuw.net/index.html"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">港剧</span></div>
+                <a href="https://www.gangjuw.net/index.html" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🌟</div>
+                <div class="resource-icon bg-ai" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/star_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">JOJO</div>
                 <div class="resource-desc">综合电视剧网站，涵盖多国剧集资源</div>
-                <div class="resource-tags"><span class="tag">综合剧集</span></div><a href="https://jiohub.top/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">综合剧集</span></div>
+                <a href="https://jiohub.top/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
         </div>
 
         <div class="section-bar" id="sub">字幕组资源</div>
         <div class="resource-grid">
             <div class="resource-card">
-                <div class="resource-icon">🌊</div>
+                <div class="resource-icon bg-hot" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/popcorn_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">湾湾字幕组</div>
                 <div class="resource-desc">专注翻译海外剧集，字幕质量高口碑好</div>
-                <div class="resource-tags"><span class="tag">字幕组</span><span class="tag">海外剧</span></div><a
-                    href="https://wanwansub.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">字幕组</span><span class="tag">海外剧</span></div>
+                <a href="https://wanwansub.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🔧</div>
+                <div class="resource-icon bg-ai" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/star_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">FIX字幕侠</div>
                 <div class="resource-desc">知名字幕组，覆盖多语种影视字幕翻译</div>
-                <div class="resource-tags"><span class="tag">字幕翻译</span></div><a href="https://www.zimuxia.cn/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">字幕翻译</span></div>
+                <a href="https://www.zimuxia.cn/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🗼</div>
+                <div class="resource-icon bg-hot" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/popcorn_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">东京不够热（日剧）</div>
                 <div class="resource-desc">专注日剧资源与字幕翻译的优质字幕组</div>
-                <div class="resource-tags"><span class="tag">日剧</span><span class="tag">字幕组</span></div><a
-                    href="https://www.tnhzmz.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">日剧</span><span class="tag">字幕组</span></div>
+                <a href="https://www.tnhzmz.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🇰🇷</div>
+                <div class="resource-icon bg-download" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/television_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">韩饭网（韩剧）</div>
                 <div class="resource-desc">韩剧爱好者聚集地，提供最新韩剧资源与字幕</div>
-                <div class="resource-tags"><span class="tag">韩剧</span><span class="tag">字幕</span></div><a
-                    href="https://www.hanfan.cc/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">韩剧</span><span class="tag">字幕</span></div>
+                <a href="https://www.hanfan.cc/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
         </div>
+        <!-- GENERATED:RESOURCE-SECTIONS:END -->
 
         <div class="section-bar" id="hot">热门导航大全</div>
         <div class="hot-nav">
             <div class="hot-nav-pills">
-                <a href="yingshi.html" class="shortcut-pill pill-red">🌐 影视资源在线看</a>
-                <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫新番导航</a>
-                <a href="tiyu.html" class="shortcut-pill pill-teal">⚽ 体育直播</a>
-                <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
-                <a href="jilupian.html" class="shortcut-pill pill-pink">📖 纪录片资源</a>
-                <a href="zimu.html" class="shortcut-pill pill-blue">💬 字幕资源</a>
+                <a href="yingshi.html" class="shortcut-pill pill-red"><img class="ui-icon" src="assets/icons/category-film.svg" alt="" aria-hidden="true"> 影视资源在线看</a>
+                <a href="dongman.html" class="shortcut-pill pill-amber"><img class="ui-icon" src="assets/icons/category-sparkles.svg" alt="" aria-hidden="true"> 动漫新番导航</a>
+                <a href="tiyu.html" class="shortcut-pill pill-teal"><img class="ui-icon" src="assets/icons/category-trophy.svg" alt="" aria-hidden="true"> 体育直播</a>
+                <a href="app.html" class="shortcut-pill pill-green"><img class="ui-icon" src="assets/icons/category-smartphone.svg" alt="" aria-hidden="true"> 影视APP下载</a>
+                <a href="jilupian.html" class="shortcut-pill pill-pink"><img class="ui-icon" src="assets/icons/category-clapper.svg" alt="" aria-hidden="true"> 纪录片资源</a>
+                <a href="zimu.html" class="shortcut-pill pill-blue"><img class="ui-icon" src="assets/icons/category-subtitles.svg" alt="" aria-hidden="true"> 字幕资源</a>
             </div>
         </div>
     </main>
@@ -135,27 +152,12 @@
     <div class="sub-footer">
         <div class="bookmark-tip">提示：建议按住 <kbd>Ctrl+D</kbd> 键，将本站加入收藏夹！</div>
         <p>Copyright &copy; 2026 极映空间</p>
-        <p class="disclaimer">⚠️ 免责声明：本站仅提供导航链接服务，不存储、不制作任何影视资源，所有内容均来自第三方网站。</p>
+        <p class="disclaimer"><img class="ui-icon" src="assets/icons/material/shield.svg" alt="" aria-hidden="true"> 免责声明：本站仅提供导航链接服务，不存储、不制作任何影视资源，所有内容均来自第三方网站。</p>
+        <p class="icp-beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2025107559号</a></p>
     </div>
 
-    <button class="back-to-top" id="back-to-top" title="返回顶部">↑</button>
-    <script>
-        const b = document.getElementById('back-to-top');
-        window.addEventListener('scroll', () => b.classList.toggle('visible', scrollY > 400), { passive: true });
-        b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    </script>
-    <script>
-    // Card entrance animation
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((e, i) => {
-            if (e.isIntersecting) {
-                setTimeout(() => e.target.classList.add('card-visible'), i * 40);
-                observer.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.resource-card, .hub-card').forEach(c => observer.observe(c));
-    </script>
+    <button class="back-to-top" id="back-to-top" title="返回顶部" aria-label="返回顶部" data-show-offset="400">↑</button>
+    <script src="common.js"></script>
 </body>
 
 </html>

@@ -1,0 +1,2017 @@
+{
+  "pages": {
+    "app.html": {
+      "sections": [
+        {
+          "id": "tv",
+          "title": "TV版影视APP",
+          "cards": [
+            {
+              "icon": "📦",
+              "name": "TVBox",
+              "desc": "开源TV端影视聚合播放器，支持自定义源，资源极其丰富",
+              "tags": [
+                "TV端",
+                "开源",
+                "推荐"
+              ],
+              "href": "https://flowus.cn/share/aac6bf05-ae48-411f-a67c-91977658e9af?code=CZ3ECT"
+            },
+            {
+              "icon": "📖",
+              "name": "电视APP安装教程",
+              "desc": "智能电视安装第三方APP的详细图文教程",
+              "tags": [
+                "教程",
+                "TV端"
+              ],
+              "href": "https://www.znds.com/jc/"
+            }
+          ]
+        },
+        {
+          "id": "pc",
+          "title": "电脑端播放器",
+          "cards": [
+            {
+              "icon": "🖥️",
+              "name": "ZY Player",
+              "desc": "开源跨平台电脑端影视播放器，支持自定义资源接口",
+              "tags": [
+                "电脑端",
+                "开源",
+                "推荐"
+              ],
+              "href": "https://www.axutongxue.top/2023/06/blog-post.html"
+            },
+            {
+              "icon": "🎬",
+              "name": "荐片播放器",
+              "desc": "轻量级电脑端影视播放器，操作简单资源丰富",
+              "tags": [
+                "电脑端",
+                "轻量"
+              ],
+              "href": "https://www.jianpian12.com/"
+            }
+          ]
+        },
+        {
+          "id": "android",
+          "title": "安卓手机APP",
+          "cards": [
+            {
+              "icon": "🌊",
+              "name": "海阔视界",
+              "desc": "安卓端最强影视聚合APP，支持规则订阅与自定义源",
+              "tags": [
+                "安卓",
+                "聚合",
+                "推荐"
+              ],
+              "href": "https://flowus.cn/share/107a313d-9396-4ebc-bb2b-6dde2547a460?code=CZ3ECT"
+            },
+            {
+              "icon": "📱",
+              "name": "TVBOX（手机版）",
+              "desc": "TVBox的安卓手机适配版本，同样支持自定义源",
+              "tags": [
+                "安卓",
+                "推荐"
+              ],
+              "href": "https://flowus.cn/share/aac6bf05-ae48-411f-a67c-91977658e9af?code=CZ3ECT"
+            }
+          ]
+        },
+        {
+          "id": "ios",
+          "title": "iOS影视方案",
+          "cards": [
+            {
+              "icon": "🍎",
+              "name": "iOS免费看VIP影视方案",
+              "desc": "iOS平台免费观看VIP影视内容的完整教程与工具",
+              "tags": [
+                "iOS",
+                "免费",
+                "推荐"
+              ],
+              "href": "https://mp.weixin.qq.com/s/fh_tyrGkSEDEELs9HiG19w"
+            },
+            {
+              "icon": "💰",
+              "name": "VIP会员购买（5折起）",
+              "desc": "各大视频平台VIP会员低价购买渠道汇总",
+              "tags": [
+                "VIP会员",
+                "优惠"
+              ],
+              "href": "http://axu.xpsup.cn/category/index.html"
+            }
+          ]
+        }
+      ]
+    },
+    "dianshiju.html": {
+      "sections": [
+        {
+          "id": "online",
+          "title": "在线观看/下载",
+          "cards": [
+            {
+              "icon": "🇺🇸",
+              "name": "美剧天堂",
+              "desc": "最全的美剧资源聚合站，追美剧首选平台",
+              "tags": [
+                "美剧",
+                "资源聚合"
+              ],
+              "href": "https://www.meijutt.net/"
+            },
+            {
+              "icon": "🇭🇰",
+              "name": "TVB港剧网",
+              "desc": "港剧爱好者的天堂，涵盖TVB经典与热门剧集",
+              "tags": [
+                "港剧",
+                "TVB"
+              ],
+              "href": "https://01tvb.com/"
+            },
+            {
+              "icon": "🎬",
+              "name": "港剧网",
+              "desc": "专注港剧资源整理，更新及时分类清晰",
+              "tags": [
+                "港剧"
+              ],
+              "href": "https://www.gangjuw.net/index.html"
+            },
+            {
+              "icon": "🌟",
+              "name": "JOJO",
+              "desc": "综合电视剧网站，涵盖多国剧集资源",
+              "tags": [
+                "综合剧集"
+              ],
+              "href": "https://jiohub.top/"
+            }
+          ]
+        },
+        {
+          "id": "sub",
+          "title": "字幕组资源",
+          "cards": [
+            {
+              "icon": "🌊",
+              "name": "湾湾字幕组",
+              "desc": "专注翻译海外剧集，字幕质量高口碑好",
+              "tags": [
+                "字幕组",
+                "海外剧"
+              ],
+              "href": "https://wanwansub.com/"
+            },
+            {
+              "icon": "🔧",
+              "name": "FIX字幕侠",
+              "desc": "知名字幕组，覆盖多语种影视字幕翻译",
+              "tags": [
+                "字幕翻译"
+              ],
+              "href": "https://www.zimuxia.cn/"
+            },
+            {
+              "icon": "🗼",
+              "name": "东京不够热（日剧）",
+              "desc": "专注日剧资源与字幕翻译的优质字幕组",
+              "tags": [
+                "日剧",
+                "字幕组"
+              ],
+              "href": "https://www.tnhzmz.com/"
+            },
+            {
+              "icon": "🇰🇷",
+              "name": "韩饭网（韩剧）",
+              "desc": "韩剧爱好者聚集地，提供最新韩剧资源与字幕",
+              "tags": [
+                "韩剧",
+                "字幕"
+              ],
+              "href": "https://www.hanfan.cc/"
+            }
+          ]
+        }
+      ]
+    },
+    "dianzishu.html": {
+      "sections": [
+        {
+          "id": "sites",
+          "title": "电子书网站官方入口",
+          "cards": [
+            {
+              "icon": "📚",
+              "name": "Z-Library",
+              "desc": "全球规模最大的数字图书馆之一",
+              "tags": [
+                "数字图书馆",
+                "全球最大"
+              ],
+              "href": "https://zh.z-library.sk/"
+            },
+            {
+              "icon": "📂",
+              "name": "安娜的档案",
+              "desc": "聚合Z-Lib、Library Genesis、Sci-Hub 等数据库",
+              "tags": [
+                "聚合搜索"
+              ],
+              "href": "https://2rdh.com/"
+            },
+            {
+              "icon": "🔓",
+              "name": "Olib 开源图书",
+              "desc": "zlibrary下载工具，免注册无限下载",
+              "tags": [
+                "免注册",
+                "无限下载"
+              ],
+              "href": "https://wwwnav.com/"
+            },
+            {
+              "icon": "🔍",
+              "name": "24h搜书",
+              "desc": "聚合型电子书搜索引擎",
+              "tags": [
+                "搜索引擎"
+              ],
+              "href": "https://24hbook.com/"
+            },
+            {
+              "icon": "🏛️",
+              "name": "Library Genesis",
+              "desc": "全球最大的免费学术资源与电子书下载平台",
+              "tags": [
+                "学术资源",
+                "全球最大"
+              ],
+              "href": "https://libgen.is"
+            },
+            {
+              "icon": "📜",
+              "name": "古登堡计划",
+              "desc": "版权已过期的古典文学名著圣地",
+              "tags": [
+                "古典文学",
+                "公版书"
+              ],
+              "href": "https://www.gutenberg.org/"
+            },
+            {
+              "icon": "📕",
+              "name": "chinatextbook",
+              "desc": "垂直于国内教育教材资源",
+              "tags": [
+                "教材教辅"
+              ],
+              "href": "https://github.com/TapXWorld/ChinaTextbook"
+            },
+            {
+              "icon": "🔎",
+              "name": "鸠摩搜书",
+              "desc": "中文找书效率最高的工具之一",
+              "tags": [
+                "中文搜书",
+                "高效"
+              ],
+              "href": "https://www.jiumodiary.com/"
+            },
+            {
+              "icon": "📖",
+              "name": "saltyleo 的书架",
+              "desc": "优质书籍人工精选分享站",
+              "tags": [
+                "精选分享"
+              ],
+              "href": "https://tstrs.me/"
+            },
+            {
+              "icon": "🐼",
+              "name": "熊猫搜书",
+              "desc": "集成度极高的搜书导航工具",
+              "tags": [
+                "搜书导航"
+              ],
+              "href": "https://xmsoushu.com"
+            },
+            {
+              "icon": "🫛",
+              "name": "苦瓜书盘",
+              "desc": "特别针对 Kindle 阅读器优化",
+              "tags": [
+                "Kindle"
+              ],
+              "href": "https://kgbook.com/"
+            },
+            {
+              "icon": "🚀",
+              "name": "thefuture",
+              "desc": "电子书聚合类站点",
+              "tags": [
+                "聚合站点"
+              ],
+              "href": "https://bks.thefuture.top/"
+            },
+            {
+              "icon": "💾",
+              "name": "小力盘",
+              "desc": "垂直于阿里云/百度网盘的搜索",
+              "tags": [
+                "网盘搜索"
+              ],
+              "href": "https://www.xiaolipan.com/index.html"
+            },
+            {
+              "icon": "🌐",
+              "name": "Liber3",
+              "desc": "基于 IPFS 的去中心化搜书工具",
+              "tags": [
+                "去中心化",
+                "IPFS"
+              ],
+              "href": "https://liber3.eth.limo/"
+            },
+            {
+              "icon": "📗",
+              "name": "manybooks",
+              "desc": "涵盖现代与经典作品的免费库",
+              "tags": [
+                "免费图书"
+              ],
+              "href": "https://manybooks.net"
+            },
+            {
+              "icon": "🏫",
+              "name": "Open Library",
+              "desc": "寻找绝版书籍的数字借阅模式",
+              "tags": [
+                "数字借阅"
+              ],
+              "href": "https://openlibrary.org"
+            },
+            {
+              "icon": "📱",
+              "name": "epubbooks",
+              "desc": "专注于提供高质量无 DRM 电子书",
+              "tags": [
+                "无DRM",
+                "EPUB"
+              ],
+              "href": "https://www.epubbooks.com/"
+            },
+            {
+              "icon": "📘",
+              "name": "SoBooks",
+              "desc": "中文电子书资源站，涵盖小说、历史、心理学等",
+              "tags": [
+                "中文电子书"
+              ],
+              "href": "https://sobooks.cc"
+            },
+            {
+              "icon": "📰",
+              "name": "MagazineLib",
+              "desc": "全球高清英语杂志天堂",
+              "tags": [
+                "英语杂志"
+              ],
+              "href": "https://magazinelib.com/"
+            },
+            {
+              "icon": "👀",
+              "name": "iseeue",
+              "desc": "综合性数字资源与图集发现站",
+              "tags": [
+                "数字资源"
+              ],
+              "href": "https://iseeue.com"
+            },
+            {
+              "icon": "📖",
+              "name": "小故事铺",
+              "desc": "短篇小说、童话与亲子阅读",
+              "tags": [
+                "短篇小说",
+                "亲子阅读"
+              ],
+              "href": "https://storynook.cn/"
+            }
+          ]
+        }
+      ]
+    },
+    "dongman.html": {
+      "sections": [
+        {
+          "id": "sites",
+          "title": "动漫网站官方入口",
+          "cards": [
+            {
+              "icon": "🎬",
+              "name": "Omofun动漫",
+              "desc": "番剧播放与更新速度见长，界面清爽",
+              "tags": [
+                "新番连载"
+              ],
+              "href": "https://omofun01.xyz/"
+            },
+            {
+              "icon": "🌸",
+              "name": "樱花动漫",
+              "desc": "知名度高，涵盖新番连载与经典合集",
+              "tags": [
+                "经典合集",
+                "新番"
+              ],
+              "href": "http://www.88dm.fans/"
+            },
+            {
+              "icon": "📺",
+              "name": "MX动漫",
+              "desc": "主打视频体验，整合大量番外内容",
+              "tags": [
+                "番外内容"
+              ],
+              "href": "https://www.mxdm6.com/"
+            },
+            {
+              "icon": "🎯",
+              "name": "NT动漫",
+              "desc": "专注资源整理，页面结构清晰直观",
+              "tags": [
+                "资源整理"
+              ],
+              "href": "https://www.ntdm8.com/"
+            },
+            {
+              "icon": "🐕",
+              "name": "次元狗动漫",
+              "desc": "二次元爱好者聚集地，细致风格",
+              "tags": [
+                "二次元"
+              ],
+              "href": "https://www.acgndog.com/"
+            },
+            {
+              "icon": "🌺",
+              "name": "动漫花园",
+              "desc": "资源索引与信息展示，资深漫迷首选",
+              "tags": [
+                "资源索引"
+              ],
+              "href": "https://www.dmhy.org/"
+            },
+            {
+              "icon": "🐺",
+              "name": "嗷呜动漫",
+              "desc": "设计简洁，操作逻辑清晰的追番平台",
+              "tags": [
+                "简洁设计"
+              ],
+              "href": "https://www.aowu.tv/"
+            },
+            {
+              "icon": "🐱",
+              "name": "喵物次元",
+              "desc": "年轻化风格，碎片时间休闲观看",
+              "tags": [
+                "休闲观看"
+              ],
+              "href": "https://www.mwcy.net/"
+            },
+            {
+              "icon": "🏘️",
+              "name": "次元小镇",
+              "desc": "社区化风格，强调多维度分类推荐",
+              "tags": [
+                "社区化"
+              ],
+              "href": "https://dimtown.com/"
+            },
+            {
+              "icon": "😅",
+              "name": "囧次元",
+              "desc": "覆盖面广，追更连载动画的常备站",
+              "tags": [
+                "连载追更"
+              ],
+              "href": "https://jocydm.cc/"
+            },
+            {
+              "icon": "🌟",
+              "name": "萌番",
+              "desc": "专注番剧展示，简洁明了查找快速",
+              "tags": [
+                "番剧展示"
+              ],
+              "href": "https://www.moefan.cc/"
+            },
+            {
+              "icon": "🎌",
+              "name": "Tina ACG番剧网",
+              "desc": "面向ACG爱好者，综合型文化站",
+              "tags": [
+                "ACG文化"
+              ],
+              "href": "https://tinaacg.net/"
+            },
+            {
+              "icon": "🍚",
+              "name": "稀饭动漫",
+              "desc": "轻松观看定位，页面简洁直观",
+              "tags": [
+                "轻松观看"
+              ],
+              "href": "https://dm.xifanacg.com/"
+            },
+            {
+              "icon": "🍠",
+              "name": "番薯动漫",
+              "desc": "高效率分类，快速定位经典动画",
+              "tags": [
+                "高效分类"
+              ],
+              "href": "https://www.fsdm02.com/"
+            },
+            {
+              "icon": "🏆",
+              "name": "AGE动漫",
+              "desc": "庞大资源库，系统性补番神器",
+              "tags": [
+                "补番神器"
+              ],
+              "href": "https://www.agedm.org/"
+            },
+            {
+              "icon": "💬",
+              "name": "clicli动漫",
+              "desc": "强调弹幕互动，贴近次元习惯",
+              "tags": [
+                "弹幕互动"
+              ],
+              "href": "https://www.clicli.us/"
+            },
+            {
+              "icon": "🫏",
+              "name": "打驴动漫",
+              "desc": "实用为主，加载迅速，静心看番",
+              "tags": [
+                "快速加载"
+              ],
+              "href": "https://www.dalvdm.cc/"
+            },
+            {
+              "icon": "🐾",
+              "name": "NyaFun动漫",
+              "desc": "轻量化体验，操作简单活泼风格",
+              "tags": [
+                "轻量化"
+              ],
+              "href": "https://www.nyafun.org/"
+            },
+            {
+              "icon": "⛏️",
+              "name": "二矿动漫",
+              "desc": "资源整合核心，快速浏览作品列表",
+              "tags": [
+                "资源整合"
+              ],
+              "href": "https://www.2rk.cc/"
+            },
+            {
+              "icon": "7️⃣",
+              "name": "柒番",
+              "desc": "番剧整理特色，发现新作品首选",
+              "tags": [
+                "发现新作"
+              ],
+              "href": "https://www.qifun.cc/"
+            },
+            {
+              "icon": "💭",
+              "name": "5DM弹幕网",
+              "desc": "强调参与感，热闹的互动式观看",
+              "tags": [
+                "弹幕互动"
+              ],
+              "href": "https://www.5dm.link/"
+            },
+            {
+              "icon": "🏝️",
+              "name": "漫岛动漫",
+              "desc": "综合型站点，适合各层级爱好者",
+              "tags": [
+                "综合动漫"
+              ],
+              "href": "https://www.mengdaow.org/"
+            },
+            {
+              "icon": "🎮",
+              "name": "萌玩ACG",
+              "desc": "泛二次元娱乐平台，整合动漫与ACG文化内容",
+              "tags": [
+                "泛二次元"
+              ],
+              "href": "https://www.mplay47.cc"
+            },
+            {
+              "icon": "🔥",
+              "name": "火狼动漫",
+              "desc": "稳定播放，日常追番的实用之选",
+              "tags": [
+                "稳定播放"
+              ],
+              "href": "https://huolang.vip/"
+            },
+            {
+              "icon": "📺",
+              "name": "E站弹幕网",
+              "desc": "主打弹幕体验，互动式动画平台",
+              "tags": [
+                "弹幕体验"
+              ],
+              "href": "https://www.ezdmw.site/"
+            },
+            {
+              "icon": "🐈",
+              "name": "漫猫动漫",
+              "desc": "简洁界面稳定更新，轻中度用户必备",
+              "tags": [
+                "稳定更新"
+              ],
+              "href": "https://www.comicat.org/"
+            },
+            {
+              "icon": "😄",
+              "name": "哈哩哈哩",
+              "desc": "老牌站点，补番与回顾经典的宝库",
+              "tags": [
+                "经典补番"
+              ],
+              "href": "http://halihali28.com/"
+            },
+            {
+              "icon": "📱",
+              "name": "哔咪动漫",
+              "desc": "界面友好，长期追番的稳定选择",
+              "tags": [
+                "长期追番"
+              ],
+              "href": "https://www.bimiacg.icu/"
+            },
+            {
+              "icon": "🍊",
+              "name": "橘子动漫",
+              "desc": "注重观看体验，简洁轻松追番",
+              "tags": [
+                "轻松追番"
+              ],
+              "href": "https://www.mgnacg.com/"
+            },
+            {
+              "icon": "✨",
+              "name": "C哩动漫",
+              "desc": "轻量化站点，内容集中操作简单",
+              "tags": [
+                "轻量化"
+              ],
+              "href": "https://www.fqdm.cc/"
+            },
+            {
+              "icon": "🐦",
+              "name": "咕咕番",
+              "desc": "列表式浏览，核心番剧整理推荐",
+              "tags": [
+                "番剧推荐"
+              ],
+              "href": "https://www.gugu3.com/"
+            },
+            {
+              "icon": "📊",
+              "name": "Bangumi",
+              "desc": "信息与评分平台，重度漫迷管理必备",
+              "tags": [
+                "评分管理"
+              ],
+              "href": "https://bgm.tv/"
+            },
+            {
+              "icon": "🌀",
+              "name": "ACG里世界",
+              "desc": "文化内容聚合，深度ACG用户浏览",
+              "tags": [
+                "ACG文化"
+              ],
+              "href": "https://acgn.zone"
+            },
+            {
+              "icon": "🔍",
+              "name": "trace.moe",
+              "desc": "截图识别工具，反查动画来源神器",
+              "tags": [
+                "截图识别"
+              ],
+              "href": "https://trace.moe"
+            },
+            {
+              "icon": "🖼️",
+              "name": "SauceNAO",
+              "desc": "以图搜源工具，查找画面出处常用",
+              "tags": [
+                "以图搜源"
+              ],
+              "href": "https://saucenao.com"
+            },
+            {
+              "icon": "🎌",
+              "name": "Animeko",
+              "desc": "资源与信息整合，简洁实用导航",
+              "tags": [
+                "实用导航"
+              ],
+              "href": "https://animeko.org/"
+            },
+            {
+              "icon": "😴",
+              "name": "zzzFun",
+              "desc": "轻松追番体验，更新及时界面友好",
+              "tags": [
+                "轻松追番"
+              ],
+              "href": "https://www.zzzfun.net/"
+            },
+            {
+              "icon": "⚡",
+              "name": "嘶哩嘶哩",
+              "desc": "社区化动漫平台，互动性强，追番体验佳",
+              "tags": [
+                "社区互动"
+              ],
+              "href": "https://www.sssfun.cc/"
+            },
+            {
+              "icon": "🌏",
+              "name": "Anime1",
+              "desc": "国际化动漫资源站，涵盖全球新番与经典",
+              "tags": [
+                "国际新番"
+              ],
+              "href": "https://anime1.cc/"
+            },
+            {
+              "icon": "🍊",
+              "name": "蜜柑计划",
+              "desc": "番剧BT资源聚合站，自动追更利器",
+              "tags": [
+                "BT追更"
+              ],
+              "href": "https://mikanani.me/"
+            },
+            {
+              "icon": "💕",
+              "name": "爱恋动漫",
+              "desc": "老牌BT动漫资源站，资源丰富可靠",
+              "tags": [
+                "BT资源"
+              ],
+              "href": "https://www.kisssub.org/"
+            },
+            {
+              "icon": "🌱",
+              "name": "萌番组",
+              "desc": "高质量字幕组与BT资源分享社区",
+              "tags": [
+                "字幕组"
+              ],
+              "href": "https://bangumi.moe/"
+            }
+          ]
+        }
+      ]
+    },
+    "jilupian.html": {
+      "sections": [
+        {
+          "id": "mainstream",
+          "title": "主流视频平台",
+          "cards": [
+            {
+              "icon": "💚",
+              "name": "爱奇艺纪录片",
+              "desc": "爱奇艺官方纪录片频道，涵盖社会、自然、历史等",
+              "tags": [
+                "主流平台"
+              ],
+              "href": "https://www.iqiyi.com/jilupian/"
+            },
+            {
+              "icon": "🟡",
+              "name": "优酷纪录片",
+              "desc": "优酷官方纪录片频道，独家内容资源丰富",
+              "tags": [
+                "主流平台"
+              ],
+              "href": "https://jilupian.youku.com/"
+            },
+            {
+              "icon": "🔵",
+              "name": "腾讯纪录片",
+              "desc": "腾讯视频纪录片频道，高品质制作精选",
+              "tags": [
+                "主流平台"
+              ],
+              "href": "https://v.qq.com/doco/"
+            },
+            {
+              "icon": "📺",
+              "name": "B站纪录片",
+              "desc": "哔哩哔哩纪录片频道，弹幕互动观看体验独特",
+              "tags": [
+                "弹幕互动"
+              ],
+              "href": "https://www.bilibili.com/documentary/"
+            },
+            {
+              "icon": "📡",
+              "name": "CCTV纪录片（免费下载）",
+              "desc": "央视官方纪录片频道，支持免费下载高清资源",
+              "tags": [
+                "免费下载",
+                "官方"
+              ],
+              "href": "https://tv.cctv.com/yxg/index.shtml?spm=C28340.P9dhkRStLqPh.EYq0LGFLODJm.68#datacid=jlp"
+            }
+          ]
+        },
+        {
+          "id": "hd",
+          "title": "高清资源",
+          "cards": [
+            {
+              "icon": "📚",
+              "name": "Docuwiki",
+              "desc": "国际纪录片Wiki站，信息详尽涵盖BBC/Discovery等",
+              "tags": [
+                "国际资源",
+                "Wiki"
+              ],
+              "href": "https://docuwiki.net/index.php?title=Main_Page"
+            },
+            {
+              "icon": "🎞️",
+              "name": "MVGroup",
+              "desc": "高清纪录片BT下载社区，资源质量极高",
+              "tags": [
+                "BT下载",
+                "高清"
+              ],
+              "href": "https://forums.mvgroup.org/"
+            },
+            {
+              "icon": "⛩️",
+              "name": "诸神字幕组",
+              "desc": "专注纪录片字幕翻译的优质字幕组",
+              "tags": [
+                "字幕组"
+              ],
+              "href": "http://subs.kamigami.org/"
+            },
+            {
+              "icon": "🏠",
+              "name": "纪录片之家",
+              "desc": "国内知名纪录片社区论坛，资源丰富讨论活跃",
+              "tags": [
+                "社区论坛"
+              ],
+              "href": "http://www.jlpzj.net/forum.php"
+            }
+          ]
+        }
+      ]
+    },
+    "manhua.html": {
+      "sections": [
+        {
+          "id": "sites",
+          "title": "漫画网站官方入口",
+          "cards": [
+            {
+              "icon": "📘",
+              "name": "拷贝漫画",
+              "desc": "内容涵盖日漫、国漫、韩漫，题材丰富且加载快",
+              "tags": [
+                "全品类",
+                "加载快"
+              ],
+              "href": "https://www.2025copy.com"
+            },
+            {
+              "icon": "🇰🇷",
+              "name": "Toptoon",
+              "desc": "以韩漫内容见长，主打都市恋爱与稳定更新",
+              "tags": [
+                "韩漫"
+              ],
+              "href": "https://www.toptoon.com"
+            },
+            {
+              "icon": "🇯🇵",
+              "name": "Mangabz",
+              "desc": "老牌日漫资源站，经典作品与长篇连载齐全",
+              "tags": [
+                "日漫",
+                "经典"
+              ],
+              "href": "https://www.mangabz.com/"
+            },
+            {
+              "icon": "🐸",
+              "name": "漫蛙",
+              "desc": "综合型站点，阅读逻辑清晰，题材分布均衡",
+              "tags": [
+                "综合漫画"
+              ],
+              "href": "https://www.mwgu.cc/"
+            },
+            {
+              "icon": "🔵",
+              "name": "G站漫画",
+              "desc": "注重资源整理，分类明确，适合快速筛选",
+              "tags": [
+                "分类清晰"
+              ],
+              "href": "https://m.g-mh.org/"
+            },
+            {
+              "icon": "🧀",
+              "name": "芷士漫画",
+              "desc": "日漫与韩漫资源丰富，页面简洁易用",
+              "tags": [
+                "日漫韩漫"
+              ],
+              "href": "https://www.zhishimanhua.com/"
+            },
+            {
+              "icon": "📱",
+              "name": "KMOX",
+              "desc": "以资源整合为核心，提供直接的列表式浏览",
+              "tags": [
+                "资源整合"
+              ],
+              "href": "https://kxo.moe/"
+            },
+            {
+              "icon": "🥟",
+              "name": "包子漫画",
+              "desc": "热门国漫与日漫连载，分类直观且界面友好",
+              "tags": [
+                "国漫",
+                "日漫"
+              ],
+              "href": "https://cn.baozimhcn.com/"
+            },
+            {
+              "icon": "🗄️",
+              "name": "漫画柜",
+              "desc": "日漫资源积累深厚，适合长篇与完结作品补番",
+              "tags": [
+                "日漫",
+                "长篇连载"
+              ],
+              "href": "https://tw.manhuagui.com/"
+            },
+            {
+              "icon": "🔍",
+              "name": "搜漫",
+              "desc": "主打搜索与索引，查找特定作品作者的辅助神器",
+              "tags": [
+                "搜索工具"
+              ],
+              "href": "https://www.hisoman.com/"
+            },
+            {
+              "icon": "📦",
+              "name": "源仓库",
+              "desc": "偏向内容聚合，集中查找不同资源入口",
+              "tags": [
+                "内容聚合"
+              ],
+              "href": "https://www.yckceo.com/"
+            },
+            {
+              "icon": "🐱",
+              "name": "喵呜漫画",
+              "desc": "漫画资源整合平台，多类型作品在线阅读",
+              "tags": [
+                "漫画整合"
+              ],
+              "href": "https://www.miaowumanhua.com/"
+            },
+            {
+              "icon": "☁️",
+              "name": "云漫",
+              "desc": "云端漫画阅读平台，支持多终端同步",
+              "tags": [
+                "云端阅读"
+              ],
+              "href": "https://www.yunman.cc/"
+            },
+            {
+              "icon": "📖",
+              "name": "如漫画",
+              "desc": "干净的界面展示，适合长时间沉浸式连续阅读",
+              "tags": [
+                "沉浸阅读"
+              ],
+              "href": "https://rumanhua1.com/"
+            },
+            {
+              "icon": "🐕",
+              "name": "漫画狗",
+              "desc": "轻量实用，资源直给，快速浏览目标内容",
+              "tags": [
+                "轻量实用"
+              ],
+              "href": "https://www.manhuagou.net/"
+            },
+            {
+              "icon": "📚",
+              "name": "漫本",
+              "desc": "强调阅读体验，适合移动端长时间追更",
+              "tags": [
+                "移动端"
+              ],
+              "href": "https://www.manben.com/"
+            },
+            {
+              "icon": "🕊️",
+              "name": "漫自由",
+              "desc": "自由浏览不同类型作品，整合式推荐体验",
+              "tags": [
+                "自由浏览"
+              ],
+              "href": "https://mheee.com/"
+            },
+            {
+              "icon": "🌟",
+              "name": "MYCOMIC",
+              "desc": "综合型漫画平台，覆盖品类全，适合长期使用",
+              "tags": [
+                "综合平台"
+              ],
+              "href": "https://mycomic.com/cn"
+            },
+            {
+              "icon": "📱",
+              "name": "Komiic漫画",
+              "desc": "追求清爽排版与舒适排版，阅读流畅度高",
+              "tags": [
+                "清爽排版"
+              ],
+              "href": "https://komiic.com/"
+            },
+            {
+              "icon": "❤️",
+              "name": "爱韩漫",
+              "desc": "专注韩漫内容，题材画风统一，韩漫迷集中地",
+              "tags": [
+                "韩漫专区"
+              ],
+              "href": "https://www.ihanman.com/"
+            },
+            {
+              "icon": "🎨",
+              "name": "YY漫画",
+              "desc": "内容类型丰富多彩，提供多样化的阅读选择",
+              "tags": [
+                "多样化"
+              ],
+              "href": "https://www.yymanhua.com/"
+            },
+            {
+              "icon": "✖️",
+              "name": "XManHua",
+              "desc": "实用型作品展示，快速点击直接开启阅读",
+              "tags": [
+                "快速阅读"
+              ],
+              "href": "https://www.xmanhua.com/"
+            },
+            {
+              "icon": "🇯🇵",
+              "name": "ComicWalker",
+              "desc": "官方正版日漫平台，关注品质与原作动态",
+              "tags": [
+                "正版日漫"
+              ],
+              "href": "https://comic-walker.com/"
+            },
+            {
+              "icon": "🌍",
+              "name": "Day Comics",
+              "desc": "主打海外风格，接触多元化国际漫画色彩",
+              "tags": [
+                "国际漫画"
+              ],
+              "href": "https://daycomics.com/"
+            },
+            {
+              "icon": "🌐",
+              "name": "INKR Comics",
+              "desc": "国际化正版阅读，专业界面涵盖多国作品",
+              "tags": [
+                "正版国际"
+              ],
+              "href": "https://comics.inkr.com/"
+            },
+            {
+              "icon": "📗",
+              "name": "BookWalker",
+              "desc": "知名日系数字平台，关注原版出版内容",
+              "tags": [
+                "日系数字"
+              ],
+              "href": "https://global.bookwalker.jp/"
+            }
+          ]
+        }
+      ]
+    },
+    "tiyu.html": {
+      "sections": [
+        {
+          "id": "sites",
+          "title": "体育直播平台",
+          "cards": [
+            {
+              "icon": "💰",
+              "name": "咪咕/懂球帝会员购买",
+              "desc": "主流体育平台VIP会员低价购买渠道汇总",
+              "tags": [
+                "会员优惠"
+              ],
+              "href": "http://axu.xpsup.cn/category/index.html"
+            },
+            {
+              "icon": "⚽",
+              "name": "88看球",
+              "desc": "综合体育直播平台，覆盖多种赛事实时转播",
+              "tags": [
+                "综合直播"
+              ],
+              "href": "http://www.88kq.net/"
+            },
+            {
+              "icon": "📺",
+              "name": "优直播",
+              "desc": "高清体育赛事直播，画质流畅操作便捷",
+              "tags": [
+                "高清直播"
+              ],
+              "href": "https://www.yoozhibo.net/"
+            },
+            {
+              "icon": "🏀",
+              "name": "JRS直播",
+              "desc": "球迷聚集平台，足球篮球赛事实时直播",
+              "tags": [
+                "球迷社区"
+              ],
+              "href": "https://www.doozhibo.com/"
+            },
+            {
+              "icon": "📰",
+              "name": "直播吧",
+              "desc": "老牌体育直播与资讯平台，赛事信息全面",
+              "tags": [
+                "老牌平台",
+                "体育资讯"
+              ],
+              "href": "https://www.zhibo8.com/"
+            },
+            {
+              "icon": "🎬",
+              "name": "球迷网（录像下载）",
+              "desc": "赛事录像回放与下载，错过直播也能看",
+              "tags": [
+                "录像回放",
+                "下载"
+              ],
+              "href": "http://www.qm5.cc/"
+            }
+          ]
+        }
+      ]
+    },
+    "yingshi.html": {
+      "sections": [
+        {
+          "id": "sites",
+          "title": "影视网站官方入口",
+          "cards": [
+            {
+              "icon": "💿",
+              "name": "SeedHub",
+              "desc": "以影视资源聚合与索引为核心，提供多类型内容的获取线索",
+              "tags": [
+                "影视索引",
+                "资源导航"
+              ],
+              "href": "https://www.seedhub.cc/"
+            },
+            {
+              "icon": "🎬",
+              "name": "厂长资源",
+              "desc": "在影视爱好者中知名度极高，主打电影与电视剧资源整理",
+              "tags": [
+                "影视资源",
+                "电影剧集"
+              ],
+              "href": "https://www.czzymovie.com/"
+            },
+            {
+              "icon": "🖥️",
+              "name": "奈飞工厂",
+              "desc": "海外影视内容整理见长，侧重剧集、电影及相关专题内容",
+              "tags": [
+                "海外影视",
+                "剧集整理"
+              ],
+              "href": "https://www.netflixgc.com/"
+            },
+            {
+              "icon": "📦",
+              "name": "BTNULL",
+              "desc": "涵盖电影、电视剧、动画等，方便快速获取目标影片线索",
+              "tags": [
+                "BT资源",
+                "影视下载"
+              ],
+              "href": "https://www.gyg.la/"
+            },
+            {
+              "icon": "🤖",
+              "name": "爱看机器人",
+              "desc": "主打影视搜索与推荐，聚合不同来源助您拓展片单",
+              "tags": [
+                "影视搜索",
+                "智能推荐"
+              ],
+              "href": "https://v.ikanbot.com/"
+            },
+            {
+              "icon": "🎞️",
+              "name": "555电影",
+              "desc": "综合型影视站点，内容涵盖电影与电视剧，页面结构直观",
+              "tags": [
+                "综合影视"
+              ],
+              "href": "https://www.55dy9.top/"
+            },
+            {
+              "icon": "🎭",
+              "name": "低端影视",
+              "desc": "以内容整合著称，强调观影体验，适合对画质有要求的用户",
+              "tags": [
+                "高画质",
+                "内容整合"
+              ],
+              "href": "https://ddys.la/"
+            },
+            {
+              "icon": "🌍",
+              "name": "FMHY",
+              "desc": "综合型资源导航站，影视内容是其重要的资源组成部分",
+              "tags": [
+                "资源导航"
+              ],
+              "href": "https://fmhy.net/"
+            },
+            {
+              "icon": "🏠",
+              "name": "BT之家 1LOU",
+              "desc": "经典影视资源站，内容以电影剧集为主，适合BT用户",
+              "tags": [
+                "BT下载",
+                "经典资源"
+              ],
+              "href": "https://www.1lou.me/"
+            },
+            {
+              "icon": "🔧",
+              "name": "硬核指南",
+              "desc": "影视与资源获取方法的系统整理，适合深入了解资源逻辑",
+              "tags": [
+                "资源指南"
+              ],
+              "href": "https://yinghezhinan.com/"
+            },
+            {
+              "icon": "📡",
+              "name": "BT影视",
+              "desc": "以资源聚合为核心，涵盖多类型影片，信息展示分类清晰",
+              "tags": [
+                "资源聚合"
+              ],
+              "href": "https://www.btbtla.com/"
+            },
+            {
+              "icon": "🔥",
+              "name": "看片狂人",
+              "desc": "较受欢迎的站点，覆盖新片与热门剧集，日常追剧首选",
+              "tags": [
+                "热门影视",
+                "追剧首选"
+              ],
+              "href": "https://www.kpkr.com/movies"
+            },
+            {
+              "icon": "📺",
+              "name": "LIBVIO",
+              "desc": "偏向高清影视内容展示，界面简洁，注重基础观影体验",
+              "tags": [
+                "高清影视"
+              ],
+              "href": "https://www.libvio.cc/"
+            },
+            {
+              "icon": "🏡",
+              "name": "在线之家",
+              "desc": "提供电影与电视剧内容整合，更新节奏非常稳定",
+              "tags": [
+                "稳定更新"
+              ],
+              "href": "https://www.zxzjys.com/"
+            },
+            {
+              "icon": "🎯",
+              "name": "缘觉影视",
+              "desc": "定位为综合影视站，覆盖面广，满足各种看片需求",
+              "tags": [
+                "综合影视"
+              ],
+              "href": "https://www.yjys.cc.ua/"
+            },
+            {
+              "icon": "🐱",
+              "name": "追影猫",
+              "desc": "以影视推荐与整理为主，助您通过分类精准寻找影片",
+              "tags": [
+                "影视推荐"
+              ],
+              "href": "https://zhuiyingmao10.com/"
+            },
+            {
+              "icon": "🐈",
+              "name": "网飞猫",
+              "desc": "侧重于海外影视内容的整合，适合关注全球剧集的用户",
+              "tags": [
+                "海外影视"
+              ],
+              "href": "https://www.ncat22.com"
+            },
+            {
+              "icon": "⚔️",
+              "name": "修罗影视",
+              "desc": "综合型平台，内容覆盖电影、电视剧等，资源丰富",
+              "tags": [
+                "资源丰富"
+              ],
+              "href": "https://xl01.com.de/"
+            },
+            {
+              "icon": "⛵",
+              "name": "爱壹帆",
+              "desc": "以分类清晰和播放稳定著称，是追剧党的常备入口",
+              "tags": [
+                "播放稳定"
+              ],
+              "href": "https://www.yfsp.tv/"
+            },
+            {
+              "icon": "✅",
+              "name": "FreeOK",
+              "desc": "整合多类型影视资源，方便快速浏览多风格影片内容",
+              "tags": [
+                "免费资源"
+              ],
+              "href": "https://www.freeok.my/"
+            },
+            {
+              "icon": "🌐",
+              "name": "欧乐影院",
+              "desc": "海外华人追剧追番在线观看网站，影视资源全面",
+              "tags": [
+                "海外华人"
+              ],
+              "href": "https://olevod.me/"
+            },
+            {
+              "icon": "🎥",
+              "name": "泥巴影院",
+              "desc": "综合影视站点，提供电影、电视剧在线观看服务",
+              "tags": [
+                "综合影视"
+              ],
+              "href": "https://www.nbys.tv/"
+            },
+            {
+              "icon": "🇨🇳",
+              "name": "华人OK影院",
+              "desc": "华语影视资源平台，主打华人观众的追剧需求",
+              "tags": [
+                "华语影视"
+              ],
+              "href": "https://www.huarenok.com/"
+            },
+            {
+              "icon": "🪐",
+              "name": "映像星球",
+              "desc": "偏向影视内容的策划展示，适合追求氛围感的影迷",
+              "tags": [
+                "策划展示"
+              ],
+              "href": "https://www.yxxq8.cc/"
+            },
+            {
+              "icon": "📀",
+              "name": "4KHDR世界",
+              "desc": "以高规格4K HDR画质内容为特色，视听享受极佳",
+              "tags": [
+                "4K HDR",
+                "高画质"
+              ],
+              "href": "https://www.4khdr.cn/"
+            },
+            {
+              "icon": "🖥️",
+              "name": "4K在线影视",
+              "desc": "同样主打高清及4K影片内容，是高画质党的乐园",
+              "tags": [
+                "4K在线"
+              ],
+              "href": "https://www.bbibi.cc/"
+            },
+            {
+              "icon": "⚡",
+              "name": "即看影视",
+              "desc": "强调极速观影流程，方便用户即时获取最新的内容",
+              "tags": [
+                "极速观影"
+              ],
+              "href": "https://www.jktv.app/"
+            },
+            {
+              "icon": "🚫",
+              "name": "No视频",
+              "desc": "以极简风格著称，专注于内容本身，无多余干扰",
+              "tags": [
+                "极简风格"
+              ],
+              "href": "https://www.novipnoad.cc/"
+            },
+            {
+              "icon": "🏆",
+              "name": "电影天堂",
+              "desc": "老牌资源站，内容极广，找寻经典老片与新资源极佳",
+              "tags": [
+                "经典老牌"
+              ],
+              "href": "https://dydytt.net/index.htm"
+            },
+            {
+              "icon": "👀",
+              "name": "70看看",
+              "desc": "综合影视站点，更新节奏非常稳定，适合每日使用",
+              "tags": [
+                "稳定更新"
+              ],
+              "href": "https://v2.100fyy8.com/"
+            },
+            {
+              "icon": "🌸",
+              "name": "花姐影视",
+              "desc": "资源高度整合，分类齐全，提供一站式的观影选择",
+              "tags": [
+                "一站式"
+              ],
+              "href": "https://www.lyjxwl.com/"
+            },
+            {
+              "icon": "🎬",
+              "name": "百思派电影网",
+              "desc": "定位电影内容整理，提供更纯粹的电影资源获取体验",
+              "tags": [
+                "电影资源"
+              ],
+              "href": "https://www.bestpipe.cn/"
+            },
+            {
+              "icon": "🔥",
+              "name": "热播之家",
+              "desc": "侧重于当下最热门的影视内容，追剧节奏不掉队",
+              "tags": [
+                "热门追剧"
+              ],
+              "href": "https://www.rebozj.pro/"
+            },
+            {
+              "icon": "📡",
+              "name": "两个BT",
+              "desc": "侧重于BT资源的整理与搜索，适合传统的资源获取方式",
+              "tags": [
+                "BT资源"
+              ],
+              "href": "https://www.bttwo.me/"
+            },
+            {
+              "icon": "🏭",
+              "name": "影视工厂",
+              "desc": "内容覆盖面广，播放极其稳定，是长期追剧的理想选择",
+              "tags": [
+                "播放稳定"
+              ],
+              "href": "https://yingshi.shop/"
+            },
+            {
+              "icon": "🎞️",
+              "name": "永乐视频",
+              "desc": "综合型资源站点，类型丰富多样，适合休闲时观赏",
+              "tags": [
+                "综合影视"
+              ],
+              "href": "https://www.ylsp.lv/"
+            },
+            {
+              "icon": "🏃",
+              "name": "追剧狂人",
+              "desc": "以剧集更新为核心，提供快速高效的最新剧集入口",
+              "tags": [
+                "快速追剧"
+              ],
+              "href": "https://www.zjkrmv.com/"
+            },
+            {
+              "icon": "👁️",
+              "name": "注视影视",
+              "desc": "偏向高质量内容的聚合与展示，挑选过程更具质感",
+              "tags": [
+                "高质量"
+              ],
+              "href": "https://gaze.run/"
+            },
+            {
+              "icon": "⏰",
+              "name": "嘀嗒影视",
+              "desc": "综合影视平台，涵盖丰富的电影与电视剧资源",
+              "tags": [
+                "综合影视"
+              ],
+              "href": "https://www.didahd.pro/"
+            },
+            {
+              "icon": "💚",
+              "name": "共青春影院",
+              "desc": "风格轻松、面向大众的影视站点，观影氛围极佳",
+              "tags": [
+                "轻松观影"
+              ],
+              "href": "https://gqc.ink/"
+            },
+            {
+              "icon": "🌾",
+              "name": "大米星球",
+              "desc": "在影迷圈中拥有极高人气，更新快、资源新，追片利器",
+              "tags": [
+                "高人气",
+                "追片利器"
+              ],
+              "href": "https://www.damifan.life/"
+            },
+            {
+              "icon": "🏛️",
+              "name": "影视天堂",
+              "desc": "集电影电视剧为一体的成熟站点，满足海量用户的需求",
+              "tags": [
+                "成熟站点"
+              ],
+              "href": "https://www.ysttv.com/"
+            },
+            {
+              "icon": "🎦",
+              "name": "87电影院",
+              "desc": "以电影内容为主打，结构简洁、易用性极高的站点",
+              "tags": [
+                "电影主打"
+              ],
+              "href": "https://m.87kkt.com/"
+            },
+            {
+              "icon": "💡",
+              "name": "爱迪影视",
+              "desc": "综合型平台，更新节奏稳定，提供全网最新的影视资源",
+              "tags": [
+                "稳定更新"
+              ],
+              "href": "https://adys.tv/"
+            },
+            {
+              "icon": "🇺🇸",
+              "name": "91美剧网",
+              "desc": "专注于美剧资源的整理，是美剧发烧友的最佳聚合地",
+              "tags": [
+                "美剧专区"
+              ],
+              "href": "https://91mjw.tv/"
+            },
+            {
+              "icon": "🎨",
+              "name": "ScreenMusings",
+              "desc": "专注于影视分析、色彩研究和精品电影镜头的高端站点",
+              "tags": [
+                "影视分析"
+              ],
+              "href": "http://screenmusings.org/"
+            },
+            {
+              "icon": "📺",
+              "name": "Tubi",
+              "desc": "国际化的正版影视平台入口，提供海量正版电影电视剧",
+              "tags": [
+                "正版影视"
+              ],
+              "href": "https://gdpr.tubi.tv/"
+            },
+            {
+              "icon": "📸",
+              "name": "ShotDeck",
+              "desc": "专注于电影画面素材库，是创作者与影视分析者的圣地",
+              "tags": [
+                "电影素材"
+              ],
+              "href": "https://shotdeck.com/"
+            },
+            {
+              "icon": "🏰",
+              "name": "多瑙影院",
+              "desc": "非常老牌的综合站点，资源更新广泛，深受忠实用户信赖",
+              "tags": [
+                "老牌站点"
+              ],
+              "href": "https://www.duonaovod.org/"
+            },
+            {
+              "icon": "🎩",
+              "name": "电影先生",
+              "desc": "偏向精品电影的系统整理，是电影爱好者的绝佳伴侣",
+              "tags": [
+                "精品电影"
+              ],
+              "href": "https://dyxs39.com/"
+            },
+            {
+              "icon": "🐱",
+              "name": "影猫の仓库",
+              "desc": "主打影视资源整合与云端备份，适合深度影迷收藏",
+              "tags": [
+                "资源整合"
+              ],
+              "href": "https://ymck.pro/"
+            },
+            {
+              "icon": "🎭",
+              "name": "不太灵影视",
+              "desc": "综合影视平台，内容多方汇总，看片流程极度顺滑",
+              "tags": [
+                "流畅体验"
+              ],
+              "href": "https://shop.tvnomi.shop/"
+            },
+            {
+              "icon": "💎",
+              "name": "HDmoli",
+              "desc": "主打高清蓝光画质资源，让您足不出户享受家庭影院",
+              "tags": [
+                "高清蓝光"
+              ],
+              "href": "https://hdmoli.org/"
+            },
+            {
+              "icon": "🎪",
+              "name": "趣映坊影视",
+              "desc": "注重内容的推介与展示，让观影选择变得更有乐趣",
+              "tags": [
+                "趣味推荐"
+              ],
+              "href": "https://www.xxjio.com/"
+            },
+            {
+              "icon": "▶️",
+              "name": "耐看点播",
+              "desc": "以分类清晰和播放高速为特点，是看片一族的福音",
+              "tags": [
+                "高速播放"
+              ],
+              "href": "https://nkvod.com/"
+            },
+            {
+              "icon": "🥇",
+              "name": "金牌影院",
+              "desc": "金牌综合平台，热门资源更新神速，界面整洁大方",
+              "tags": [
+                "热门资源"
+              ],
+              "href": "https://www.hskjjglo.com/"
+            },
+            {
+              "icon": "🥚",
+              "name": "蛋蛋剧",
+              "desc": "专注于各种剧集内容的汇聚，支持快速连载追剧",
+              "tags": [
+                "剧集追更"
+              ],
+              "href": "https://www.dandanju.vip/"
+            },
+            {
+              "icon": "☁️",
+              "name": "IFN影视",
+              "desc": "全方位影视资源平台，更新频率极快，支持在线云播",
+              "tags": [
+                "云播放"
+              ],
+              "href": "https://cn.ifn.watch/"
+            },
+            {
+              "icon": "🕐",
+              "name": "5点电影",
+              "desc": "精选全球各类佳片，是资深电影迷每日必逛的电影基地",
+              "tags": [
+                "精选佳片"
+              ],
+              "href": "https://www.5.movie/"
+            },
+            {
+              "icon": "👍",
+              "name": "好好看影视",
+              "desc": "主打轻松、健康的观影环境，海量电影任您挑选观看",
+              "tags": [
+                "轻松观影"
+              ],
+              "href": "https://103.194.185.51:51123/"
+            },
+            {
+              "icon": "🍈",
+              "name": "西瓜影院",
+              "desc": "资深且老牌的平台，电影、连续剧样样俱全且完全免费",
+              "tags": [
+                "免费观看"
+              ],
+              "href": "https://sszzyy.com/"
+            },
+            {
+              "icon": "🇹🇭",
+              "name": "泰小圈",
+              "desc": "专注于泰剧和东南亚热门剧集的整合站点，泰迷必逛",
+              "tags": [
+                "泰剧专区"
+              ],
+              "href": "https://txquu.com/"
+            },
+            {
+              "icon": "🇺🇸",
+              "name": "美剧粉",
+              "desc": "面向美剧深度爱好者的站点，提供最全的美剧动态入口",
+              "tags": [
+                "美剧爱好者"
+              ],
+              "href": "https://www.mjf2020.com/"
+            },
+            {
+              "icon": "🏠",
+              "name": "老地方影院",
+              "desc": "主打怀旧经典与热门资源的结合，是影迷常驻的老地方",
+              "tags": [
+                "怀旧经典"
+              ],
+              "href": "https://www.laodifang.tv/"
+            },
+            {
+              "icon": "🎬",
+              "name": "捷华影视",
+              "desc": "更新频率稳定，分类明晰，让观影选择变得简单高效",
+              "tags": [
+                "高效分类"
+              ],
+              "href": "https://www.jiehua.tv/"
+            },
+            {
+              "icon": "🐦",
+              "name": "布谷TV",
+              "desc": "致力于多类型影视资源的快速发布，是新片首发的常客",
+              "tags": [
+                "新片首发"
+              ],
+              "href": "https://www.bugutv.vip"
+            },
+            {
+              "icon": "📡",
+              "name": "新视讯影视",
+              "desc": "综合影视门户，通过海量资源为您呈现精彩纷呈的影像世界",
+              "tags": [
+                "影视门户"
+              ],
+              "href": "https://www.sunnafh.com/"
+            },
+            {
+              "icon": "✨",
+              "name": "魔法解析",
+              "desc": "影视解析与聚合工具，帮助快速定位可用资源",
+              "tags": [
+                "影视解析"
+              ],
+              "href": "https://wantwatch.me/"
+            },
+            {
+              "icon": "📺",
+              "name": "泥视频",
+              "desc": "高质量影视平台，资源丰富，支持多线路切换观看",
+              "tags": [
+                "多线路"
+              ],
+              "href": "https://www.nivod.vip/"
+            },
+            {
+              "icon": "🔍",
+              "name": "搜片",
+              "desc": "影视聚合搜索引擎，一键查询全网电影电视剧资源",
+              "tags": [
+                "聚合搜索"
+              ],
+              "href": "http://soupian.pro/"
+            },
+            {
+              "icon": "🔎",
+              "name": "影搜",
+              "desc": "全网影视资源搜索工具，快速定位影片下载与观看入口",
+              "tags": [
+                "资源搜索"
+              ],
+              "href": "https://xn--p3tv7h.com/"
+            },
+            {
+              "icon": "🌌",
+              "name": "CHAOSPACE",
+              "desc": "影视资源下载站，提供高清蓝光电影与剧集下载",
+              "tags": [
+                "资源下载"
+              ],
+              "href": "https://www.chaospace.cc/"
+            },
+            {
+              "icon": "🎵",
+              "name": "音范丝",
+              "desc": "高品质影音资源分享，适合高清影音发烧友",
+              "tags": [
+                "高品质影音"
+              ],
+              "href": "https://www.yinfans.me/"
+            },
+            {
+              "icon": "📀",
+              "name": "4K世界",
+              "desc": "4K超高清影视资源下载，画质极致体验",
+              "tags": [
+                "4K资源"
+              ],
+              "href": "https://www.4ksj.com/"
+            },
+            {
+              "icon": "👥",
+              "name": "人人影视",
+              "desc": "知名字幕组与影视资源站，经典老牌深受用户信赖",
+              "tags": [
+                "经典字幕组"
+              ],
+              "href": "https://www.yysub.cc/"
+            }
+          ]
+        }
+      ]
+    },
+    "zimu.html": {
+      "sections": [
+        {
+          "id": "sites",
+          "title": "字幕下载网站",
+          "cards": [
+            {
+              "icon": "🌍",
+              "name": "OpenSubtitles",
+              "desc": "全球最大的字幕数据库，支持数十种语言的字幕下载",
+              "tags": [
+                "全球最大",
+                "多语种"
+              ],
+              "href": "https://www.opensubtitles.org/"
+            },
+            {
+              "icon": "🎬",
+              "name": "字幕组",
+              "desc": "国内知名字幕组社区，中文字幕质量极高",
+              "tags": [
+                "中文字幕",
+                "字幕组"
+              ],
+              "href": "https://www.zimuxia.cn/"
+            },
+            {
+              "icon": "🔤",
+              "name": "SubHD",
+              "desc": "高质量字幕分享平台，支持中英日韩等多语种",
+              "tags": [
+                "高质量"
+              ],
+              "href": "https://subhd.tv/"
+            },
+            {
+              "icon": "📝",
+              "name": "射手网(伪)",
+              "desc": "致敬经典射手网，提供海量中文字幕下载",
+              "tags": [
+                "中文字幕"
+              ],
+              "href": "https://assrt.net/"
+            },
+            {
+              "icon": "🔍",
+              "name": "Subscene",
+              "desc": "国际知名字幕站，多语种字幕资源丰富",
+              "tags": [
+                "国际字幕"
+              ],
+              "href": "https://subscene.com/"
+            },
+            {
+              "icon": "🅰️",
+              "name": "A4K字幕",
+              "desc": "专注4K影视字幕，高清画质搭配精准字幕",
+              "tags": [
+                "4K字幕"
+              ],
+              "href": "https://www.a4k.net/"
+            },
+            {
+              "icon": "👥",
+              "name": "人人影视字幕",
+              "desc": "知名字幕组出品，美剧英剧日韩剧字幕翻译质量一流",
+              "tags": [
+                "字幕组",
+                "高质量翻译"
+              ],
+              "href": "https://www.yysub.cc/"
+            },
+            {
+              "icon": "🇯🇵",
+              "name": "Kitsunekko",
+              "desc": "专注日语字幕的下载站，日语学习者与动漫迷必备",
+              "tags": [
+                "日语字幕"
+              ],
+              "href": "https://kitsunekko.net/"
+            },
+            {
+              "icon": "📖",
+              "name": "字幕翻译",
+              "desc": "字幕翻译工具与资源整合，支持多语种互译",
+              "tags": [
+                "翻译工具"
+              ],
+              "href": "https://www.subtitlecat.com/"
+            },
+            {
+              "icon": "⬇️",
+              "name": "Podnapisi",
+              "desc": "斯洛文尼亚老牌字幕站，覆盖欧洲多国语言字幕",
+              "tags": [
+                "欧洲语言"
+              ],
+              "href": "https://www.podnapisi.net/"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

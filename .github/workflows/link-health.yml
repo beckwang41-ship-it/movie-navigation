@@ -1,0 +1,33 @@
+name: Link Health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 9 * * 1"
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Check external links
+        run: |
+          mkdir -p reports
+          python3 scripts/check_links.py --external --workers 20 --timeout 12 --retries 2 --report reports/link-health.json --human-report reports/link-health.md
+
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-health-report
+          path: |
+            reports/link-health.json
+            reports/link-health.md

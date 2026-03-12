@@ -4,30 +4,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1c1c1e" media="(prefers-color-scheme: dark)">
     <meta name="description" content="极映空间 - 字幕资源导航，中英日韩多语种字幕下载站汇总">
+    <meta name="keywords" content="字幕下载,中英字幕,字幕资源,射手网,字幕库">
     <title>极映空间 - 字幕资源</title>
+    <link rel="canonical" href="https://jys66.top/zimu.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="极映空间 - 字幕资源导航">
     <meta property="og:description" content="中英日韩多语种字幕下载站汇总。">
     <meta property="og:site_name" content="极映空间">
-    <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚀</text></svg>">
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+    <meta property="og:url" content="https://jys66.top/zimu.html">
+    <link rel="icon" href="assets/icons/ui-favicon-premium.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "字幕资源",
+        "description": "中英日韩多语种字幕下载网站导航",
+        "url": "https://jys66.top/zimu.html",
+        "isPartOf": {
+                "@type": "WebSite",
+                "name": "极映空间",
+                "url": "https://jys66.top/"
+        }
+}
+    </script>
 </head>
 
-<body>
+<body data-page="zimu">
+    <a href="#main" class="skip-link">跳到主内容</a>
     <nav class="sub-nav">
         <div class="sub-nav-inner">
-            <a href="index.html" class="sub-nav-brand">极映空间</a>
+            <a href="index.html" class="sub-nav-brand"><img class="ui-icon" src="assets/icons/ui-rocket.svg" alt="" aria-hidden="true"> 极映空间</a>
             <div class="sub-nav-links">
                 <a href="index.html" class="sub-nav-link">首页</a>
                 <a href="#sites" class="sub-nav-link">字幕网站</a>
                 <a href="#hot" class="sub-nav-link">热门导航</a>
             </div>
-            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式">🌙</button>
+            <button class="theme-toggle" onclick="toggleTheme()" title="切换深色/浅色模式" aria-label="切换深色/浅色模式"><img class="theme-toggle-icon" src="assets/icons/ui-theme-moon.svg" alt="" aria-hidden="true"></button>
         </div>
     </nav>
 
@@ -40,102 +55,102 @@
         </div>
     </section>
 
-    <main class="container">
+    <main class="container" id="main">
         <div class="shortcuts">
-            <a href="yingshi.html" class="shortcut-pill pill-red">🌐 在线影视导航</a>
-            <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫网站大全</a>
-            <a href="dianshiju.html" class="shortcut-pill pill-purple">📺 电视剧专区</a>
+            <a href="yingshi.html" class="shortcut-pill pill-red"><img class="ui-icon" src="assets/icons/category-film.svg" alt="" aria-hidden="true"> 在线影视导航</a>
+            <a href="dongman.html" class="shortcut-pill pill-amber"><img class="ui-icon" src="assets/icons/category-sparkles.svg" alt="" aria-hidden="true"> 动漫网站大全</a>
         </div>
 
-        <div class="search-wrap">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="site-search" placeholder="搜索站点名称或描述…">
-            <div class="search-count" id="search-count"></div>
+        <div class="search-wrap" role="search">
+            <span class="search-icon" aria-hidden="true"><img class="ui-icon" src="assets/icons/ui-search.svg" alt="" aria-hidden="true"></span>
+            <input type="search" id="site-search" name="q" autocomplete="off" aria-label="站内搜索" placeholder="搜索站点名称或描述…">
+            <div class="search-count" id="search-count" aria-live="polite" role="status"></div>
         </div>
 
+        <!-- GENERATED:RESOURCE-SECTIONS:START -->
         <div class="section-bar" id="sites">字幕下载网站</div>
         <div class="resource-grid">
             <div class="resource-card">
-                <div class="resource-icon">🌍</div>
+                <div class="resource-icon bg-hot" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/speech_balloon_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">OpenSubtitles</div>
                 <div class="resource-desc">全球最大的字幕数据库，支持数十种语言的字幕下载</div>
-                <div class="resource-tags"><span class="tag">全球最大</span><span class="tag">多语种</span></div><a
-                    href="https://www.opensubtitles.org/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">全球最大</span><span class="tag">多语种</span></div>
+                <a href="https://www.opensubtitles.org/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🎬</div>
+                <div class="resource-icon bg-download" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/inbox_tray_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">字幕组</div>
                 <div class="resource-desc">国内知名字幕组社区，中文字幕质量极高</div>
-                <div class="resource-tags"><span class="tag">中文字幕</span><span class="tag">字幕组</span></div><a
-                    href="https://www.zimuxia.cn/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">中文字幕</span><span class="tag">字幕组</span></div>
+                <a href="https://www.zimuxia.cn/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🔤</div>
+                <div class="resource-icon bg-hot" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/speech_balloon_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">SubHD</div>
                 <div class="resource-desc">高质量字幕分享平台，支持中英日韩等多语种</div>
-                <div class="resource-tags"><span class="tag">高质量</span></div><a href="https://subhd.tv/" target="_blank" rel="noopener noreferrer"
-                    class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">高质量</span></div>
+                <a href="https://subhd.tv/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">📝</div>
+                <div class="resource-icon bg-download" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/desktop_computer_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">射手网(伪)</div>
                 <div class="resource-desc">致敬经典射手网，提供海量中文字幕下载</div>
-                <div class="resource-tags"><span class="tag">中文字幕</span></div><a href="https://assrt.net/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">中文字幕</span></div>
+                <a href="https://assrt.net/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🔍</div>
+                <div class="resource-icon bg-download" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/inbox_tray_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">Subscene</div>
                 <div class="resource-desc">国际知名字幕站，多语种字幕资源丰富</div>
-                <div class="resource-tags"><span class="tag">国际字幕</span></div><a href="https://subscene.com/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">国际字幕</span></div>
+                <a href="https://subscene.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🅰️</div>
+                <div class="resource-icon bg-download" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/floppy_disk_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">A4K字幕</div>
                 <div class="resource-desc">专注4K影视字幕，高清画质搭配精准字幕</div>
-                <div class="resource-tags"><span class="tag">4K字幕</span></div><a href="https://www.a4k.net/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">4K字幕</span></div>
+                <a href="https://www.a4k.net/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">👥</div>
+                <div class="resource-icon bg-download" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/inbox_tray_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">人人影视字幕</div>
                 <div class="resource-desc">知名字幕组出品，美剧英剧日韩剧字幕翻译质量一流</div>
-                <div class="resource-tags"><span class="tag">字幕组</span><span class="tag">高质量翻译</span></div><a
-                    href="https://www.yysub.cc/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">字幕组</span><span class="tag">高质量翻译</span></div>
+                <a href="https://www.yysub.cc/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">🇯🇵</div>
+                <div class="resource-icon bg-hot" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/speech_balloon_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">Kitsunekko</div>
                 <div class="resource-desc">专注日语字幕的下载站，日语学习者与动漫迷必备</div>
-                <div class="resource-tags"><span class="tag">日语字幕</span></div><a href="https://kitsunekko.net/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">日语字幕</span></div>
+                <a href="https://kitsunekko.net/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">📖</div>
+                <div class="resource-icon bg-index" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/headphone_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">字幕翻译</div>
                 <div class="resource-desc">字幕翻译工具与资源整合，支持多语种互译</div>
-                <div class="resource-tags"><span class="tag">翻译工具</span></div><a href="https://www.subtitlecat.com/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">翻译工具</span></div>
+                <a href="https://www.subtitlecat.com/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
             <div class="resource-card">
-                <div class="resource-icon">⬇️</div>
+                <div class="resource-icon bg-hot" aria-hidden="true"><img class="ui-icon material-local" src="assets/icons/3d/ticket_3d.png" alt="" loading="lazy" decoding="async" aria-hidden="true"></div>
                 <div class="resource-name">Podnapisi</div>
                 <div class="resource-desc">斯洛文尼亚老牌字幕站，覆盖欧洲多国语言字幕</div>
-                <div class="resource-tags"><span class="tag">欧洲语言</span></div><a href="https://www.podnapisi.net/"
-                    target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
+                <div class="resource-tags"><span class="tag">欧洲语言</span></div>
+                <a href="https://www.podnapisi.net/" target="_blank" rel="noopener noreferrer" class="btn-visit">立即访问</a>
             </div>
         </div>
+        <!-- GENERATED:RESOURCE-SECTIONS:END -->
 
         <div class="section-bar" id="hot">热门导航大全</div>
         <div class="hot-nav">
             <div class="hot-nav-pills">
-                <a href="yingshi.html" class="shortcut-pill pill-red">🌐 影视资源在线看</a>
-                <a href="dongman.html" class="shortcut-pill pill-amber">🎨 动漫新番导航</a>
-                <a href="dianshiju.html" class="shortcut-pill pill-purple">📺 电视剧专区</a>
-                <a href="app.html" class="shortcut-pill pill-green">📱 影视APP下载</a>
-                <a href="tiyu.html" class="shortcut-pill pill-teal">⚽ 体育直播</a>
-                <a href="jilupian.html" class="shortcut-pill pill-pink">📖 纪录片资源</a>
+                <a href="yingshi.html" class="shortcut-pill pill-red"><img class="ui-icon" src="assets/icons/category-film.svg" alt="" aria-hidden="true"> 影视资源在线看</a>
+                <a href="dongman.html" class="shortcut-pill pill-amber"><img class="ui-icon" src="assets/icons/category-sparkles.svg" alt="" aria-hidden="true"> 动漫新番导航</a>
+                <a href="app.html" class="shortcut-pill pill-green"><img class="ui-icon" src="assets/icons/category-smartphone.svg" alt="" aria-hidden="true"> 影视APP下载</a>
+                <a href="tiyu.html" class="shortcut-pill pill-teal"><img class="ui-icon" src="assets/icons/category-trophy.svg" alt="" aria-hidden="true"> 体育直播</a>
+                <a href="jilupian.html" class="shortcut-pill pill-pink"><img class="ui-icon" src="assets/icons/category-clapper.svg" alt="" aria-hidden="true"> 纪录片资源</a>
             </div>
         </div>
     </main>
@@ -143,72 +158,13 @@
     <div class="sub-footer">
         <div class="bookmark-tip">提示：建议按住 <kbd>Ctrl+D</kbd> 键，将本站加入收藏夹！</div>
         <p>Copyright &copy; 2026 极映空间</p>
-        <p class="disclaimer">⚠️ 免责声明：本站仅提供导航链接服务，不存储、不制作任何影视资源，所有内容均来自第三方网站。</p>
+        <p class="disclaimer"><img class="ui-icon" src="assets/icons/material/shield.svg" alt="" aria-hidden="true"> 免责声明：本站仅提供导航链接服务，不存储、不制作任何影视资源，所有内容均来自第三方网站。</p>
+        <p class="icp-beian"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">湘ICP备2025107559号</a></p>
     </div>
 
-    <button class="back-to-top" id="back-to-top" title="返回顶部">↑</button>
-    <script>
-        const b = document.getElementById('back-to-top');
-        window.addEventListener('scroll', () => b.classList.toggle('visible', scrollY > 400), { passive: true });
-        b.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    </script>
+    <button class="back-to-top" id="back-to-top" title="返回顶部" aria-label="返回顶部" data-show-offset="400">↑</button>
 
-    <!-- Theme + Search -->
-    <script>
-        (function () {
-            const saved = localStorage.getItem('theme');
-            if (saved) document.documentElement.setAttribute('data-theme', saved);
-        })();
-        function toggleTheme() {
-            const html = document.documentElement;
-            const current = html.getAttribute('data-theme');
-            const isDark = current === 'dark' ||
-                (!current && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            const next = isDark ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-            document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️' : '🌙';
-        }
-        document.addEventListener('DOMContentLoaded', () => {
-            const saved = localStorage.getItem('theme');
-            const isDark = saved === 'dark' ||
-                (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
-            const btn = document.querySelector('.theme-toggle');
-            if (btn) btn.textContent = isDark ? '☀️' : '🌙';
-        });
-        document.addEventListener('DOMContentLoaded', () => {
-            const input = document.getElementById('site-search');
-            if (!input) return;
-            const counter = document.getElementById('search-count');
-            const cards = document.querySelectorAll('.resource-card');
-
-            input.addEventListener('input', () => {
-                const q = input.value.trim().toLowerCase();
-                let shown = 0;
-                cards.forEach(card => {
-                    const text = card.textContent.toLowerCase();
-                    const match = !q || text.includes(q);
-                    card.classList.toggle('search-hidden', !match);
-                    if (match) shown++;
-                });
-                if (counter) {
-                    counter.textContent = q ? `找到 ${shown} 个结果` : '';
-                }
-            });
-        });
-    </script>
-    <script>
-    // Card entrance animation
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((e, i) => {
-            if (e.isIntersecting) {
-                setTimeout(() => e.target.classList.add('card-visible'), i * 40);
-                observer.unobserve(e.target);
-            }
-        });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.resource-card, .hub-card').forEach(c => observer.observe(c));
-    </script>
+    <script src="common.js"></script>
 </body>
 
 </html>

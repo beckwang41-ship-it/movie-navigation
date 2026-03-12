@@ -1,1 +1,14 @@
 .DS_Store
+__pycache__/
+reports/
+
+# dependencies
+node_modules/
+# Playwright test output
+test-results/
+playwright-report/
+playwright/.cache/
+
+# Backup files
+*.bak
+*_backup.*
