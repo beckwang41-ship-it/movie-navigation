@@ -1993,26 +1993,6 @@ footer .visit-counter .ui-icon {
     margin-top: 2px;
 }
 
-/* Keep daily ranking compact on smaller screens; placed here to override earlier legacy blocks. */
-@media (max-width: 900px) {
-    .daily-rankings-board {
-        display: flex;
-        gap: 10px;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        padding-bottom: 4px;
-    }
-
-    .daily-rankings-board::-webkit-scrollbar {
-        display: none;
-    }
-
-    .daily-rank-panel {
-        min-width: min(84vw, 380px);
-        scroll-snap-align: start;
-    }
-}
-
 @keyframes shimmer {
     0% {
         background-position: 200% 0;
