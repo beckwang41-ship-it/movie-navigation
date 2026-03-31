@@ -55,7 +55,7 @@ function initThemeIcon() {
     updateThemeToggleVisual(btn, isDark);
 }
 
-function initSearch() {
+function initLocalSearch() {
     const input = document.getElementById('site-search');
     if (!input) return;
 
@@ -88,6 +88,563 @@ function initSearch() {
             }
         }
     });
+}
+
+function normalizePanSource(source) {
+    if (!source) return '';
+    if (source.startsWith('plugin:')) return '';
+    if (source.startsWith('tg:')) return `TG · ${source.replace('tg:', '')}`;
+    return source;
+}
+
+function buildPanSearchEndpoint(keyword, driveTypes) {
+    const baseRaw = (window.PAN_SEARCH_API_BASE || safeGetStorage('pan_search_api_base') || '/api').trim();
+    const base = baseRaw.replace(/\/+$/, '');
+    const params = new URLSearchParams({
+        kw: keyword,
+        src: 'all',
+        res: 'merge'
+    });
+
+    const selectedTypes = Array.isArray(driveTypes)
+        ? driveTypes.map((v) => String(v || '').trim()).filter(Boolean)
+        : [];
+    if (selectedTypes.length) {
+        params.set('cloud_types', selectedTypes.join(','));
+    }
+
+    const searchPath = base.endsWith('/api') ? `${base}/search` : `${base}/api/search`;
+    return `${searchPath}?${params.toString()}`;
+}
+
+function getPanSearchPath() {
+    const baseRaw = (window.PAN_SEARCH_API_BASE || safeGetStorage('pan_search_api_base') || '/api').trim();
+    const base = baseRaw.replace(/\/+$/, '');
+    return base.endsWith('/api') ? `${base}/search` : `${base}/api/search`;
+}
+
+function extractPanItems(searchData, selectedDriveTypes) {
+    const merged = (searchData && searchData.merged_by_type) || {};
+    const entries = [];
+    const selected = new Set(
+        Array.isArray(selectedDriveTypes)
+            ? selectedDriveTypes.map((v) => String(v || '').trim()).filter(Boolean)
+            : []
+    );
+
+    const pushByType = (type, links) => {
+        if (!Array.isArray(links)) return;
+        links.forEach((item) => {
+            if (!item || !item.url) return;
+            entries.push({
+                driveType: type,
+                url: item.url,
+                password: item.password || '',
+                note: item.note || '未命名资源',
+                source: normalizePanSource(item.source || ''),
+                datetime: item.datetime || ''
+            });
+        });
+    };
+
+    if (selected.size) {
+        selected.forEach((type) => {
+            if (merged[type]) pushByType(type, merged[type]);
+        });
+    } else {
+        Object.entries(merged).forEach(([type, links]) => pushByType(type, links));
+    }
+
+    // 与后端保持一致，按 driveType + url 去重，避免误删不同网盘类型下的同链结果
+    const dedupMap = new Map();
+    entries.forEach((item) => {
+        const key = `${item.driveType || ''}|${item.url}`;
+        const prev = dedupMap.get(key);
+        if (!prev) {
+            dedupMap.set(key, item);
+            return;
+        }
+        const prevTs = Date.parse(prev.datetime || '');
+        const nextTs = Date.parse(item.datetime || '');
+        if (!Number.isNaN(nextTs) && (Number.isNaN(prevTs) || nextTs > prevTs)) {
+            dedupMap.set(key, item);
+        }
+    });
+
+    return Array.from(dedupMap.values());
+}
+
+function initPanSearch() {
+    const input = document.getElementById('site-search');
+    const counter = document.getElementById('search-count');
+    const driveFilterNode = document.getElementById('pan-drive-filters');
+    const searchBtn = document.getElementById('pan-search-btn');
+    const modalNode = document.getElementById('pan-search-modal');
+    const modalCloseBtn = document.getElementById('pan-search-modal-close');
+    const modalSubtitleNode = document.getElementById('pan-search-modal-subtitle');
+    const modalSummaryNode = document.getElementById('pan-search-modal-summary');
+    const activeFilterNode = document.getElementById('pan-search-active-filter');
+    const resultsNode = document.getElementById('pan-search-results');
+    const metaNode = document.getElementById('pan-search-meta');
+    const paginationNode = document.getElementById('pan-search-pagination');
+    const pageInfoNode = document.getElementById('pan-search-page-info');
+    const prevPageBtn = document.getElementById('pan-search-prev');
+    const nextPageBtn = document.getElementById('pan-search-next');
+
+    if (!input || !counter || !driveFilterNode || !searchBtn || !modalNode || !modalCloseBtn || !modalSubtitleNode || !modalSummaryNode || !activeFilterNode || !resultsNode || !metaNode || !paginationNode || !pageInfoNode || !prevPageBtn || !nextPageBtn) return;
+
+    const PAGE_SIZE = 10;
+    const SEARCH_TIMEOUT_MS = Math.max(
+        3000,
+        Math.min(
+            Number(window.PAN_SEARCH_TIMEOUT_MS || safeGetStorage('pan_search_timeout_ms') || 30000),
+            120000
+        )
+    );
+    let allItems = [];
+    let currentItems = [];
+    let currentPage = 1;
+    let isSearching = false;
+    let activeSearchController = null;
+    let activeMetaFilterType = 'all';
+    let lastKeyword = '';
+    let lastDriveTypes = [];
+    let suppressStatusUntilNextSearch = false;
+
+    const renderSearchMessage = (text, isError = false) => {
+        resultsNode.innerHTML = '';
+        const node = document.createElement('div');
+        node.className = isError ? 'pan-search-empty is-error' : 'pan-search-empty';
+        node.textContent = text;
+        resultsNode.appendChild(node);
+    };
+
+    const setStatus = (text, force = false) => {
+        if (suppressStatusUntilNextSearch && !force) {
+            counter.textContent = '';
+            return;
+        }
+        counter.textContent = text || '';
+    };
+
+    const setModalHead = (keyword, summary) => {
+        modalSubtitleNode.textContent = keyword ? `关键词：${keyword}` : '输入关键词后查看聚合结果';
+        modalSummaryNode.textContent = summary || '等待搜索';
+    };
+
+    const DRIVE_TYPE_LABELS = {
+        baidu: '百度网盘',
+        aliyun: '阿里云盘',
+        quark: '夸克网盘',
+        tianyi: '天翼云盘',
+        uc: 'UC网盘',
+        xunlei: '迅雷网盘',
+        '115': '115网盘',
+        '123': '123网盘',
+        mobile: '移动云盘',
+        pikpak: 'PikPak',
+        magnet: '磁力',
+        ed2k: '电驴'
+    };
+
+    const getDriveTypeLabel = (type) => {
+        const key = String(type || '').trim().toLowerCase();
+        if (!key) return '全部网盘';
+        return DRIVE_TYPE_LABELS[key] || type;
+    };
+
+    const driveChips = Array.from(driveFilterNode.querySelectorAll('.pan-drive-chip[data-drive-type]'));
+    const selectedDriveTypes = new Set(
+        driveChips
+            .filter((chip) => chip.classList.contains('is-active'))
+            .map((chip) => String(chip.dataset.driveType || '').trim())
+            .filter((type) => type && type !== 'all')
+    );
+
+    const getSelectedDriveTypes = () => driveChips
+        .map((chip) => String(chip.dataset.driveType || '').trim())
+        .filter((type) => type && type !== 'all' && selectedDriveTypes.has(type));
+
+    const syncDriveChipUI = () => {
+        const allActive = selectedDriveTypes.size === 0;
+        driveChips.forEach((chip) => {
+            const type = String(chip.dataset.driveType || '').trim();
+            const active = type === 'all' ? allActive : selectedDriveTypes.has(type);
+            chip.classList.toggle('is-active', active);
+            chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+    };
+
+    const openModal = () => {
+        modalNode.hidden = false;
+        modalNode.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('pan-search-modal-open');
+        requestAnimationFrame(() => {
+            modalCloseBtn.focus({ preventScroll: true });
+        });
+    };
+
+    const closeModal = () => {
+        suppressStatusUntilNextSearch = true;
+        modalNode.hidden = true;
+        modalNode.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('pan-search-modal-open');
+        setStatus('', true);
+        if (activeSearchController && isSearching) {
+            activeSearchController.abort();
+        }
+        requestAnimationFrame(() => {
+            input.focus({ preventScroll: true });
+        });
+    };
+
+    const appendTypeBadge = (type, label, count, active = false) => {
+        const badge = document.createElement('button');
+        badge.type = 'button';
+        badge.className = 'pan-search-type-badge';
+        if (active) badge.classList.add('is-active');
+        badge.dataset.metaFilterType = type;
+        badge.setAttribute('aria-pressed', active ? 'true' : 'false');
+        badge.textContent = typeof count === 'number' ? `${label} ${count}` : label;
+        metaNode.appendChild(badge);
+    };
+
+    const renderMeta = (keyword, driveTypes, items, activeFilterType = 'all') => {
+        metaNode.innerHTML = '';
+
+        const kwPrefix = document.createElement('span');
+        kwPrefix.className = 'pan-meta-prefix';
+        kwPrefix.textContent = '关键词：';
+        const kwValue = document.createElement('span');
+        kwValue.className = 'pan-meta-keyword';
+        kwValue.textContent = keyword;
+
+        const sep = document.createElement('span');
+        sep.className = 'pan-meta-sep';
+        sep.textContent = ' · ';
+
+        const typePrefix = document.createElement('span');
+        typePrefix.className = 'pan-meta-prefix';
+        typePrefix.textContent = '类型：';
+
+        metaNode.appendChild(kwPrefix);
+        metaNode.appendChild(kwValue);
+        metaNode.appendChild(sep);
+        metaNode.appendChild(typePrefix);
+
+        const normalizedItems = Array.isArray(items) ? items : [];
+        const countMap = new Map();
+        const discoveredTypes = [];
+        normalizedItems.forEach((item) => {
+            const type = String(item && item.driveType ? item.driveType : '').trim();
+            if (!type) return;
+            if (!countMap.has(type)) {
+                countMap.set(type, 0);
+                discoveredTypes.push(type);
+            }
+            countMap.set(type, countMap.get(type) + 1);
+        });
+
+        const normalizedTypes = Array.isArray(driveTypes) ? driveTypes : [];
+        const visibleTypes = normalizedTypes.length ? normalizedTypes : discoveredTypes;
+
+        appendTypeBadge('all', '全部网盘', normalizedItems.length, activeFilterType === 'all');
+        visibleTypes.forEach((type) => {
+            appendTypeBadge(type, getDriveTypeLabel(type), countMap.get(type) || 0, type === activeFilterType);
+        });
+    };
+
+    const updateFilteredStatus = () => {
+        if (!allItems.length) {
+            setStatus('未找到匹配结果');
+            setModalHead(lastKeyword, '共 0 条结果');
+            activeFilterNode.hidden = true;
+            activeFilterNode.textContent = '';
+            return;
+        }
+
+        if (activeMetaFilterType === 'all') {
+            setStatus(`找到 ${allItems.length} 条网盘结果`);
+            setModalHead(lastKeyword, `共 ${allItems.length} 条结果`);
+            activeFilterNode.hidden = true;
+            activeFilterNode.textContent = '';
+            return;
+        }
+
+        setStatus(`找到 ${currentItems.length} 条${getDriveTypeLabel(activeMetaFilterType)}结果`);
+        setModalHead(lastKeyword, `${getDriveTypeLabel(activeMetaFilterType)} · ${currentItems.length} 条`);
+        activeFilterNode.hidden = false;
+        activeFilterNode.textContent = `当前仅看：${getDriveTypeLabel(activeMetaFilterType)}`;
+    };
+
+    const applyMetaFilter = (type) => {
+        const nextType = String(type || 'all').trim() || 'all';
+        activeMetaFilterType = nextType;
+
+        if (nextType === 'all') {
+            currentItems = allItems.slice();
+        } else {
+            currentItems = allItems.filter((item) => String(item.driveType || '').trim() === nextType);
+        }
+
+        currentPage = 1;
+        renderMeta(lastKeyword, lastDriveTypes, allItems, activeMetaFilterType);
+        updateFilteredStatus();
+        renderCurrentPage();
+    };
+
+    const formatDate = (raw) => {
+        if (!raw) return '';
+        const dt = new Date(raw);
+        if (Number.isNaN(dt.getTime())) return '';
+        return `${dt.getFullYear()}/${String(dt.getMonth() + 1).padStart(2, '0')}/${String(dt.getDate()).padStart(2, '0')}`;
+    };
+
+    const truncateTitle = (text, max = 54) => {
+        const v = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!v) return '未命名资源';
+        if (v.length <= max) return v;
+        return `${v.slice(0, max)}…`;
+    };
+
+    const renderRows = (items) => {
+        resultsNode.innerHTML = '';
+
+        if (!items.length) {
+            const empty = document.createElement('div');
+            empty.className = 'pan-search-empty';
+            empty.textContent = '没有找到匹配的网盘资源';
+            resultsNode.appendChild(empty);
+            return;
+        }
+
+        items.forEach((item) => {
+            const row = document.createElement('article');
+            row.className = 'pan-result-row';
+
+            const left = document.createElement('div');
+            left.className = 'pan-result-main';
+
+            const title = document.createElement('h4');
+            title.className = 'pan-result-title';
+            title.textContent = truncateTitle(item.note || '未命名资源');
+            title.title = item.note || '未命名资源';
+
+            const link = document.createElement('a');
+            link.className = 'pan-result-link';
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = item.url;
+            link.title = item.url;
+
+            const right = document.createElement('aside');
+            right.className = 'pan-result-side';
+
+            const date = document.createElement('span');
+            date.className = 'pan-result-date';
+            date.textContent = formatDate(item.datetime) || '--';
+
+            const extras = document.createElement('span');
+            extras.className = 'pan-result-extras';
+            extras.textContent = `提取码：${item.password || '无'}`;
+
+            left.appendChild(title);
+            left.appendChild(link);
+
+            right.appendChild(date);
+            right.appendChild(extras);
+
+            row.appendChild(left);
+            row.appendChild(right);
+            resultsNode.appendChild(row);
+        });
+    };
+
+    const renderPagination = (totalPages) => {
+        if (!currentItems.length) {
+            paginationNode.hidden = true;
+            pageInfoNode.textContent = '';
+            prevPageBtn.disabled = true;
+            nextPageBtn.disabled = true;
+            return;
+        }
+
+        paginationNode.hidden = false;
+        pageInfoNode.textContent = `第 ${currentPage} / ${totalPages} 页 · 共 ${currentItems.length} 条`;
+        prevPageBtn.disabled = currentPage <= 1;
+        nextPageBtn.disabled = currentPage >= totalPages;
+    };
+
+    const renderCurrentPage = () => {
+        const totalPages = Math.max(1, Math.ceil(currentItems.length / PAGE_SIZE));
+        currentPage = Math.max(1, Math.min(currentPage, totalPages));
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = currentItems.slice(start, start + PAGE_SIZE);
+        renderRows(pageItems);
+        renderPagination(totalPages);
+        resultsNode.scrollTop = 0;
+    };
+
+    const runSearch = async () => {
+        if (isSearching) return;
+        const keyword = input.value.trim();
+        const driveTypes = getSelectedDriveTypes();
+        if (!keyword) {
+            setStatus('请输入关键词');
+            return;
+        }
+
+        suppressStatusUntilNextSearch = false;
+        isSearching = true;
+        searchBtn.disabled = true;
+        searchBtn.textContent = '搜索中...';
+        setStatus('正在搜索网盘资源...');
+        setModalHead(keyword, '正在拉取结果...');
+        openModal();
+        paginationNode.hidden = true;
+        metaNode.textContent = '';
+        renderSearchMessage('正在拉取结果，请稍候...');
+
+        const controller = new AbortController();
+        let didTimeout = false;
+        activeSearchController = controller;
+        const timeoutId = window.setTimeout(() => {
+            didTimeout = true;
+            controller.abort();
+        }, SEARCH_TIMEOUT_MS);
+
+        try {
+            const endpoint = buildPanSearchEndpoint(keyword, driveTypes);
+            const resp = await fetch(endpoint, { method: 'GET', signal: controller.signal });
+            if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status}`);
+            }
+
+            const payload = await resp.json();
+            if (!payload || payload.code !== 0 || !payload.data) {
+                throw new Error(payload && payload.message ? payload.message : '响应格式错误');
+            }
+
+            const items = extractPanItems(payload.data, driveTypes);
+            allItems = items;
+            lastKeyword = keyword;
+            lastDriveTypes = driveTypes.slice();
+            applyMetaFilter('all');
+        } catch (err) {
+            allItems = [];
+            currentItems = [];
+            activeMetaFilterType = 'all';
+            setStatus('网盘搜索失败，请稍后重试');
+            setModalHead(keyword, '请求失败');
+            const searchPath = getPanSearchPath();
+            const message = err && err.name === 'AbortError'
+                ? (didTimeout ? '请求超时，请稍后重试' : '请求已取消')
+                : String(err && err.message ? err.message : err);
+            metaNode.textContent = `当前接口：${searchPath}`;
+            renderSearchMessage(`请求失败：${message}`, true);
+            paginationNode.hidden = true;
+        } finally {
+            window.clearTimeout(timeoutId);
+            if (activeSearchController === controller) {
+                activeSearchController = null;
+            }
+            isSearching = false;
+            searchBtn.disabled = false;
+            searchBtn.textContent = '网盘搜索';
+        }
+    };
+
+    driveFilterNode.addEventListener('click', (event) => {
+        const target = event.target.closest('.pan-drive-chip[data-drive-type]');
+        if (!target) return;
+        const type = String(target.dataset.driveType || '').trim();
+        if (!type) return;
+
+        if (type === 'all') {
+            selectedDriveTypes.clear();
+            syncDriveChipUI();
+            return;
+        }
+
+        if (selectedDriveTypes.has(type)) {
+            selectedDriveTypes.delete(type);
+        } else {
+            selectedDriveTypes.add(type);
+        }
+        syncDriveChipUI();
+    });
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modalNode.addEventListener('click', (event) => {
+        const target = event.target;
+        if (target && target.dataset && target.dataset.modalClose === 'true') {
+            closeModal();
+            return;
+        }
+        const filterBadge = target && target.closest ? target.closest('.pan-search-type-badge[data-meta-filter-type]') : null;
+        if (filterBadge) {
+            applyMetaFilter(filterBadge.dataset.metaFilterType || 'all');
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !modalNode.hidden) {
+            closeModal();
+            return;
+        }
+        if (event.key === 'Tab' && !modalNode.hidden) {
+            const focusable = Array.from(
+                modalNode.querySelectorAll('button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+            );
+            if (!focusable.length) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            const active = document.activeElement;
+            if (event.shiftKey) {
+                if (active === first || !modalNode.contains(active)) {
+                    event.preventDefault();
+                    last.focus();
+                }
+                return;
+            }
+            if (active === last || !modalNode.contains(active)) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
+
+    prevPageBtn.addEventListener('click', () => {
+        if (currentPage <= 1) return;
+        currentPage -= 1;
+        renderCurrentPage();
+    });
+
+    nextPageBtn.addEventListener('click', () => {
+        const totalPages = Math.max(1, Math.ceil(currentItems.length / PAGE_SIZE));
+        if (currentPage >= totalPages) return;
+        currentPage += 1;
+        renderCurrentPage();
+    });
+
+    syncDriveChipUI();
+    searchBtn.addEventListener('click', runSearch);
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            runSearch();
+        }
+    });
+}
+
+function initSearch() {
+    const page = document.body && document.body.dataset ? document.body.dataset.page : '';
+    if (page === 'index') {
+        initPanSearch();
+        return;
+    }
+    initLocalSearch();
 }
 
 
@@ -225,25 +782,182 @@ function normalizeDoubanItems(items) {
     }));
 }
 
+function normalizeWeeklyItems(items) {
+    if (!Array.isArray(items)) return [];
+    return items.map((item, index) => ({
+        rank: Number(item.rank) || index + 1,
+        name: item.name || `未命名条目 ${index + 1}`,
+        cover: item.cover || '',
+        url: item.url || '',
+        sub: '豆瓣热门口碑佳作',
+        extra: '',
+        value: item.trend || '',
+        valueLabel: '排名趋势'
+    }));
+}
+
+function normalizeAiringItems(items) {
+    if (!Array.isArray(items)) return [];
+    return items.map((item, index) => ({
+        rank: Number(item.rank) || index + 1,
+        name: item.name || `未命名条目 ${index + 1}`,
+        cover: item.cover || '',
+        url: item.url || '',
+        sub: item.rating ? `豆瓣评分 ${item.rating}` : '暂无评分',
+        extra: item.days || '',
+        value: item.rating ? `★ ${item.rating}` : '',
+        valueLabel: item.rating ? '豆瓣评分' : '',
+        platform: item.platform || ''
+    }));
+}
+
 function resolveRankingCover(cover) {
-    if (!cover) return 'assets/images/posters/poster_00.jpg';
+    const fallbackWebp = 'assets/images/posters/webp/poster_00.webp';
+    const fallbackJpg = 'assets/images/posters/poster_00.jpg';
+    if (!cover) return [fallbackWebp, fallbackJpg];
+
     const val = String(cover).trim();
-    if (/^https?:\/\//i.test(val) || val.startsWith('/')) return val;
-    return val;
+    if (!val) return [fallbackWebp, fallbackJpg];
+
+    const sources = [];
+    const canMakeWebp = /\.(jpe?g|png)$/i.test(val);
+    if (!/^https?:\/\//i.test(val) && canMakeWebp) {
+        sources.push(val.replace(/\.(jpe?g|png)$/i, '.webp'));
+    }
+    sources.push(val, fallbackWebp, fallbackJpg);
+    return sources;
+}
+
+function applyImageSourceChain(img, candidateSources) {
+    if (!img) return;
+    const sources = [];
+    const seen = new Set();
+    (candidateSources || []).forEach((src) => {
+        const val = String(src || '').trim();
+        if (!val || seen.has(val)) return;
+        seen.add(val);
+        sources.push(val);
+    });
+    if (!sources.length) return;
+
+    let idx = 0;
+    const loadNext = () => {
+        if (idx >= sources.length) return;
+        img.src = sources[idx];
+        idx += 1;
+    };
+
+    img.addEventListener('error', loadNext);
+    loadNext();
 }
 
 async function fetchDailyRankingPayload() {
-    const candidates = ['data/daily_rankings.json', 'data/data_20260310.json'];
-    for (const path of candidates) {
+    const toYmd = (date) => {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}${m}${d}`;
+    };
+    const CACHE_KEY_LAST_SUCCESS_PATH = 'daily_rankings_last_success_path';
+    const RECENT_DAY_SCAN_LIMIT = 14;
+    const now = new Date();
+    const isDatedDataPath = (value) => /^data\/data_\d{8}\.json$/.test(String(value || '').trim());
+    const getDatedPathOffset = (offset) => {
+        const date = new Date(now);
+        date.setDate(now.getDate() - offset);
+        return `data/data_${toYmd(date)}.json`;
+    };
+
+    const hasArrayData = (value) => Array.isArray(value) && value.length > 0;
+    const hasObjectData = (value) => !!value && typeof value === 'object' && Object.keys(value).length > 0;
+    const hasCompleteSections = (payload) => {
+        const douban = payload && payload.douban ? payload.douban : {};
+        return hasObjectData(douban.movie)
+            && hasObjectData(douban.tv)
+            && hasObjectData(douban.show)
+            && hasArrayData(payload && payload.maoyan)
+            && hasArrayData(payload && payload.airing_today)
+            && hasArrayData(payload && payload.douban_weekly);
+    };
+
+    const todayPath = `data/data_${toYmd(now)}.json`;
+
+    const candidates = [];
+    const dedupCandidates = new Set();
+    const pushCandidate = (path) => {
+        if (!path || dedupCandidates.has(path)) return;
+        dedupCandidates.add(path);
+        candidates.push(path);
+    };
+    const cachedPath = String(safeGetStorage(CACHE_KEY_LAST_SUCCESS_PATH) || '').trim();
+
+    pushCandidate(todayPath); // today
+    if (isDatedDataPath(cachedPath)) pushCandidate(cachedPath); // previously successful dated file
+    for (let offset = 1; offset <= RECENT_DAY_SCAN_LIMIT; offset++) {
+        pushCandidate(getDatedPathOffset(offset));
+    }
+    pushCandidate('data/daily_rankings.json');
+
+    const mergePayload = (target, data) => {
+        for (const key of Object.keys(data)) {
+            if (key === 'douban') {
+                if (!target.douban) target.douban = {};
+                for (const subKey of Object.keys(data.douban || {})) {
+                    if (!target.douban[subKey] || Object.keys(target.douban[subKey]).length === 0) {
+                        target.douban[subKey] = data.douban[subKey];
+                    }
+                }
+            } else if (!(key in target) || (Array.isArray(target[key]) && target[key].length === 0)) {
+                target[key] = data[key];
+            }
+        }
+    };
+
+    const merged = {};
+    let startIndex = 0;
+    let firstSuccessfulDatedPath = '';
+
+    // Fast path: if today's file is complete, return immediately to avoid dozens of fallback requests.
+    try {
+        const todayResp = await fetch(todayPath, { cache: 'no-store' });
+        startIndex = 1; // today's file has already been attempted once; don't request it again in fallback
+        if (todayResp.ok) {
+            const todayData = await todayResp.json();
+            firstSuccessfulDatedPath = todayPath;
+            if (hasCompleteSections(todayData)) {
+                safeSetStorage(CACHE_KEY_LAST_SUCCESS_PATH, todayPath);
+                return todayData;
+            }
+            mergePayload(merged, todayData);
+            if (hasCompleteSections(merged)) return merged;
+        }
+    } catch (_) {
+        // Ignore and continue fallback merge.
+    }
+
+    for (let i = startIndex; i < candidates.length; i++) {
+        const path = candidates[i];
         try {
-            const resp = await fetch(path, { cache: 'no-store' });
+            const isToday = i === 0;
+            const resp = await fetch(path, { cache: isToday ? 'no-store' : 'force-cache' });
             if (!resp.ok) continue;
-            return await resp.json();
+            const data = await resp.json();
+            if (!firstSuccessfulDatedPath && isDatedDataPath(path)) {
+                firstSuccessfulDatedPath = path;
+            }
+            if (hasCompleteSections(data)) {
+                if (isDatedDataPath(path)) safeSetStorage(CACHE_KEY_LAST_SUCCESS_PATH, path);
+                return data;
+            }
+            mergePayload(merged, data);
+            if (hasCompleteSections(merged)) break;
         } catch (_) {
             // Try next candidate.
         }
     }
-    throw new Error('daily ranking payload unavailable');
+    if (!Object.keys(merged).length) throw new Error('daily ranking payload unavailable');
+    if (firstSuccessfulDatedPath) safeSetStorage(CACHE_KEY_LAST_SUCCESS_PATH, firstSuccessfulDatedPath);
+    return merged;
 }
 
 function initDailyRankings() {
@@ -256,13 +970,18 @@ function initDailyRankings() {
     const tvListNode = document.getElementById('daily-rank-tv-list');
     const showListNode = document.getElementById('daily-rank-show-list');
     const maoyanListNode = document.getElementById('daily-rank-maoyan-list');
+    const airingListNode = document.getElementById('daily-rank-airing-list');
+    const weeklyListNode = document.getElementById('daily-rank-weekly-list');
+    const movieTabWrap = document.getElementById('daily-rank-movie-tabs');
+    const movieListNode = document.getElementById('daily-rank-movie-list');
     if (!updateNode || !tvTabWrap || !showTabWrap || !tvListNode || !showListNode || !maoyanListNode) return;
 
     const state = {
+        movieTab: '综合',
         tvTab: '综合',
         showTab: '综合',
         payload: null,
-        expandedPanels: { tv: false, show: false, maoyan: false }
+        expandedPanels: { movie: false, tv: false, show: false, maoyan: false, weekly: false, airing: false }
     };
 
     const formatTodayUpdateLabel = () => {
@@ -273,9 +992,27 @@ function initDailyRankings() {
         return `更新日期：${y}.${m}.${d}`;
     };
 
+    const formatPayloadUpdateLabel = (rawValue) => {
+        const value = String(rawValue || '').trim();
+        if (!value) return formatTodayUpdateLabel();
+
+        const match = value.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/);
+        if (!match) return `更新日期：${value}`;
+
+        const [, year, month, day] = match;
+        return `更新日期：${Number(year)}.${Number(month)}.${Number(day)}`;
+    };
+
+    const loadingUpdateLabel = () => '更新日期：加载中...';
+    const failedUpdateLabel = () => '更新日期：加载失败';
+
     const COLLAPSED_COUNT = 5;
-    const EXPANDED_COUNT = 10;
-    const topN = (panelKey) => state.expandedPanels[panelKey] ? EXPANDED_COUNT : COLLAPSED_COUNT;
+    const EXPANDED_COUNT = 20;
+    const MAX_ITEMS = EXPANDED_COUNT;
+    const topN = (panelKey) => {
+        if (!state.expandedPanels[panelKey]) return COLLAPSED_COUNT;
+        return EXPANDED_COUNT;
+    };
 
     const orderCategories = (mapLike) => {
         const keys = Object.keys(mapLike || {});
@@ -377,7 +1114,12 @@ function initDailyRankings() {
     };
 
     const renderPanelItems = (listNode, items, mode, panelKey) => {
-        const allRows = Array.isArray(items) ? items.slice(0, EXPANDED_COUNT) : [];
+        // Route airing panel to card-based renderer
+        if (mode === 'airing') {
+            renderAiringCards(listNode, items, panelKey);
+            return;
+        }
+        const allRows = Array.isArray(items) ? items.slice(0, MAX_ITEMS) : [];
         const limit = topN(panelKey);
         const rows = allRows.slice(0, limit);
         if (!rows.length) {
@@ -397,13 +1139,10 @@ function initDailyRankings() {
 
             const cover = document.createElement('img');
             cover.className = 'daily-rank-mini-cover';
-            cover.src = resolveRankingCover(item.cover);
             cover.alt = `${item.name}海报`;
             cover.loading = 'lazy';
             cover.decoding = 'async';
-            cover.addEventListener('error', () => {
-                cover.src = 'assets/images/posters/poster_00.jpg';
-            }, { once: true });
+            applyImageSourceChain(cover, resolveRankingCover(item.cover));
 
             const meta = document.createElement('div');
             meta.className = 'daily-rank-mini-meta';
@@ -422,6 +1161,7 @@ function initDailyRankings() {
 
             meta.appendChild(name);
             if (item.sub) meta.appendChild(sub);
+
             if (item.extra) meta.appendChild(extra);
 
             const value = document.createElement('div');
@@ -443,6 +1183,79 @@ function initDailyRankings() {
         }
     };
 
+    /* ── Airing: poster card grid renderer ── */
+    const renderAiringCards = (listNode, items, panelKey) => {
+        const allRows = Array.isArray(items) ? items.slice(0, MAX_ITEMS) : [];
+        if (!allRows.length) {
+            listNode.innerHTML = '';
+            const empty = document.createElement('div');
+            empty.className = 'daily-rankings-empty';
+            empty.textContent = '暂无数据';
+            listNode.appendChild(empty);
+            return;
+        }
+
+        listNode.innerHTML = '';
+        allRows.forEach(item => {
+            const card = document.createElement('a');
+            card.className = 'airing-card';
+            card.href = item.url || '#';
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+
+            const imgWrap = document.createElement('div');
+            imgWrap.className = 'airing-card-poster';
+
+            const img = document.createElement('img');
+            img.alt = `${item.name}海报`;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            applyImageSourceChain(img, resolveRankingCover(item.cover));
+            imgWrap.appendChild(img);
+
+            // Rank badge overlay
+            const rankBadge = document.createElement('span');
+            rankBadge.className = 'airing-card-rank';
+            rankBadge.textContent = item.rank;
+            imgWrap.appendChild(rankBadge);
+
+            // Rating overlay
+            if (item.value) {
+                const ratingBadge = document.createElement('span');
+                ratingBadge.className = 'airing-card-rating';
+                ratingBadge.textContent = item.value;
+                imgWrap.appendChild(ratingBadge);
+            }
+
+            const info = document.createElement('div');
+            info.className = 'airing-card-info';
+
+            const title = document.createElement('div');
+            title.className = 'airing-card-title';
+            title.textContent = item.name || '未命名';
+
+            info.appendChild(title);
+
+            if (item.platform) {
+                const platform = document.createElement('div');
+                platform.className = 'airing-card-platform';
+                platform.textContent = item.platform;
+                info.appendChild(platform);
+            }
+
+            if (item.extra) {
+                const extra = document.createElement('div');
+                extra.className = 'airing-card-extra';
+                extra.textContent = item.extra;
+                info.appendChild(extra);
+            }
+
+            card.appendChild(imgWrap);
+            card.appendChild(info);
+            listNode.appendChild(card);
+        });
+    };
+
     const readTvItems = () => {
         const tvMap = state.payload && state.payload.douban ? state.payload.douban.tv || {} : {};
         const categories = orderCategories(tvMap);
@@ -460,6 +1273,16 @@ function initDailyRankings() {
     };
 
     const readMaoyanItems = () => normalizeMaoyanItems((state.payload && state.payload.maoyan) || []);
+    const readAiringItems = () => normalizeAiringItems((state.payload && state.payload.airing_today) || []);
+    const readWeeklyItems = () => normalizeWeeklyItems((state.payload && state.payload.douban_weekly) || []);
+
+    const readMovieItems = () => {
+        const movieMap = state.payload && state.payload.douban ? state.payload.douban.movie || {} : {};
+        const categories = orderCategories(movieMap);
+        const fallback = categories[0] || '综合';
+        const key = movieMap[state.movieTab] ? state.movieTab : (movieMap['综合'] ? '综合' : fallback);
+        return normalizeDoubanItems(movieMap[key] || []);
+    };
 
     const removeExpandBtn = (listNode) => {
         const panel = listNode.closest('.daily-rank-panel');
@@ -485,31 +1308,85 @@ function initDailyRankings() {
         btn.textContent = isExpanded ? '收起 ▲' : '查看完整榜单 ▼';
         btn.onclick = () => {
             state.expandedPanels[panelKey] = !state.expandedPanels[panelKey];
-            const readFn = panelKey === 'tv' ? readTvItems
+            const readFn = panelKey === 'movie' ? readMovieItems
+                        : panelKey === 'tv' ? readTvItems
                         : panelKey === 'show' ? readShowItems
+                        : panelKey === 'airing' ? readAiringItems
                         : readMaoyanItems;
             renderPanelItems(listNode, readFn(), mode, panelKey);
         };
     };
 
     const renderAll = () => {
+        if (movieListNode) renderPanelItems(movieListNode, readMovieItems(), 'douban', 'movie');
         renderPanelItems(tvListNode, readTvItems(), 'douban', 'tv');
         renderPanelItems(showListNode, readShowItems(), 'douban', 'show');
         renderPanelItems(maoyanListNode, readMaoyanItems(), 'maoyan', 'maoyan');
+        if (weeklyListNode) renderPanelItems(weeklyListNode, readWeeklyItems(), 'airing', 'weekly');
+        if (airingListNode) renderPanelItems(airingListNode, readAiringItems(), 'airing', 'airing');
+    };
+
+    /* ── Carousel arrow navigation ── */
+    const initCarouselArrows = (prevId, nextId, listNode) => {
+        const prevBtn = document.getElementById(prevId);
+        const nextBtn = document.getElementById(nextId);
+        if (!prevBtn || !nextBtn || !listNode) return;
+
+        const updateArrows = () => {
+            const { scrollLeft, scrollWidth, clientWidth } = listNode;
+            const prevHidden = scrollLeft <= 20;
+            const nextHidden = scrollLeft + clientWidth >= scrollWidth - 4;
+            prevBtn.classList.toggle('is-hidden', prevHidden);
+            nextBtn.classList.toggle('is-hidden', nextHidden);
+            prevBtn.disabled = prevHidden;
+            nextBtn.disabled = nextHidden;
+            prevBtn.setAttribute('aria-disabled', prevHidden ? 'true' : 'false');
+            nextBtn.setAttribute('aria-disabled', nextHidden ? 'true' : 'false');
+        };
+
+        const scrollBy = (dir) => {
+            const cardWidth = listNode.querySelector('.airing-card')?.offsetWidth || 140;
+            const gap = 12;
+            const visibleCards = Math.floor(listNode.clientWidth / (cardWidth + gap));
+            const distance = visibleCards * (cardWidth + gap);
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            listNode.scrollBy({ left: dir * distance, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        };
+
+        prevBtn.addEventListener('click', () => scrollBy(-1));
+        nextBtn.addEventListener('click', () => scrollBy(1));
+        listNode.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows, { passive: true });
+
+        // Initial state
+        requestAnimationFrame(updateArrows);
     };
 
     const initTabsByPayload = () => {
         const douban = state.payload && state.payload.douban ? state.payload.douban : {};
+        const movieMap = douban.movie || {};
         const tvMap = douban.tv || {};
         const showMap = douban.show || {};
+        const movieCategories = orderCategories(movieMap);
         const tvCategories = orderCategories(tvMap);
         const showCategories = orderCategories(showMap);
 
+        if (!movieCategories.includes(state.movieTab)) {
+            state.movieTab = movieCategories.includes('综合') ? '综合' : (movieCategories[0] || '综合');
+        }
         if (!tvCategories.includes(state.tvTab)) {
             state.tvTab = tvCategories.includes('综合') ? '综合' : (tvCategories[0] || '综合');
         }
         if (!showCategories.includes(state.showTab)) {
             state.showTab = showCategories.includes('综合') ? '综合' : (showCategories[0] || '综合');
+        }
+
+        if (movieTabWrap) {
+            buildTabs(movieTabWrap, movieCategories, 'data-movie-tab', state.movieTab, (next) => {
+                state.movieTab = next;
+                renderPanelItems(movieListNode, readMovieItems(), 'douban', 'movie');
+            });
+            enhanceTabsScroller(movieTabWrap);
         }
 
         buildTabs(tvTabWrap, tvCategories, 'data-tv-tab', state.tvTab, (next) => {
@@ -543,18 +1420,24 @@ function initDailyRankings() {
         renderPanelLoading(tvListNode);
         renderPanelLoading(showListNode);
         renderPanelLoading(maoyanListNode);
-        updateNode.textContent = formatTodayUpdateLabel();
+        if (movieListNode) renderPanelLoading(movieListNode);
+        if (airingListNode) renderPanelLoading(airingListNode);
+        updateNode.textContent = loadingUpdateLabel();
 
         try {
             state.payload = await fetchDailyRankingPayload();
-            updateNode.textContent = formatTodayUpdateLabel();
-            initTabsByPayload();
+            updateNode.textContent = formatPayloadUpdateLabel(state.payload && state.payload.update_time);
             renderAll();
+            initTabsByPayload();
+            initCarouselArrows('weekly-prev', 'weekly-next', weeklyListNode);
+            initCarouselArrows('airing-prev', 'airing-next', airingListNode);
         } catch (_) {
-            updateNode.textContent = formatTodayUpdateLabel();
+            updateNode.textContent = failedUpdateLabel();
             renderPanelEmpty(tvListNode, '榜单加载失败，请稍后重试', true);
             renderPanelEmpty(showListNode, '榜单加载失败，请稍后重试', true);
             renderPanelEmpty(maoyanListNode, '榜单加载失败，请稍后重试', true);
+            if (movieListNode) renderPanelEmpty(movieListNode, '榜单加载失败，请稍后重试', true);
+            if (airingListNode) renderPanelEmpty(airingListNode, '榜单加载失败，请稍后重试', true);
         }
     })();
 }

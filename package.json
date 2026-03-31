@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "main": "common.js",
   "scripts": {
+    "start": "node server.js",
+    "start:embedded": "SEARCH_PROVIDER=embedded_haisou node server.js",
+    "start:proxy": "SEARCH_PROVIDER=pansou_proxy node server.js",
+    "data:latest": "node scripts/update_latest_data_pointer.js",
+    "posters:webp": "python3 scripts/convert_posters_to_webp.py",
+    "tg:index": "node scripts/tg-indexer.js",
+    "tg:merge": "node scripts/merge-pan-index.js",
+    "tg:sync": "bash scripts/sync-tg-index.sh",
     "test": "npx playwright test",
     "test:e2e": "npx playwright test",
     "test:e2e:headed": "npx playwright test --headed"
