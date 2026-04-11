@@ -97,7 +97,7 @@ function normalizePanSource(source) {
     return source;
 }
 
-function buildPanSearchEndpoint(keyword, driveTypes) {
+function buildPanSearchEndpoint(keyword, driveTypes, stage = '') {
     const baseRaw = (window.PAN_SEARCH_API_BASE || safeGetStorage('pan_search_api_base') || '/api').trim();
     const base = baseRaw.replace(/\/+$/, '');
     const params = new URLSearchParams({
@@ -111,6 +111,9 @@ function buildPanSearchEndpoint(keyword, driveTypes) {
         : [];
     if (selectedTypes.length) {
         params.set('cloud_types', selectedTypes.join(','));
+    }
+    if (stage) {
+        params.set('stage', stage);
     }
 
     const searchPath = base.endsWith('/api') ? `${base}/search` : `${base}/api/search`;
@@ -174,6 +177,31 @@ function extractPanItems(searchData, selectedDriveTypes) {
     return Array.from(dedupMap.values());
 }
 
+function mergePanItems(existingItems, nextItems) {
+    const dedupMap = new Map();
+    const source = [
+        ...(Array.isArray(existingItems) ? existingItems : []),
+        ...(Array.isArray(nextItems) ? nextItems : []),
+    ];
+
+    source.forEach((item) => {
+        if (!item || !item.url) return;
+        const key = `${item.driveType || ''}|${item.url}`;
+        const prev = dedupMap.get(key);
+        if (!prev) {
+            dedupMap.set(key, item);
+            return;
+        }
+        const prevTs = Date.parse(prev.datetime || '');
+        const nextTs = Date.parse(item.datetime || '');
+        if (!Number.isNaN(nextTs) && (Number.isNaN(prevTs) || nextTs > prevTs)) {
+            dedupMap.set(key, item);
+        }
+    });
+
+    return Array.from(dedupMap.values());
+}
+
 function initPanSearch() {
     const input = document.getElementById('site-search');
     const counter = document.getElementById('search-count');
@@ -205,7 +233,10 @@ function initPanSearch() {
     let currentItems = [];
     let currentPage = 1;
     let isSearching = false;
+    let isSupplementing = false;
     let activeSearchController = null;
+    let activeSupplementController = null;
+    let activeSearchRunId = 0;
     let activeMetaFilterType = 'all';
     let lastKeyword = '';
     let lastDriveTypes = [];
@@ -290,9 +321,8 @@ function initPanSearch() {
         modalNode.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('pan-search-modal-open');
         setStatus('', true);
-        if (activeSearchController && isSearching) {
-            activeSearchController.abort();
-        }
+        if (activeSearchController) activeSearchController.abort();
+        if (activeSupplementController) activeSupplementController.abort();
         requestAnimationFrame(() => {
             input.focus({ preventScroll: true });
         });
@@ -355,39 +385,44 @@ function initPanSearch() {
     };
 
     const updateFilteredStatus = () => {
+        const suffix = isSupplementing ? '，正在补充 TG 实时结果...' : '';
         if (!allItems.length) {
-            setStatus('未找到匹配结果');
-            setModalHead(lastKeyword, '共 0 条结果');
+            setStatus(isSupplementing ? '正在补充 TG 实时结果...' : '未找到匹配结果');
+            setModalHead(lastKeyword, isSupplementing ? '快速结果为空，正在补充 TG 实时结果...' : '共 0 条结果');
             activeFilterNode.hidden = true;
             activeFilterNode.textContent = '';
             return;
         }
 
         if (activeMetaFilterType === 'all') {
-            setStatus(`找到 ${allItems.length} 条网盘结果`);
-            setModalHead(lastKeyword, `共 ${allItems.length} 条结果`);
+            setStatus(`找到 ${allItems.length} 条网盘结果${suffix}`);
+            setModalHead(lastKeyword, `共 ${allItems.length} 条结果${isSupplementing ? ' · 正在补充 TG 实时结果...' : ''}`);
             activeFilterNode.hidden = true;
             activeFilterNode.textContent = '';
             return;
         }
 
-        setStatus(`找到 ${currentItems.length} 条${getDriveTypeLabel(activeMetaFilterType)}结果`);
-        setModalHead(lastKeyword, `${getDriveTypeLabel(activeMetaFilterType)} · ${currentItems.length} 条`);
+        setStatus(`找到 ${currentItems.length} 条${getDriveTypeLabel(activeMetaFilterType)}结果${suffix}`);
+        setModalHead(lastKeyword, `${getDriveTypeLabel(activeMetaFilterType)} · ${currentItems.length} 条${isSupplementing ? ' · 正在补充 TG 实时结果...' : ''}`);
         activeFilterNode.hidden = false;
         activeFilterNode.textContent = `当前仅看：${getDriveTypeLabel(activeMetaFilterType)}`;
     };
 
-    const applyMetaFilter = (type) => {
-        const nextType = String(type || 'all').trim() || 'all';
-        activeMetaFilterType = nextType;
-
-        if (nextType === 'all') {
+    const syncCurrentItemsByFilter = () => {
+        if (activeMetaFilterType === 'all') {
             currentItems = allItems.slice();
         } else {
-            currentItems = allItems.filter((item) => String(item.driveType || '').trim() === nextType);
+            currentItems = allItems.filter((item) => String(item.driveType || '').trim() === activeMetaFilterType);
         }
+    };
 
-        currentPage = 1;
+    const applyMetaFilter = (type, options = {}) => {
+        const nextType = String(type || 'all').trim() || 'all';
+        const preservePage = Boolean(options.preservePage);
+        const prevPage = currentPage;
+        activeMetaFilterType = nextType;
+        syncCurrentItemsByFilter();
+        currentPage = preservePage ? prevPage : 1;
         renderMeta(lastKeyword, lastDriveTypes, allItems, activeMetaFilterType);
         updateFilteredStatus();
         renderCurrentPage();
@@ -486,6 +521,53 @@ function initPanSearch() {
         resultsNode.scrollTop = 0;
     };
 
+    const runSupplementSearch = async (keyword, driveTypes, searchRunId) => {
+        if (activeSupplementController) {
+            activeSupplementController.abort();
+        }
+
+        const controller = new AbortController();
+        activeSupplementController = controller;
+        isSupplementing = true;
+        updateFilteredStatus();
+
+        try {
+            const endpoint = buildPanSearchEndpoint(keyword, driveTypes, 'tg_live');
+            const resp = await fetch(endpoint, { method: 'GET', signal: controller.signal });
+            if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status}`);
+            }
+
+            const payload = await resp.json();
+            if (!payload || payload.code !== 0 || !payload.data) {
+                throw new Error(payload && payload.message ? payload.message : '响应格式错误');
+            }
+
+            if (searchRunId !== activeSearchRunId || modalNode.hidden) return;
+
+            const items = extractPanItems(payload.data, driveTypes);
+            allItems = mergePanItems(allItems, items);
+            syncCurrentItemsByFilter();
+            renderMeta(lastKeyword, lastDriveTypes, allItems, activeMetaFilterType);
+            updateFilteredStatus();
+            renderCurrentPage();
+        } catch (err) {
+            if (err && err.name === 'AbortError') return;
+            if (searchRunId !== activeSearchRunId || modalNode.hidden) return;
+            syncCurrentItemsByFilter();
+            renderMeta(lastKeyword, lastDriveTypes, allItems, activeMetaFilterType);
+            updateFilteredStatus();
+        } finally {
+            if (activeSupplementController === controller) {
+                activeSupplementController = null;
+            }
+            if (searchRunId === activeSearchRunId) {
+                isSupplementing = false;
+                updateFilteredStatus();
+            }
+        }
+    };
+
     const runSearch = async () => {
         if (isSearching) return;
         const keyword = input.value.trim();
@@ -496,11 +578,18 @@ function initPanSearch() {
         }
 
         suppressStatusUntilNextSearch = false;
+        activeSearchRunId += 1;
+        const searchRunId = activeSearchRunId;
         isSearching = true;
+        isSupplementing = false;
+        if (activeSupplementController) {
+            activeSupplementController.abort();
+            activeSupplementController = null;
+        }
         searchBtn.disabled = true;
         searchBtn.textContent = '搜索中...';
-        setStatus('正在搜索网盘资源...');
-        setModalHead(keyword, '正在拉取结果...');
+        setStatus('正在加载快速结果...');
+        setModalHead(keyword, '正在加载快速结果...');
         openModal();
         paginationNode.hidden = true;
         metaNode.textContent = '';
@@ -515,7 +604,7 @@ function initPanSearch() {
         }, SEARCH_TIMEOUT_MS);
 
         try {
-            const endpoint = buildPanSearchEndpoint(keyword, driveTypes);
+            const endpoint = buildPanSearchEndpoint(keyword, driveTypes, 'fast');
             const resp = await fetch(endpoint, { method: 'GET', signal: controller.signal });
             if (!resp.ok) {
                 throw new Error(`HTTP ${resp.status}`);
@@ -525,16 +614,23 @@ function initPanSearch() {
             if (!payload || payload.code !== 0 || !payload.data) {
                 throw new Error(payload && payload.message ? payload.message : '响应格式错误');
             }
+            if (searchRunId !== activeSearchRunId) return;
 
             const items = extractPanItems(payload.data, driveTypes);
             allItems = items;
             lastKeyword = keyword;
             lastDriveTypes = driveTypes.slice();
             applyMetaFilter('all');
+
+            const pendingSources = Array.isArray(payload?.data?.meta?.pending_sources) ? payload.data.meta.pending_sources : [];
+            if (pendingSources.includes('tg_live')) {
+                runSupplementSearch(keyword, driveTypes, searchRunId);
+            }
         } catch (err) {
             allItems = [];
             currentItems = [];
             activeMetaFilterType = 'all';
+            isSupplementing = false;
             setStatus('网盘搜索失败，请稍后重试');
             setModalHead(keyword, '请求失败');
             const searchPath = getPanSearchPath();
@@ -1402,9 +1498,14 @@ function initDailyRankings() {
         enhanceTabsScroller(showTabWrap);
     };
 
+    let resizeTimer = null;
     window.addEventListener('resize', () => {
         if (!state.payload) return;
-        renderAll();
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            resizeTimer = null;
+            renderAll();
+        }, 250);
     }, { passive: true });
 
     (async () => {

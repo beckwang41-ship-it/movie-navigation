@@ -162,6 +162,86 @@ test.describe('极映空间 - 核心功能测试', () => {
         await expect(page.locator('#pan-search-meta')).toContainText('阿里云盘 5');
     });
 
+    test('首页网盘搜索会先展示快速结果，再补充 TG 实时结果', async ({ page }) => {
+        await page.route('**/api/search**', async (route) => {
+            const url = new URL(route.request().url());
+            const stage = url.searchParams.get('stage') || '';
+
+            if (stage === 'tg_live') {
+                await new Promise((resolve) => setTimeout(resolve, 500));
+                await route.fulfill({
+                    status: 200,
+                    contentType: 'application/json',
+                    body: JSON.stringify({
+                        code: 0,
+                        message: 'success',
+                        data: {
+                            total: 1,
+                            merged_by_type: {
+                                baidu: [
+                                    {
+                                        url: 'https://pan.baidu.com/s/tg-live-demo',
+                                        password: 'abcd',
+                                        note: 'TG 补充结果',
+                                        datetime: '2026-04-08T12:01:00.000Z',
+                                        source: 'tg:demo',
+                                    },
+                                ],
+                            },
+                            meta: {
+                                stage: 'tg_live',
+                                is_incremental: true,
+                            },
+                        },
+                    }),
+                });
+                return;
+            }
+
+            await route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({
+                    code: 0,
+                    message: 'success',
+                    data: {
+                        total: 1,
+                        merged_by_type: {
+                            aliyun: [
+                                {
+                                    url: 'https://www.alipan.com/s/fast-demo',
+                                    password: '',
+                                    note: '快速结果',
+                                    datetime: '2026-04-08T12:00:00.000Z',
+                                    source: '',
+                                },
+                            ],
+                        },
+                        meta: {
+                            stage: 'fast',
+                            has_more: true,
+                            pending_sources: ['tg_live'],
+                        },
+                    },
+                }),
+            });
+        });
+
+        await page.goto('/');
+        await page.locator('#site-search').fill('太阳之子');
+        await page.locator('#pan-search-btn').click();
+
+        await expect(page.locator('#pan-search-modal')).toBeVisible();
+        await expect(page.locator('#pan-search-meta')).toContainText('全部网盘 1');
+        await expect(page.locator('#pan-search-results')).toContainText('快速结果');
+        await expect(page.locator('#search-count')).toContainText('正在补充 TG 实时结果');
+
+        await expect(page.locator('#pan-search-meta')).toContainText('全部网盘 2');
+        await expect(page.locator('#pan-search-meta')).toContainText('阿里云盘 1');
+        await expect(page.locator('#pan-search-meta')).toContainText('百度网盘 1');
+        await expect(page.locator('#pan-search-results')).toContainText('TG 补充结果');
+    });
+
     test('首页点击顶部网盘数量标签后只显示对应网盘结果', async ({ page }) => {
         await page.route('**/api/search**', async (route) => {
             const buildItems = (prefix, count, label) => Array.from({ length: count }, (_, i) => ({

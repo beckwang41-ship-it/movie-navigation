@@ -24,6 +24,7 @@ const TG_CHANNELS = (process.env.TG_CHANNELS || 'dianying4k,QukanMovie,vip115hot
   .split(',')
   .map((v) => v.trim())
   .filter(Boolean);
+const TG_LIVE_API_BASE = String(process.env.TG_LIVE_API_BASE || '').trim().replace(/\/+$/, '');
 const TG_CONCURRENCY = Math.max(1, Math.min(Number(process.env.TG_CONCURRENCY || 4), 12));
 const TG_TIMEOUT_MS = Math.max(5000, Math.min(Number(process.env.TG_TIMEOUT_MS || 12000), 30000));
 
@@ -97,6 +98,31 @@ const CLDI_TIMEOUT_MS = Math.max(3000, Math.min(Number(process.env.CLDI_TIMEOUT_
 const CLDI_MAX_PAGES = Math.max(1, Math.min(Number(process.env.CLDI_MAX_PAGES || 3), 5));
 const CLDI_MAX_ITEMS = Math.max(10, Math.min(Number(process.env.CLDI_MAX_ITEMS || 120), 400));
 
+const PAN666_ENABLED = process.env.PAN666_ENABLED !== 'false';
+const PAN666_API_URL = process.env.PAN666_API_URL || 'https://pan666.net/api/discussions';
+const PAN666_TIMEOUT_MS = Math.max(3000, Math.min(Number(process.env.PAN666_TIMEOUT_MS || 12000), 25000));
+const PAN666_PAGE_SIZE = Math.max(10, Math.min(Number(process.env.PAN666_PAGE_SIZE || 50), 100));
+const PAN666_MAX_PAGES = Math.max(1, Math.min(Number(process.env.PAN666_MAX_PAGES || 2), 4));
+const PAN666_MAX_ITEMS = Math.max(10, Math.min(Number(process.env.PAN666_MAX_ITEMS || 120), 300));
+
+const XDPAN_ENABLED = process.env.XDPAN_ENABLED !== 'false';
+const XDPAN_BASE_URL = (process.env.XDPAN_BASE_URL || 'https://xiongdipan.com').replace(/\/+$/, '');
+const XDPAN_TIMEOUT_MS = Math.max(3000, Math.min(Number(process.env.XDPAN_TIMEOUT_MS || 12000), 25000));
+const XDPAN_MAX_ITEMS = Math.max(5, Math.min(Number(process.env.XDPAN_MAX_ITEMS || 30), 100));
+const XDPAN_DETAIL_CONCURRENCY = Math.max(1, Math.min(Number(process.env.XDPAN_DETAIL_CONCURRENCY || 6), 16));
+
+const XINJUC_ENABLED = process.env.XINJUC_ENABLED !== 'false';
+const XINJUC_BASE_URL = (process.env.XINJUC_BASE_URL || 'https://www.xinjuc.com').replace(/\/+$/, '');
+const XINJUC_TIMEOUT_MS = Math.max(3000, Math.min(Number(process.env.XINJUC_TIMEOUT_MS || 12000), 25000));
+const XINJUC_MAX_ITEMS = Math.max(5, Math.min(Number(process.env.XINJUC_MAX_ITEMS || 30), 100));
+const XINJUC_DETAIL_CONCURRENCY = Math.max(1, Math.min(Number(process.env.XINJUC_DETAIL_CONCURRENCY || 6), 16));
+
+const HDMOLI_ENABLED = process.env.HDMOLI_ENABLED !== 'false';
+const HDMOLI_BASE_URL = (process.env.HDMOLI_BASE_URL || 'https://www.hdmoli.pro').replace(/\/+$/, '');
+const HDMOLI_TIMEOUT_MS = Math.max(3000, Math.min(Number(process.env.HDMOLI_TIMEOUT_MS || 12000), 25000));
+const HDMOLI_MAX_ITEMS = Math.max(5, Math.min(Number(process.env.HDMOLI_MAX_ITEMS || 30), 100));
+const HDMOLI_DETAIL_CONCURRENCY = Math.max(1, Math.min(Number(process.env.HDMOLI_DETAIL_CONCURRENCY || 6), 16));
+
 const SUSU_ENABLED = process.env.SUSU_ENABLED !== 'false';
 const SUSU_BASE_URL = (process.env.SUSU_BASE_URL || 'https://susuifa.com').replace(/\/+$/, '');
 const SUSU_TIMEOUT_MS = Math.max(3000, Math.min(Number(process.env.SUSU_TIMEOUT_MS || 12000), 25000));
@@ -125,6 +151,10 @@ const GYING_SESSION_TTL_MS = Math.max(10, Math.min(Number(process.env.GYING_SESS
 const EMBEDDED_PROVIDER_TIMEOUT_MS = Math.max(1500, Math.min(Number(process.env.EMBEDDED_PROVIDER_TIMEOUT_MS || 6000), 30000));
 const SEARCH_RESULT_CACHE_TTL_MS = Math.max(5000, Math.min(Number(process.env.SEARCH_RESULT_CACHE_TTL_MS || 120000), 1800000));
 const SEARCH_RESULT_CACHE_MAX = Math.max(50, Math.min(Number(process.env.SEARCH_RESULT_CACHE_MAX || 300), 2000));
+
+const RATE_LIMIT_SEARCH_RPM = Math.max(1, Math.min(Number(process.env.RATE_LIMIT_SEARCH_RPM || 15), 120));
+const RATE_LIMIT_VISIT_RPM = Math.max(1, Math.min(Number(process.env.RATE_LIMIT_VISIT_RPM || 30), 200));
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
 
 const CONTENT_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -310,12 +340,12 @@ function stripHtmlComments(str) {
   return String(str || '').replace(/<!--[\s\S]*?-->/g, ' ');
 }
 
-function makeSearchCacheKey(keyword, cloudTypes) {
+function makeSearchCacheKey(keyword, cloudTypes, stage = 'full') {
   const kw = String(keyword || '').trim().toLowerCase();
   const types = Array.isArray(cloudTypes)
     ? cloudTypes.map((v) => String(v || '').trim().toLowerCase()).filter(Boolean).sort()
     : [];
-  return `${kw}::${types.join(',') || 'all'}`;
+  return `${String(stage || 'full').trim().toLowerCase()}::${kw}::${types.join(',') || 'all'}`;
 }
 
 function cloneJsonSafe(value) {
@@ -378,6 +408,45 @@ function getCachedSearchResult(cacheKey) {
   }
   return cloneJsonSafe(row.value);
 }
+
+/* ---------- IP Rate Limiter ---------- */
+const rateLimitBuckets = new Map();
+
+function getClientIp(req) {
+  const xff = req.headers['x-forwarded-for'];
+  if (xff) return String(xff).split(',')[0].trim();
+  const realIp = req.headers['x-real-ip'];
+  if (realIp) return String(realIp).trim();
+  return req.socket?.remoteAddress || 'unknown';
+}
+
+function checkRateLimit(ip, bucketName, maxPerWindow) {
+  const key = `${bucketName}:${ip}`;
+  const now = Date.now();
+  let bucket = rateLimitBuckets.get(key);
+  if (!bucket) {
+    bucket = { timestamps: [], cleanedAt: now };
+    rateLimitBuckets.set(key, bucket);
+  }
+  // Remove timestamps outside the window
+  bucket.timestamps = bucket.timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+  if (bucket.timestamps.length >= maxPerWindow) {
+    return false; // rate limited
+  }
+  bucket.timestamps.push(now);
+  return true; // allowed
+}
+
+// Periodically clean up stale rate limit entries
+setInterval(() => {
+  const now = Date.now();
+  for (const [key, bucket] of rateLimitBuckets) {
+    bucket.timestamps = bucket.timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+    if (bucket.timestamps.length === 0) {
+      rateLimitBuckets.delete(key);
+    }
+  }
+}, 5 * 60 * 1000).unref();
 
 function setCachedSearchResult(cacheKey, value) {
   if (!cacheKey || !value) return;
@@ -502,6 +571,13 @@ function parseCloudTypes(searchParams) {
   }
 
   return Array.from(new Set(normalized));
+}
+
+function parseSearchStage(searchParams) {
+  const raw = String(searchParams?.get('stage') || '').trim().toLowerCase();
+  if (raw === 'fast') return 'fast';
+  if (raw === 'tg_live') return 'tg_live';
+  return 'full';
 }
 
 function maskUsername(name) {
@@ -1196,6 +1272,83 @@ async function providerTG(keyword, cloudTypes) {
   });
 
   return { name: 'tg', items, errors };
+}
+
+function buildSearchApiUrl(baseUrl, keyword, cloudTypes, stage = '') {
+  const base = String(baseUrl || '').trim().replace(/\/+$/, '');
+  const apiRoot = base.endsWith('/api') ? base : `${base}/api`;
+  const params = new URLSearchParams({
+    kw: keyword,
+    src: 'all',
+    res: 'merge',
+  });
+  if (Array.isArray(cloudTypes) && cloudTypes.length) {
+    params.set('cloud_types', cloudTypes.join(','));
+  }
+  if (stage) {
+    params.set('stage', stage);
+  }
+  return `${apiRoot}/search?${params.toString()}`;
+}
+
+function flattenMergedByType(mergedByType) {
+  const out = [];
+  const merged = mergedByType && typeof mergedByType === 'object' ? mergedByType : {};
+  Object.entries(merged).forEach(([driveType, list]) => {
+    if (!Array.isArray(list)) return;
+    list.forEach((item) => {
+      if (!item || !item.url) return;
+      out.push({
+        drive_type: driveType,
+        url: String(item.url || '').trim(),
+        password: String(item.password || ''),
+        note: String(item.note || '未命名资源'),
+        source: String(item.source || ''),
+        datetime: String(item.datetime || ''),
+      });
+    });
+  });
+  return out;
+}
+
+async function providerTGRemote(keyword, cloudTypes, stage = 'tg_live') {
+  if (!TG_LIVE_API_BASE) {
+    return { name: 'tg', items: [], errors: ['TG_LIVE_API_BASE 未配置'] };
+  }
+
+  const errors = [];
+  const candidates = [
+    buildSearchApiUrl(TG_LIVE_API_BASE, keyword, cloudTypes, stage),
+    buildSearchApiUrl(TG_LIVE_API_BASE, keyword, cloudTypes, ''),
+  ];
+
+  for (let idx = 0; idx < candidates.length; idx += 1) {
+    try {
+      const payload = await fetchJsonWithInit(
+        candidates[idx],
+        {
+          method: 'GET',
+          headers: {
+            Accept: 'application/json, text/plain, */*',
+            'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+          },
+        },
+        EMBEDDED_PROVIDER_TIMEOUT_MS,
+      );
+      if (!payload || Number(payload.code) !== 0 || !payload.data) {
+        throw new Error(`unexpected response: ${String(payload && payload.message ? payload.message : 'unknown')}`);
+      }
+      return {
+        name: 'tg',
+        items: flattenMergedByType(payload.data.merged_by_type),
+        errors,
+      };
+    } catch (err) {
+      errors.push(`${idx === 0 ? 'primary' : 'fallback'}: ${formatError(err)}`);
+    }
+  }
+
+  return { name: 'tg', items: [], errors };
 }
 
 async function providerHunhepan(keyword, cloudTypes) {
@@ -2522,6 +2675,403 @@ async function providerCldi(keyword, cloudTypes) {
   return { name: 'cldi', items, errors };
 }
 
+function mapPan666IncludedContent(included) {
+  const out = new Map();
+  (Array.isArray(included) ? included : []).forEach((entry) => {
+    const postId = String(entry && entry.id ? entry.id : '').trim();
+    const contentHtml = String(entry && entry.attributes && entry.attributes.contentHtml ? entry.attributes.contentHtml : '');
+    if (!postId || !contentHtml) return;
+    out.set(postId, contentHtml);
+  });
+  return out;
+}
+
+async function providerPan666(keyword, cloudTypes) {
+  const offsets = Array.from({ length: PAN666_MAX_PAGES }, (_, idx) => idx * PAN666_PAGE_SIZE);
+  const rows = await mapLimit(offsets, 2, async (offset) => {
+    const url = `${PAN666_API_URL}?filter[q]=${encodeURIComponent(keyword)}&include=mostRelevantPost&page[offset]=${offset}&page[limit]=${PAN666_PAGE_SIZE}`;
+    return fetchJsonWithInit(
+      url,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'application/json, text/plain, */*',
+          Referer: 'https://pan666.net/',
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+        },
+      },
+      PAN666_TIMEOUT_MS,
+    );
+  });
+
+  const items = [];
+  const errors = [];
+
+  rows.forEach((row, idx) => {
+    if (!row) return;
+    if (row.error) {
+      errors.push(`offset=${offsets[idx]}: ${String(row.error)}`);
+      return;
+    }
+
+    const payload = row;
+    const data = Array.isArray(payload && payload.data) ? payload.data : [];
+    const postMap = mapPan666IncludedContent(payload && payload.included);
+    const fallbackContentHtml = Array.from(postMap.values()).join('\n');
+
+    data.forEach((discussion) => {
+      if (items.length >= PAN666_MAX_ITEMS) return;
+
+      const discussionId = String(discussion && discussion.id ? discussion.id : '').trim();
+      const attrs = discussion && discussion.attributes ? discussion.attributes : {};
+      const title = stripHtml(attrs.title || '').replace(/\s+/g, ' ').trim();
+      if (!title) return;
+
+      const relatedPostId = String(
+        discussion
+        && discussion.relationships
+        && discussion.relationships.mostRelevantPost
+        && discussion.relationships.mostRelevantPost.data
+        && discussion.relationships.mostRelevantPost.data.id
+          ? discussion.relationships.mostRelevantPost.data.id
+          : '',
+      ).trim();
+
+      const contentHtml = postMap.get(relatedPostId) || fallbackContentHtml || '';
+      const contentText = stripHtml(contentHtml).replace(/\s+/g, ' ').trim();
+      const keywordText = [title, contentText].filter(Boolean).join(' | ');
+      if (!keywordMatchByTitle(keywordText, keyword)) return;
+
+      const urls = Array.from(new Set(extractUrlCandidates(contentHtml))).filter(Boolean);
+      if (!urls.length) return;
+
+      const note = [title, contentText.slice(0, 160)].filter(Boolean).join(' | ') || title;
+      const password = extractPassword(contentHtml);
+      const datetime = toISODate(attrs.createdAt || attrs.created_at || attrs.lastPostedAt, new Date().toISOString());
+
+      urls.forEach((url) => {
+        if (items.length >= PAN666_MAX_ITEMS) return;
+        const driveType = detectDriveType(url);
+        if (!driveType) return;
+        if (cloudTypes && cloudTypes.length && !cloudTypes.includes(driveType)) return;
+        items.push({
+          drive_type: driveType,
+          url,
+          password: password || extractPassword(url),
+          note,
+          source: discussionId ? `plugin:pan666:${discussionId}` : 'plugin:pan666',
+          datetime,
+        });
+      });
+    });
+  });
+
+  return { name: 'pan666', items, errors };
+}
+
+function parseXdpanSearchCandidates(htmlText, keyword) {
+  const html = String(htmlText || '');
+  const candidates = [];
+  const seen = new Set();
+  const anchorRegex = /<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi;
+  let match;
+
+  while ((match = anchorRegex.exec(html))) {
+    const href = normalizeUrl(match[1] || '');
+    if (!href || /^javascript:/i.test(href) || href === '#') continue;
+    if (!/(?:\/s\/|\/resource\/|\.html(?:[?#]|$))/i.test(href)) continue;
+
+    const title = stripHtml(match[2] || '').replace(/\s+/g, ' ').trim();
+    if (!title) continue;
+
+    const preview = stripHtml(html.slice(Math.max(0, match.index - 200), Math.min(html.length, match.index + 500)))
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!keywordMatchByTitle([title, preview].filter(Boolean).join(' | '), keyword)) continue;
+
+    const detailUrl = resolveAbsoluteUrl(XDPAN_BASE_URL, href);
+    const key = `${detailUrl}|${title}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    candidates.push({
+      title,
+      detailUrl,
+      preview,
+    });
+  }
+
+  return candidates.slice(0, XDPAN_MAX_ITEMS);
+}
+
+async function providerXdpan(keyword, cloudTypes) {
+  let searchHtml = '';
+  try {
+    searchHtml = await fetchTextWithInit(
+      `${XDPAN_BASE_URL}/search?page=1&k=${encodeURIComponent(keyword)}`,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          Referer: `${XDPAN_BASE_URL}/`,
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+        },
+      },
+      XDPAN_TIMEOUT_MS,
+    );
+  } catch (err) {
+    return { name: 'xdpan', items: [], errors: [formatError(err)] };
+  }
+
+  const candidates = parseXdpanSearchCandidates(searchHtml, keyword);
+  if (!candidates.length) return { name: 'xdpan', items: [], errors: [] };
+
+  const rows = await mapLimit(candidates, XDPAN_DETAIL_CONCURRENCY, async (candidate) => {
+    const detailHtml = await fetchTextWithInit(
+      candidate.detailUrl,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          Referer: `${XDPAN_BASE_URL}/`,
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+        },
+      },
+      XDPAN_TIMEOUT_MS,
+    );
+
+    const urls = Array.from(new Set(extractUrlCandidates(detailHtml))).filter(Boolean);
+    if (!urls.length) return [];
+
+    const detailText = stripHtml(detailHtml).replace(/\s+/g, ' ').trim();
+    const password = extractPassword(detailHtml);
+    const datetime = toISODate(
+      (detailHtml.match(/(?:时间|日期)[:：]\s*(\d{4}-\d{1,2}-\d{1,2}(?:\s+\d{1,2}:\d{2}(?::\d{2})?)?)/i) || [])[1] || '',
+      new Date().toISOString(),
+    );
+    const note = [candidate.title, detailText.slice(0, 160)].filter(Boolean).join(' | ') || candidate.title;
+
+    return urls.map((url) => {
+      const driveType = detectDriveType(url);
+      if (!driveType) return null;
+      if (cloudTypes && cloudTypes.length && !cloudTypes.includes(driveType)) return null;
+      return {
+        drive_type: driveType,
+        url,
+        password: password || extractPassword(url),
+        note,
+        source: 'plugin:xdpan',
+        datetime,
+      };
+    }).filter(Boolean);
+  });
+
+  const items = [];
+  const errors = [];
+
+  rows.forEach((row, idx) => {
+    if (!row) return;
+    if (row.error) {
+      errors.push(`detail=${candidates[idx]?.detailUrl || idx}: ${String(row.error)}`);
+      return;
+    }
+    if (Array.isArray(row)) items.push(...row);
+  });
+
+  return { name: 'xdpan', items, errors };
+}
+
+function parseXinjucSearchCandidates(htmlText, keyword) {
+  const html = String(htmlText || '');
+  const candidates = [];
+  const seen = new Set();
+  const articleRegex = /<article[^>]+class="[^"]*post-item[^"]*"[\s\S]*?<\/article>/gi;
+  const articles = html.match(articleRegex) || [];
+
+  articles.forEach((articleHtml) => {
+    if (candidates.length >= XINJUC_MAX_ITEMS) return;
+    const href = normalizeUrl((articleHtml.match(/<a[^>]+href="([^"]+\.html)"/i) || [])[1] || '');
+    const title = stripHtml((articleHtml.match(/<h5[^>]*class="[^"]*post-title[^"]*"[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/i) || [])[1] || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!href || !title) return;
+    if (!keywordMatchByTitle(title, keyword)) return;
+    const detailUrl = resolveAbsoluteUrl(XINJUC_BASE_URL, href);
+    if (seen.has(detailUrl)) return;
+    seen.add(detailUrl);
+    candidates.push({ title, detailUrl });
+  });
+
+  return candidates;
+}
+
+async function providerXinjuc(keyword, cloudTypes) {
+  let searchHtml = '';
+  try {
+    searchHtml = await fetchTextWithInit(
+      `${XINJUC_BASE_URL}/?s=${encodeURIComponent(keyword)}`,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          Referer: XINJUC_BASE_URL,
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+        },
+      },
+      XINJUC_TIMEOUT_MS,
+    );
+  } catch (err) {
+    return { name: 'xinjuc', items: [], errors: [formatError(err)] };
+  }
+
+  const candidates = parseXinjucSearchCandidates(searchHtml, keyword);
+  if (!candidates.length) return { name: 'xinjuc', items: [], errors: [] };
+
+  const rows = await mapLimit(candidates, XINJUC_DETAIL_CONCURRENCY, async (candidate) => {
+    const detailHtml = await fetchTextWithInit(
+      candidate.detailUrl,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          Referer: XINJUC_BASE_URL,
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36',
+        },
+      },
+      XINJUC_TIMEOUT_MS,
+    );
+
+    const contentText = stripHtml(detailHtml).replace(/\s+/g, ' ').trim();
+    const urls = Array.from(new Set(extractUrlCandidates(detailHtml))).filter(Boolean);
+    const password = extractPassword(detailHtml);
+    const datetime = toISODate(
+      (detailHtml.match(/(\d{4}-\d{1,2}-\d{1,2})\s*更新/i) || [])[1] || '',
+      new Date().toISOString(),
+    );
+    const note = [candidate.title, contentText.slice(0, 160)].filter(Boolean).join(' | ') || candidate.title;
+
+    return urls.map((url) => {
+      const driveType = detectDriveType(url);
+      if (!driveType) return null;
+      if (cloudTypes && cloudTypes.length && !cloudTypes.includes(driveType)) return null;
+      return {
+        drive_type: driveType,
+        url,
+        password: password || extractPassword(url),
+        note,
+        source: 'plugin:xinjuc',
+        datetime,
+      };
+    }).filter(Boolean);
+  });
+
+  const items = [];
+  const errors = [];
+  rows.forEach((row, idx) => {
+    if (!row) return;
+    if (row.error) {
+      errors.push(`detail=${candidates[idx]?.detailUrl || idx}: ${String(row.error)}`);
+      return;
+    }
+    if (Array.isArray(row)) items.push(...row);
+  });
+
+  return { name: 'xinjuc', items, errors };
+}
+
+function parseHdmoliSearchCandidates(htmlText, keyword) {
+  const html = String(htmlText || '');
+  const candidates = [];
+  const seen = new Set();
+  const blockRegex = /<li[^>]+class="[^"]*active[^"]*clearfix[^"]*"[\s\S]*?<\/li>/gi;
+  const blocks = html.match(blockRegex) || [];
+
+  blocks.forEach((blockHtml) => {
+    if (candidates.length >= HDMOLI_MAX_ITEMS) return;
+    const href = normalizeUrl((blockHtml.match(/<h4[^>]+class="[^"]*title[^"]*"[\s\S]*?<a[^>]+href="([^"]+)"/i) || [])[1] || '');
+    const title = stripHtml((blockHtml.match(/<h4[^>]+class="[^"]*title[^"]*"[\s\S]*?<a[^>]*>([\s\S]*?)<\/a>/i) || [])[1] || '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!href || !title) return;
+    const summary = stripHtml(blockHtml).replace(/\s+/g, ' ').trim();
+    if (!keywordMatchByTitle([title, summary].filter(Boolean).join(' | '), keyword)) return;
+    const detailUrl = resolveAbsoluteUrl(HDMOLI_BASE_URL, href);
+    if (seen.has(detailUrl)) return;
+    seen.add(detailUrl);
+    candidates.push({ title, detailUrl, summary });
+  });
+
+  return candidates;
+}
+
+async function providerHdmoli(keyword, cloudTypes) {
+  let searchHtml = '';
+  try {
+    searchHtml = await fetchTextWithInit(
+      `${HDMOLI_BASE_URL}/search.php?searchkey=${encodeURIComponent(keyword)}&submit=`,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          Referer: `${HDMOLI_BASE_URL}/`,
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138 Safari/537.36',
+        },
+      },
+      HDMOLI_TIMEOUT_MS,
+    );
+  } catch (err) {
+    return { name: 'hdmoli', items: [], errors: [formatError(err)] };
+  }
+
+  const candidates = parseHdmoliSearchCandidates(searchHtml, keyword);
+  if (!candidates.length) return { name: 'hdmoli', items: [], errors: [] };
+
+  const rows = await mapLimit(candidates, HDMOLI_DETAIL_CONCURRENCY, async (candidate) => {
+    const detailHtml = await fetchTextWithInit(
+      candidate.detailUrl,
+      {
+        method: 'GET',
+        headers: {
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+          Referer: `${HDMOLI_BASE_URL}/`,
+          'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138 Safari/537.36',
+        },
+      },
+      HDMOLI_TIMEOUT_MS,
+    );
+
+    const detailText = stripHtml(detailHtml).replace(/\s+/g, ' ').trim();
+    const urls = Array.from(new Set(extractUrlCandidates(detailHtml))).filter(Boolean);
+    const note = [candidate.title, detailText.slice(0, 160)].filter(Boolean).join(' | ') || candidate.title;
+
+    return urls.map((url) => {
+      const driveType = detectDriveType(url);
+      if (!driveType) return null;
+      if (cloudTypes && cloudTypes.length && !cloudTypes.includes(driveType)) return null;
+      return {
+        drive_type: driveType,
+        url,
+        password: extractPassword(url),
+        note,
+        source: 'plugin:hdmoli',
+        datetime: new Date().toISOString(),
+      };
+    }).filter(Boolean);
+  });
+
+  const items = [];
+  const errors = [];
+  rows.forEach((row, idx) => {
+    if (!row) return;
+    if (row.error) {
+      errors.push(`detail=${candidates[idx]?.detailUrl || idx}: ${String(row.error)}`);
+      return;
+    }
+    if (Array.isArray(row)) items.push(...row);
+  });
+
+  return { name: 'hdmoli', items, errors };
+}
+
 async function searchGyingWithSession(session, keyword, cloudTypes) {
   const runOnce = async (activeSession) => {
     const searchUrl = `https://www.gying.net/s/2-0--1/${encodeURIComponent(keyword)}`;
@@ -2735,8 +3285,9 @@ async function embeddedSearch(incoming) {
     return { status: 400, payload: { code: 400, message: 'kw 参数必填' } };
   }
 
+  const stage = parseSearchStage(incoming.searchParams);
   const cloudTypes = parseCloudTypes(incoming.searchParams);
-  const cacheKey = makeSearchCacheKey(kw, cloudTypes);
+  const cacheKey = makeSearchCacheKey(kw, cloudTypes, stage);
   const cached = getCachedSearchResult(cacheKey);
   if (cached) {
     if (cached?.payload?.data?.meta) {
@@ -2746,25 +3297,38 @@ async function embeddedSearch(incoming) {
     return cached;
   }
 
-  const localItems = searchLocalIndex(kw, cloudTypes);
+  const canUseRemoteTg = Boolean(TG_LIVE_API_BASE);
+  const canUseAnyTg = canUseRemoteTg || TG_ENABLED;
+  const localItems = stage === 'tg_live' ? [] : searchLocalIndex(kw, cloudTypes);
 
   const providers = [];
-  if (HAISOU_ENABLED) providers.push({ name: 'haisou', run: () => providerHaisou(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && TG_ENABLED) providers.push({ name: 'tg', run: () => providerTG(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && HUNHEPAN_ENABLED) providers.push({ name: 'hunhepan', run: () => providerHunhepan(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && WANOU_ENABLED) providers.push({ name: 'wanou', run: () => providerWanou(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && QUARK4K_ENABLED) providers.push({ name: 'quark4k', run: () => providerQuark4k(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && PANTA_ENABLED) providers.push({ name: 'panta', run: () => providerPanta(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && MUOU_ENABLED) providers.push({ name: 'muou', run: () => providerMuou(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && PS138039_ENABLED) providers.push({ name: 'ps138039', run: () => providerPs138039(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && SUSU_ENABLED) providers.push({ name: 'susu', run: () => providerSusu(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && JIKEPAN_ENABLED) providers.push({ name: 'jikepan', run: () => providerJikepan(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && QUPANSOU_ENABLED) providers.push({ name: 'qupansou', run: () => providerQupansou(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && GYING_ENABLED) providers.push({ name: 'gying', run: () => providerGying(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && PANSEARCH_ENABLED) providers.push({ name: 'pansearch', run: () => providerPansearch(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && THEPIRATEBAY_ENABLED) providers.push({ name: 'thepiratebay', run: () => providerThePirateBay(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && NYAA_ENABLED) providers.push({ name: 'nyaa', run: () => providerNyaa(kw, cloudTypes) });
-  if (SEARCH_PROVIDER === 'embedded_multi' && CLDI_ENABLED) providers.push({ name: 'cldi', run: () => providerCldi(kw, cloudTypes) });
+  const includeDomesticProviders = stage !== 'tg_live';
+  const includeTgProviders = stage === 'full' || stage === 'tg_live';
+
+  if (includeDomesticProviders && HAISOU_ENABLED) providers.push({ name: 'haisou', run: () => providerHaisou(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && HUNHEPAN_ENABLED) providers.push({ name: 'hunhepan', run: () => providerHunhepan(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && WANOU_ENABLED) providers.push({ name: 'wanou', run: () => providerWanou(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && QUARK4K_ENABLED) providers.push({ name: 'quark4k', run: () => providerQuark4k(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && PANTA_ENABLED) providers.push({ name: 'panta', run: () => providerPanta(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && MUOU_ENABLED) providers.push({ name: 'muou', run: () => providerMuou(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && PS138039_ENABLED) providers.push({ name: 'ps138039', run: () => providerPs138039(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && SUSU_ENABLED) providers.push({ name: 'susu', run: () => providerSusu(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && JIKEPAN_ENABLED) providers.push({ name: 'jikepan', run: () => providerJikepan(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && QUPANSOU_ENABLED) providers.push({ name: 'qupansou', run: () => providerQupansou(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && GYING_ENABLED) providers.push({ name: 'gying', run: () => providerGying(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && PANSEARCH_ENABLED) providers.push({ name: 'pansearch', run: () => providerPansearch(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && THEPIRATEBAY_ENABLED) providers.push({ name: 'thepiratebay', run: () => providerThePirateBay(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && NYAA_ENABLED) providers.push({ name: 'nyaa', run: () => providerNyaa(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && CLDI_ENABLED) providers.push({ name: 'cldi', run: () => providerCldi(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && PAN666_ENABLED) providers.push({ name: 'pan666', run: () => providerPan666(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && XDPAN_ENABLED) providers.push({ name: 'xdpan', run: () => providerXdpan(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && XINJUC_ENABLED) providers.push({ name: 'xinjuc', run: () => providerXinjuc(kw, cloudTypes) });
+  if (includeDomesticProviders && SEARCH_PROVIDER === 'embedded_multi' && HDMOLI_ENABLED) providers.push({ name: 'hdmoli', run: () => providerHdmoli(kw, cloudTypes) });
+  if (SEARCH_PROVIDER === 'embedded_multi' && includeTgProviders && canUseRemoteTg) {
+    providers.push({ name: 'tg', run: () => providerTGRemote(kw, cloudTypes, stage === 'full' ? 'tg_live' : stage) });
+  } else if (SEARCH_PROVIDER === 'embedded_multi' && includeTgProviders && TG_ENABLED) {
+    providers.push({ name: 'tg', run: () => providerTG(kw, cloudTypes) });
+  }
 
   const onlineResults = [];
   const providerErrors = [];
@@ -2818,6 +3382,7 @@ async function embeddedSearch(incoming) {
 
   const mergedByType = toMergedByType(mergedItems);
   const total = Object.values(mergedByType).reduce((sum, list) => sum + list.length, 0);
+  const pendingSources = stage === 'fast' && canUseAnyTg ? ['tg_live'] : [];
 
   const result = {
     status: 200,
@@ -2828,10 +3393,14 @@ async function embeddedSearch(incoming) {
         total,
         merged_by_type: mergedByType,
         meta: {
+          stage,
           search_provider: SEARCH_PROVIDER,
           online_count: onlineResults.length,
           local_cache_count: localItems.length,
           cache_hit: false,
+          has_more: pendingSources.length > 0,
+          pending_sources: pendingSources,
+          is_incremental: stage === 'tg_live',
           elapsed_ms: Date.now() - startedAt,
           provider_stats: providerStats,
           provider_errors: providerErrors,
@@ -2932,11 +3501,21 @@ const server = http.createServer(async (req, res) => {
     return;
   }
   if (pathname === '/api/search') {
+    const clientIp = getClientIp(req);
+    if (!checkRateLimit(clientIp, 'search', RATE_LIMIT_SEARCH_RPM)) {
+      writeJson(res, 429, { code: 429, message: '请求过于频繁，请稍后再试' });
+      return;
+    }
     await handleSearch(req, res);
     return;
   }
 
   if (pathname === '/api/visit') {
+    const clientIp = getClientIp(req);
+    if (!checkRateLimit(clientIp, 'visit', RATE_LIMIT_VISIT_RPM)) {
+      writeJson(res, 429, { code: 429, message: '请求过于频繁' });
+      return;
+    }
     handleVisit(req, res);
     return;
   }
@@ -2966,6 +3545,11 @@ const server = http.createServer(async (req, res) => {
         thepiratebay_enabled: THEPIRATEBAY_ENABLED,
         nyaa_enabled: NYAA_ENABLED,
         cldi_enabled: CLDI_ENABLED,
+        pan666_enabled: PAN666_ENABLED,
+        xdpan_enabled: XDPAN_ENABLED,
+        xinjuc_enabled: XINJUC_ENABLED,
+        hdmoli_enabled: HDMOLI_ENABLED,
+        tg_live_api_enabled: Boolean(TG_LIVE_API_BASE),
         embedded_provider_timeout_ms: EMBEDDED_PROVIDER_TIMEOUT_MS,
         tg_channels: TG_CHANNELS.length,
         hunhepan_apis: HUNHEPAN_APIS.length,
@@ -3002,7 +3586,7 @@ server.listen(PORT, () => {
     console.log(`[server] 搜索模式: pansou_proxy -> ${PANSOU_API_BASE}/api/search`);
   } else {
     console.log(`[server] 搜索模式: ${SEARCH_PROVIDER}`);
-    console.log(`[server] 内置源: haisou=${HAISOU_ENABLED}, tg=${TG_ENABLED ? `on(${TG_CHANNELS.length})` : 'off'}, hunhepan=${HUNHEPAN_ENABLED ? `on(${HUNHEPAN_APIS.length})` : 'off'}, wanou=${WANOU_ENABLED}, quark4k=${QUARK4K_ENABLED}, panta=${PANTA_ENABLED}, muou=${MUOU_ENABLED}, ps138039=${PS138039_ENABLED}, susu=${SUSU_ENABLED}, jikepan=${JIKEPAN_ENABLED}, qupansou=${QUPANSOU_ENABLED}, gying=${GYING_ENABLED ? `on(${loadGyingAccounts().length})` : 'off'}, pansearch=${PANSEARCH_ENABLED}, thepiratebay=${THEPIRATEBAY_ENABLED}, nyaa=${NYAA_ENABLED}, cldi=${CLDI_ENABLED}, local_index=${LOCAL_INDEX_PATH}`);
+    console.log(`[server] 内置源: haisou=${HAISOU_ENABLED}, tg=${TG_ENABLED ? `on(${TG_CHANNELS.length})` : 'off'}, tg_live_api=${TG_LIVE_API_BASE || 'off'}, hunhepan=${HUNHEPAN_ENABLED ? `on(${HUNHEPAN_APIS.length})` : 'off'}, wanou=${WANOU_ENABLED}, quark4k=${QUARK4K_ENABLED}, panta=${PANTA_ENABLED}, muou=${MUOU_ENABLED}, ps138039=${PS138039_ENABLED}, susu=${SUSU_ENABLED}, jikepan=${JIKEPAN_ENABLED}, qupansou=${QUPANSOU_ENABLED}, gying=${GYING_ENABLED ? `on(${loadGyingAccounts().length})` : 'off'}, pansearch=${PANSEARCH_ENABLED}, thepiratebay=${THEPIRATEBAY_ENABLED}, nyaa=${NYAA_ENABLED}, cldi=${CLDI_ENABLED}, pan666=${PAN666_ENABLED}, xdpan=${XDPAN_ENABLED}, xinjuc=${XINJUC_ENABLED}, hdmoli=${HDMOLI_ENABLED}, local_index=${LOCAL_INDEX_PATH}`);
     console.log(`[server] 加速参数: provider_timeout=${EMBEDDED_PROVIDER_TIMEOUT_MS}ms, result_cache_ttl=${SEARCH_RESULT_CACHE_TTL_MS}ms, result_cache_max=${SEARCH_RESULT_CACHE_MAX}`);
   }
 });

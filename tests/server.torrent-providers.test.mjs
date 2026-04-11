@@ -85,6 +85,119 @@ async function startMockTorrentServer() {
       return;
     }
 
+    if (url.pathname === '/pan666') {
+      res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+      res.end(JSON.stringify({
+        links: { next: null },
+        data: [
+          {
+            id: '200',
+            attributes: {
+              title: '太阳之子 Sun Children (2020)',
+            },
+          },
+        ],
+        included: [
+          {
+            id: 'post-200',
+            type: 'posts',
+            attributes: {
+              contentHtml: `
+                <p>阿里盘 https://www.alipan.com/s/sunchildrenali 提取码: 2020</p>
+                <p>百度盘 https://pan.baidu.com/s/1sunchildren?pwd=2020</p>
+              `,
+            },
+          },
+        ],
+      }));
+      return;
+    }
+
+    if (url.pathname === '/xdpan/search') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <div class="post-item">
+            <h2><a href="/resource/300.html">太阳之子 1990</a></h2>
+            <p class="excerpt">经典电影资源</p>
+          </div>
+        </body></html>
+      `);
+      return;
+    }
+
+    if (url.pathname === '/resource/300.html') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <h1>太阳之子 1990</h1>
+          <div class="entry-content">
+            <p>夸克网盘：https://pan.quark.cn/s/xdpansunchildren</p>
+            <p>UC 网盘：https://drive.uc.cn/s/xdpanucsun</p>
+          </div>
+        </body></html>
+      `);
+      return;
+    }
+
+    if (url.pathname === '/xinjuc' || url.pathname === '/xinjuc/') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <div class="row-xs post-list">
+            <article class="post-item">
+              <div class="post-image"><a href="/1234.html">封面</a></div>
+              <h5 class="post-title"><a href="/1234.html">太阳之子（1990）</a></h5>
+            </article>
+          </div>
+        </body></html>
+      `);
+      return;
+    }
+
+    if (url.pathname === '/1234.html') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <article class="article-content">
+            <p>经典电影资源</p>
+            <p>百度网盘：https://pan.baidu.com/s/1xinjucsunchild?pwd=1990</p>
+            <p>提取码：1990</p>
+          </article>
+        </body></html>
+      `);
+      return;
+    }
+
+    if (url.pathname === '/hdmoli/search.php') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <ul id="searchList">
+            <li class="active clearfix">
+              <div class="detail">
+                <h4 class="title"><a href="/movie/5678.html">太阳之子 Sun Children 2020</a></h4>
+              </div>
+            </li>
+          </ul>
+        </body></html>
+      `);
+      return;
+    }
+
+    if (url.pathname === '/movie/5678.html') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <div class="article-content">
+            <p>阿里盘：https://www.alipan.com/s/hdmolisunchild</p>
+            <p>夸克：https://pan.quark.cn/s/hdmoliquarksun</p>
+          </div>
+        </body></html>
+      `);
+      return;
+    }
+
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('not found');
   });
@@ -166,4 +279,144 @@ test('thepiratebay + nyaa + cldi 插件可返回磁力结果', async (t) => {
   assert.ok(search.data.meta.provider_stats.cldi.count >= 1);
   assert.ok(Array.isArray(search.data.merged_by_type.magnet));
   assert.ok(search.data.merged_by_type.magnet.length >= 3);
+});
+
+test('pan666 + xdpan 插件可返回网盘结果', async (t) => {
+  const upstream = await startMockTorrentServer();
+  t.after(async () => {
+    await upstream.close();
+  });
+
+  const port = 19134;
+  const localIndexPath = path.join(os.tmpdir(), `pan_index_pan666_xdpan_${Date.now()}.json`);
+  const child = spawn(process.execPath, ['server.js'], {
+    cwd: PROJECT_ROOT,
+    env: {
+      ...process.env,
+      PORT: String(port),
+      SEARCH_PROVIDER: 'embedded_multi',
+      LOCAL_INDEX_PATH: localIndexPath,
+      HAISOU_ENABLED: 'false',
+      TG_ENABLED: 'false',
+      HUNHEPAN_ENABLED: 'false',
+      WANOU_ENABLED: 'false',
+      QUARK4K_ENABLED: 'false',
+      PANTA_ENABLED: 'false',
+      MUOU_ENABLED: 'false',
+      PS138039_ENABLED: 'false',
+      SUSU_ENABLED: 'false',
+      JIKEPAN_ENABLED: 'false',
+      QUPANSOU_ENABLED: 'false',
+      GYING_ENABLED: 'false',
+      PANSEARCH_ENABLED: 'false',
+      THEPIRATEBAY_ENABLED: 'false',
+      NYAA_ENABLED: 'false',
+      CLDI_ENABLED: 'false',
+      PAN666_ENABLED: 'true',
+      PAN666_API_URL: `${upstream.origin}/pan666`,
+      XDPAN_ENABLED: 'true',
+      XDPAN_BASE_URL: `${upstream.origin}/xdpan`,
+      EMBEDDED_PROVIDER_TIMEOUT_MS: '12000',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+
+  t.after(async () => {
+    if (child.exitCode === null) {
+      child.kill('SIGTERM');
+      await once(child, 'exit').catch(() => {});
+    }
+    try {
+      fs.unlinkSync(localIndexPath);
+    } catch {}
+  });
+
+  await waitForServer(child, port);
+
+  const healthResp = await fetch(`http://127.0.0.1:${port}/api/health`);
+  const health = await healthResp.json();
+  assert.equal(health.data.pan666_enabled, true);
+  assert.equal(health.data.xdpan_enabled, true);
+
+  const searchResp = await fetch(`http://127.0.0.1:${port}/api/search?kw=${encodeURIComponent('太阳之子')}&res=merge&src=all`);
+  const search = await searchResp.json();
+
+  assert.equal(search.code, 0);
+  assert.ok(search.data.meta.provider_stats.pan666.count >= 1);
+  assert.ok(search.data.meta.provider_stats.xdpan.count >= 1);
+  assert.ok(Array.isArray(search.data.merged_by_type.aliyun));
+  assert.ok(Array.isArray(search.data.merged_by_type.quark));
+  assert.ok(search.data.merged_by_type.aliyun.length >= 1);
+  assert.ok(search.data.merged_by_type.quark.length >= 1);
+});
+
+test('xinjuc + hdmoli 插件可返回网盘结果', async (t) => {
+  const upstream = await startMockTorrentServer();
+  t.after(async () => {
+    await upstream.close();
+  });
+
+  const port = 19135;
+  const localIndexPath = path.join(os.tmpdir(), `pan_index_xinjuc_hdmoli_${Date.now()}.json`);
+  const child = spawn(process.execPath, ['server.js'], {
+    cwd: PROJECT_ROOT,
+    env: {
+      ...process.env,
+      PORT: String(port),
+      SEARCH_PROVIDER: 'embedded_multi',
+      LOCAL_INDEX_PATH: localIndexPath,
+      HAISOU_ENABLED: 'false',
+      TG_ENABLED: 'false',
+      HUNHEPAN_ENABLED: 'false',
+      WANOU_ENABLED: 'false',
+      QUARK4K_ENABLED: 'false',
+      PANTA_ENABLED: 'false',
+      MUOU_ENABLED: 'false',
+      PS138039_ENABLED: 'false',
+      SUSU_ENABLED: 'false',
+      JIKEPAN_ENABLED: 'false',
+      QUPANSOU_ENABLED: 'false',
+      GYING_ENABLED: 'false',
+      PANSEARCH_ENABLED: 'false',
+      THEPIRATEBAY_ENABLED: 'false',
+      NYAA_ENABLED: 'false',
+      CLDI_ENABLED: 'false',
+      PAN666_ENABLED: 'false',
+      XDPAN_ENABLED: 'false',
+      XINJUC_ENABLED: 'true',
+      XINJUC_BASE_URL: `${upstream.origin}/xinjuc`,
+      HDMOLI_ENABLED: 'true',
+      HDMOLI_BASE_URL: `${upstream.origin}/hdmoli`,
+      EMBEDDED_PROVIDER_TIMEOUT_MS: '12000',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+
+  t.after(async () => {
+    if (child.exitCode === null) {
+      child.kill('SIGTERM');
+      await once(child, 'exit').catch(() => {});
+    }
+    try {
+      fs.unlinkSync(localIndexPath);
+    } catch {}
+  });
+
+  await waitForServer(child, port);
+
+  const healthResp = await fetch(`http://127.0.0.1:${port}/api/health`);
+  const health = await healthResp.json();
+  assert.equal(health.data.xinjuc_enabled, true);
+  assert.equal(health.data.hdmoli_enabled, true);
+
+  const searchResp = await fetch(`http://127.0.0.1:${port}/api/search?kw=${encodeURIComponent('太阳之子')}&res=merge&src=all`);
+  const search = await searchResp.json();
+
+  assert.equal(search.code, 0);
+  assert.ok(search.data.meta.provider_stats.xinjuc.count >= 1);
+  assert.ok(search.data.meta.provider_stats.hdmoli.count >= 1);
+  assert.ok(Array.isArray(search.data.merged_by_type.baidu));
+  assert.ok(Array.isArray(search.data.merged_by_type.aliyun));
+  assert.ok(search.data.merged_by_type.baidu.length >= 1);
+  assert.ok(search.data.merged_by_type.aliyun.length >= 1);
 });
