@@ -480,6 +480,67 @@ test.describe('极映空间 - 核心功能测试', () => {
         await expect(expandBtn).toHaveText('查看完整榜单 ▼');
     });
 
+    test('首页热播缺图时展示独立占位海报并保持统一宽度', async ({ page }) => {
+        await page.addInitScript(() => {
+            const mockPayload = {
+                update_time: '2026-04-17 10:30:00',
+                douban: {
+                    movie: { 综合: [{ rank: 1, name: '测试电影', rating: '7.1', cover: 'posters/test-movie.jpg', url: 'https://example.com/movie' }] },
+                    tv: { 综合: [{ rank: 1, name: '测试剧集', rating: '7.2', cover: 'posters/test-tv.jpg', url: 'https://example.com/tv' }] },
+                    show: { 综合: [{ rank: 1, name: '测试综艺', rating: '7.3', cover: 'posters/test-show.jpg', url: 'https://example.com/show' }] }
+                },
+                maoyan: [{ rank: 1, name: '测试院线', total: '1234万', cover: 'posters/test-maoyan.jpg', url: 'https://example.com/cinema' }],
+                airing_today: [
+                    {
+                        rank: 9,
+                        name: '超级马力欧银河大电影',
+                        rating: '6.2',
+                        cover: 'posters/not-found-mario.jpg',
+                        platform: '即将更新',
+                        days: '上映3天 · 热度 222',
+                        url: 'https://example.com/mario'
+                    },
+                    {
+                        rank: 10,
+                        name: '风中的洛朗',
+                        rating: '6.1',
+                        cover: 'posters/not-found-laurent.jpg',
+                        platform: '即将更新',
+                        days: '上映2天 · 热度 201',
+                        url: 'https://example.com/laurent'
+                    }
+                ],
+                douban_weekly: [{ rank: 1, name: '测试口碑', trend: '↑2', cover: 'posters/test-weekly.jpg', url: 'https://example.com/weekly' }]
+            };
+
+            const nativeFetch = window.fetch.bind(window);
+            window.fetch = (input, init) => {
+                const url = typeof input === 'string' ? input : String(input && input.url || '');
+                if (url.includes('data/data_') || url.endsWith('data/daily_rankings.json')) {
+                    return Promise.resolve(new Response(JSON.stringify(mockPayload), {
+                        status: 200,
+                        headers: { 'Content-Type': 'application/json' }
+                    }));
+                }
+                return nativeFetch(input, init);
+            };
+        });
+
+        await page.goto('/');
+        await page.locator('#daily-rank-airing-list .airing-card').first().waitFor({ state: 'visible' });
+
+        const fallbackCards = page.locator('#daily-rank-airing-list .airing-card.is-cover-fallback');
+        await expect(fallbackCards).toHaveCount(2);
+        await expect(fallbackCards.nth(0).locator('.airing-card-fallback-title')).toContainText('超级马力欧银河大电影');
+        await expect(fallbackCards.nth(1).locator('.airing-card-fallback-title')).toContainText('风中的洛朗');
+        await expect(fallbackCards.locator('.airing-card-poster img')).toHaveCount(0);
+
+        const widths = await page.locator('#daily-rank-airing-list .airing-card').evaluateAll((nodes) =>
+            nodes.map((node) => Math.round(node.getBoundingClientRect().width))
+        );
+        expect(Math.max(...widths) - Math.min(...widths)).toBeLessThanOrEqual(1);
+    });
+
     test('首页热播轮播箭头会同步 disabled 与 aria-disabled', async ({ page }) => {
         await page.goto('/');
 

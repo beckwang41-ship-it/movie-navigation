@@ -2553,6 +2553,7 @@ body.pan-search-modal-open {
 .airing-card-scroll {
     display: flex;
     gap: 12px;
+    align-items: flex-start;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding: 14px;
@@ -2574,6 +2575,12 @@ body.pan-search-modal-open {
 
 .airing-card {
     flex: 0 0 140px;
+    width: 140px;
+    min-width: 140px;
+    max-width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
     scroll-snap-align: start;
     text-decoration: none;
     color: inherit;
@@ -2598,6 +2605,7 @@ body.pan-search-modal-open {
     border-radius: 10px;
     overflow: hidden;
     background: var(--bg-skeleton);
+    flex: 0 0 auto;
 }
 
 .airing-card-poster img {
@@ -2647,6 +2655,8 @@ body.pan-search-modal-open {
 
 .airing-card-info {
     padding: 8px 2px 4px;
+    width: 100%;
+    min-width: 0;
 }
 
 .airing-card-title {
@@ -2680,6 +2690,34 @@ body.pan-search-modal-open {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.airing-card.is-cover-fallback .airing-card-poster {
+    background:
+        radial-gradient(circle at 20% 18%, rgba(129, 140, 248, 0.28), transparent 28%),
+        linear-gradient(180deg, #151826 0%, #0f1320 100%);
+    border: 1px solid rgba(129, 140, 248, 0.2);
+}
+
+.airing-card-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    background: linear-gradient(180deg, rgba(15, 18, 31, 0.12) 0%, rgba(15, 18, 31, 0.86) 100%);
+}
+
+.airing-card-fallback-title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    color: #f5f7ff;
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
 }
 
 /* ── Airing Carousel Arrows ── */

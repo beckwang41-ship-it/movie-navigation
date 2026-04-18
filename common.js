@@ -907,24 +907,31 @@ function normalizeAiringItems(items) {
     }));
 }
 
-function resolveRankingCover(cover) {
+function resolveRankingCover(cover, options = {}) {
     const fallbackWebp = 'assets/images/posters/webp/poster_00.webp';
     const fallbackJpg = 'assets/images/posters/poster_00.jpg';
-    if (!cover) return [fallbackWebp, fallbackJpg];
+    const includeGlobalFallback = options.includeGlobalFallback !== false;
+    if (!cover) return includeGlobalFallback ? [fallbackWebp, fallbackJpg] : [];
 
     const val = String(cover).trim();
-    if (!val) return [fallbackWebp, fallbackJpg];
+    if (!val) return includeGlobalFallback ? [fallbackWebp, fallbackJpg] : [];
 
     const sources = [];
-    const canMakeWebp = /\.(jpe?g|png)$/i.test(val);
-    if (!/^https?:\/\//i.test(val) && canMakeWebp) {
-        sources.push(val.replace(/\.(jpe?g|png)$/i, '.webp'));
+    const isRemote = /^https?:\/\//i.test(val);
+    if (!isRemote) {
+        if (/\.(jpe?g|png)$/i.test(val)) {
+            sources.push(val.replace(/\.(jpe?g|png)$/i, '.webp'));
+        } else if (/\.webp$/i.test(val)) {
+            sources.push(val.replace(/\.webp$/i, '.jpg'));
+            sources.push(val.replace(/\.webp$/i, '.jpeg'));
+            sources.push(val.replace(/\.webp$/i, '.png'));
+        }
     }
     sources.push(val, fallbackWebp, fallbackJpg);
-    return sources;
+    return includeGlobalFallback ? sources : sources.filter((src) => src !== fallbackWebp && src !== fallbackJpg);
 }
 
-function applyImageSourceChain(img, candidateSources) {
+function applyImageSourceChain(img, candidateSources, options = {}) {
     if (!img) return;
     const sources = [];
     const seen = new Set();
@@ -937,8 +944,15 @@ function applyImageSourceChain(img, candidateSources) {
     if (!sources.length) return;
 
     let idx = 0;
+    let exhausted = false;
     const loadNext = () => {
-        if (idx >= sources.length) return;
+        if (idx >= sources.length) {
+            if (!exhausted && typeof options.onExhausted === 'function') {
+                exhausted = true;
+                options.onExhausted();
+            }
+            return;
+        }
         img.src = sources[idx];
         idx += 1;
     };
@@ -955,7 +969,8 @@ async function fetchDailyRankingPayload() {
         return `${y}${m}${d}`;
     };
     const CACHE_KEY_LAST_SUCCESS_PATH = 'daily_rankings_last_success_path';
-    const RECENT_DAY_SCAN_LIMIT = 14;
+    // Keep the homepage usable even when the repo only has older snapshot data files.
+    const RECENT_DAY_SCAN_LIMIT = 45;
     const now = new Date();
     const isDatedDataPath = (value) => /^data\/data_\d{8}\.json$/.test(String(value || '').trim());
     const getDatedPathOffset = (offset) => {
@@ -1306,7 +1321,27 @@ function initDailyRankings() {
             img.alt = `${item.name}海报`;
             img.loading = 'lazy';
             img.decoding = 'async';
-            applyImageSourceChain(img, resolveRankingCover(item.cover));
+            const applyPosterFallback = () => {
+                if (imgWrap.dataset.coverFallback === '1') return;
+                imgWrap.dataset.coverFallback = '1';
+                card.classList.add('is-cover-fallback');
+                img.remove();
+
+                const fallback = document.createElement('div');
+                fallback.className = 'airing-card-fallback';
+
+                const fallbackTitle = document.createElement('span');
+                fallbackTitle.className = 'airing-card-fallback-title';
+                fallbackTitle.textContent = item.name || '未命名';
+
+                fallback.appendChild(fallbackTitle);
+                imgWrap.appendChild(fallback);
+            };
+            applyImageSourceChain(
+                img,
+                resolveRankingCover(item.cover, { includeGlobalFallback: false }),
+                { onExhausted: applyPosterFallback }
+            );
             imgWrap.appendChild(img);
 
             // Rank badge overlay
