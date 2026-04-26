@@ -1,0 +1,2636 @@
+{
+  "generated_at": "2026-04-24T08:24:08.860352Z",
+  "summary": {
+    "external_total": 201,
+    "ok": 155,
+    "failed": 46
+  },
+  "links": {
+    "http://halihali28.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:271"
+      ],
+      "titles": [
+        "哈哩哈哩"
+      ]
+    },
+    "http://soupian.pro/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:575"
+      ],
+      "titles": [
+        "搜片"
+      ]
+    },
+    "https://acgn.zone": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:313"
+      ],
+      "titles": [
+        "ACG里世界"
+      ]
+    },
+    "http://www.qm5.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "tiyu.html:112"
+      ],
+      "titles": [
+        "球迷网（录像下载）"
+      ]
+    },
+    "https://anime1.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:355"
+      ],
+      "titles": [
+        "Anime1"
+      ]
+    },
+    "http://www.jlpzj.net/forum.php": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:139"
+      ],
+      "titles": [
+        "纪录片之家"
+      ]
+    },
+    "http://www.88kq.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "tiyu.html:84"
+      ],
+      "titles": [
+        "88看球"
+      ]
+    },
+    "https://24hbook.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:107"
+      ],
+      "titles": [
+        "24h搜书"
+      ]
+    },
+    "http://subs.kamigami.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:132"
+      ],
+      "titles": [
+        "诸神字幕组"
+      ]
+    },
+    "https://91mjw.tv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:400"
+      ],
+      "titles": [
+        "91美剧网"
+      ]
+    },
+    "http://screenmusings.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:407"
+      ],
+      "titles": [
+        "ScreenMusings"
+      ]
+    },
+    "https://bangumi.moe/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:376"
+      ],
+      "titles": [
+        "萌番组"
+      ]
+    },
+    "https://animeko.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:334"
+      ],
+      "titles": [
+        "Animeko"
+      ]
+    },
+    "https://2rdh.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:93"
+      ],
+      "titles": [
+        "安娜的档案"
+      ]
+    },
+    "https://comics.inkr.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:254"
+      ],
+      "titles": [
+        "INKR Comics"
+      ]
+    },
+    "https://daycomics.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:247"
+      ],
+      "titles": [
+        "Day Comics"
+      ]
+    },
+    "https://assrt.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:99"
+      ],
+      "titles": [
+        "射手网(伪)"
+      ]
+    },
+    "https://cn.ifn.watch/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:491"
+      ],
+      "titles": [
+        "IFN影视"
+      ]
+    },
+    "https://bks.thefuture.top/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:163"
+      ],
+      "titles": [
+        "thefuture"
+      ]
+    },
+    "https://ddys.la/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:134"
+      ],
+      "titles": [
+        "低端影视"
+      ]
+    },
+    "https://comic-walker.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:240"
+      ],
+      "titles": [
+        "ComicWalker"
+      ]
+    },
+    "https://fmhy.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:141"
+      ],
+      "titles": [
+        "FMHY"
+      ]
+    },
+    "https://docuwiki.net/index.php?title=Main_Page": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:118"
+      ],
+      "titles": [
+        "Docuwiki"
+      ]
+    },
+    "https://forums.mvgroup.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:125"
+      ],
+      "titles": [
+        "MVGroup"
+      ]
+    },
+    "https://dm.xifanacg.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:173"
+      ],
+      "titles": [
+        "稀饭动漫"
+      ]
+    },
+    "https://dyxs39.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:435"
+      ],
+      "titles": [
+        "电影先生"
+      ]
+    },
+    "https://gdpr.tubi.tv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:414"
+      ],
+      "titles": [
+        "Tubi"
+      ]
+    },
+    "https://gaze.run/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:351"
+      ],
+      "titles": [
+        "注视影视"
+      ]
+    },
+    "https://flowus.cn/share/107a313d-9396-4ebc-bb2b-6dde2547a460?code=CZ3ECT": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "app.html:129"
+      ],
+      "titles": [
+        "海阔视界"
+      ]
+    },
+    "https://github.com/TapXWorld/ChinaTextbook": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:128"
+      ],
+      "titles": [
+        "chinatextbook"
+      ]
+    },
+    "https://dimtown.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:145"
+      ],
+      "titles": [
+        "次元小镇"
+      ]
+    },
+    "https://flowus.cn/share/aac6bf05-ae48-411f-a67c-91977658e9af?code=CZ3ECT": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "app.html:88",
+        "app.html:137"
+      ],
+      "titles": [
+        "TVBOX（手机版）",
+        "TVBox"
+      ]
+    },
+    "https://cn.baozimhcn.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:135"
+      ],
+      "titles": [
+        "包子漫画"
+      ]
+    },
+    "https://huolang.vip/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:250"
+      ],
+      "titles": [
+        "火狼动漫"
+      ]
+    },
+    "https://jocydm.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:152"
+      ],
+      "titles": [
+        "囧次元"
+      ]
+    },
+    "https://kgbook.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:156"
+      ],
+      "titles": [
+        "苦瓜书盘"
+      ]
+    },
+    "https://komiic.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:212"
+      ],
+      "titles": [
+        "Komiic漫画"
+      ]
+    },
+    "https://kitsunekko.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:127"
+      ],
+      "titles": [
+        "Kitsunekko"
+      ]
+    },
+    "https://m.g-mh.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:114"
+      ],
+      "titles": [
+        "G站漫画"
+      ]
+    },
+    "https://iseeue.com": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:219"
+      ],
+      "titles": [
+        "iseeue"
+      ]
+    },
+    "https://gqc.ink/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:365"
+      ],
+      "titles": [
+        "共青春影院"
+      ]
+    },
+    "https://liber3.eth.limo/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:177"
+      ],
+      "titles": [
+        "Liber3"
+      ]
+    },
+    "https://103.194.185.51:51123/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:505"
+      ],
+      "titles": [
+        "好好看影视"
+      ]
+    },
+    "https://jys66.top/index.html": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "index.html:41",
+        "index.html:46"
+      ],
+      "titles": []
+    },
+    "https://kxo.moe/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:128"
+      ],
+      "titles": [
+        "KMOX"
+      ]
+    },
+    "https://jiohub.top/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:102"
+      ],
+      "titles": [
+        "JOJO"
+      ]
+    },
+    "https://mycomic.com/cn": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:205"
+      ],
+      "titles": [
+        "MYCOMIC"
+      ]
+    },
+    "https://magazinelib.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:212"
+      ],
+      "titles": [
+        "MagazineLib"
+      ]
+    },
+    "https://hdmoli.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:456"
+      ],
+      "titles": [
+        "HDmoli"
+      ]
+    },
+    "https://mikanani.me/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:362"
+      ],
+      "titles": [
+        "蜜柑计划"
+      ]
+    },
+    "https://mheee.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:198"
+      ],
+      "titles": [
+        "漫自由"
+      ]
+    },
+    "https://manybooks.net": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:184"
+      ],
+      "titles": [
+        "manybooks"
+      ]
+    },
+    "https://openlibrary.org": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:191"
+      ],
+      "titles": [
+        "Open Library"
+      ]
+    },
+    "https://global.bookwalker.jp/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:261"
+      ],
+      "titles": [
+        "BookWalker"
+      ]
+    },
+    "https://saucenao.com": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:327"
+      ],
+      "titles": [
+        "SauceNAO"
+      ]
+    },
+    "https://omofun01.xyz/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:89"
+      ],
+      "titles": [
+        "Omofun动漫"
+      ]
+    },
+    "https://shotdeck.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:421"
+      ],
+      "titles": [
+        "ShotDeck"
+      ]
+    },
+    "https://shop.tvnomi.shop/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:449"
+      ],
+      "titles": [
+        "不太灵影视"
+      ]
+    },
+    "https://nkvod.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:470"
+      ],
+      "titles": [
+        "耐看点播"
+      ]
+    },
+    "https://sszzyy.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:512"
+      ],
+      "titles": [
+        "西瓜影院"
+      ]
+    },
+    "https://subhd.tv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:92"
+      ],
+      "titles": [
+        "SubHD"
+      ]
+    },
+    "https://subscene.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:106"
+      ],
+      "titles": [
+        "Subscene"
+      ]
+    },
+    "https://tinaacg.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:166"
+      ],
+      "titles": [
+        "Tina ACG番剧网"
+      ]
+    },
+    "https://v.ikanbot.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:120"
+      ],
+      "titles": [
+        "爱看机器人"
+      ]
+    },
+    "https://tv.cctv.com/yxg/index.shtml?spm=C28340.P9dhkRStLqPh.EYq0LGFLODJm.68": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:107"
+      ],
+      "titles": [
+        "CCTV纪录片（免费下载）"
+      ]
+    },
+    "https://jilupian.youku.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:86"
+      ],
+      "titles": [
+        "优酷纪录片"
+      ]
+    },
+    "https://sobooks.cc": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:205"
+      ],
+      "titles": [
+        "SoBooks"
+      ]
+    },
+    "https://v.qq.com/doco/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:93"
+      ],
+      "titles": [
+        "腾讯纪录片"
+      ]
+    },
+    "https://wantwatch.me/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:561"
+      ],
+      "titles": [
+        "魔法解析"
+      ]
+    },
+    "https://v2.100fyy8.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:295"
+      ],
+      "titles": [
+        "70看看"
+      ]
+    },
+    "https://storynook.cn/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:226"
+      ],
+      "titles": [
+        "小故事铺"
+      ]
+    },
+    "https://tw.manhuagui.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:142"
+      ],
+      "titles": [
+        "漫画柜"
+      ]
+    },
+    "https://tstrs.me/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:142"
+      ],
+      "titles": [
+        "saltyleo 的书架"
+      ]
+    },
+    "https://www.5dm.link/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:229"
+      ],
+      "titles": [
+        "5DM弹幕网"
+      ]
+    },
+    "https://www.1lou.me/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:148"
+      ],
+      "titles": [
+        "BT之家 1LOU"
+      ]
+    },
+    "https://www.acgndog.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:117"
+      ],
+      "titles": [
+        "次元狗动漫"
+      ]
+    },
+    "https://www.2025copy.com": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:86"
+      ],
+      "titles": [
+        "拷贝漫画"
+      ]
+    },
+    "https://www.bbibi.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:267"
+      ],
+      "titles": [
+        "4K在线影视"
+      ]
+    },
+    "https://www.bilibili.com/documentary/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:100"
+      ],
+      "titles": [
+        "B站纪录片"
+      ]
+    },
+    "https://bgm.tv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:306"
+      ],
+      "titles": [
+        "Bangumi"
+      ]
+    },
+    "https://www.bimiacg.icu/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:278"
+      ],
+      "titles": [
+        "哔咪动漫"
+      ]
+    },
+    "https://www.btbtla.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:162"
+      ],
+      "titles": [
+        "BT影视"
+      ]
+    },
+    "https://www.bestpipe.cn/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:309"
+      ],
+      "titles": [
+        "百思派电影网"
+      ]
+    },
+    "https://www.dalvdm.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:201"
+      ],
+      "titles": [
+        "打驴动漫"
+      ]
+    },
+    "https://www.bugutv.vip": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:547"
+      ],
+      "titles": [
+        "布谷TV"
+      ]
+    },
+    "https://www.damifan.life/": {
+      "status": "ok",
+      "ok": true,
+      "code": 233,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:372"
+      ],
+      "titles": [
+        "大米星球"
+      ]
+    },
+    "https://www.czzymovie.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:99"
+      ],
+      "titles": [
+        "厂长资源"
+      ]
+    },
+    "https://www.chaospace.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:589"
+      ],
+      "titles": [
+        "CHAOSPACE"
+      ]
+    },
+    "https://www.comicat.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:264"
+      ],
+      "titles": [
+        "漫猫动漫"
+      ]
+    },
+    "https://www.dandanju.vip/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:484"
+      ],
+      "titles": [
+        "蛋蛋剧"
+      ]
+    },
+    "https://www.dmhy.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:124"
+      ],
+      "titles": [
+        "动漫花园"
+      ]
+    },
+    "https://www.ezdmw.site/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:257"
+      ],
+      "titles": [
+        "E站弹幕网"
+      ]
+    },
+    "https://www.epubbooks.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:198"
+      ],
+      "titles": [
+        "epubbooks"
+      ]
+    },
+    "https://www.aowu.tv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:131"
+      ],
+      "titles": [
+        "嗷呜动漫"
+      ]
+    },
+    "https://www.fsdm02.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:180"
+      ],
+      "titles": [
+        "番薯动漫"
+      ]
+    },
+    "https://www.duonaovod.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:428"
+      ],
+      "titles": [
+        "多瑙影院"
+      ]
+    },
+    "https://www.freeok.my/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:225"
+      ],
+      "titles": [
+        "FreeOK"
+      ]
+    },
+    "https://www.hisoman.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:149"
+      ],
+      "titles": [
+        "搜漫"
+      ]
+    },
+    "https://www.gutenberg.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:121"
+      ],
+      "titles": [
+        "古登堡计划"
+      ]
+    },
+    "https://www.gyg.la/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:113"
+      ],
+      "titles": [
+        "BTNULL"
+      ]
+    },
+    "https://www.hanfan.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:134"
+      ],
+      "titles": [
+        "韩饭网（韩剧）"
+      ]
+    },
+    "https://www.gugu3.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:299"
+      ],
+      "titles": [
+        "咕咕番"
+      ]
+    },
+    "https://www.ihanman.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:219"
+      ],
+      "titles": [
+        "爱韩漫"
+      ]
+    },
+    "https://www.huarenok.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:246"
+      ],
+      "titles": [
+        "华人OK影院"
+      ]
+    },
+    "https://www.iqiyi.com/jilupian/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "jilupian.html:79"
+      ],
+      "titles": [
+        "爱奇艺纪录片"
+      ]
+    },
+    "https://www.bttwo.me/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:323"
+      ],
+      "titles": [
+        "两个BT"
+      ]
+    },
+    "https://www.jiumodiary.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:135"
+      ],
+      "titles": [
+        "鸠摩搜书"
+      ]
+    },
+    "https://www.jrs04.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "tiyu.html:98"
+      ],
+      "titles": [
+        "JRS直播"
+      ]
+    },
+    "https://www.kisssub.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:369"
+      ],
+      "titles": [
+        "爱恋动漫"
+      ]
+    },
+    "https://www.mangabz.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:100"
+      ],
+      "titles": [
+        "Mangabz"
+      ]
+    },
+    "https://www.fqdm.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:292"
+      ],
+      "titles": [
+        "C哩动漫"
+      ]
+    },
+    "https://www.didahd.pro/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:358"
+      ],
+      "titles": [
+        "嘀嗒影视"
+      ]
+    },
+    "https://www.manhuagou.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:184"
+      ],
+      "titles": [
+        "漫画狗"
+      ]
+    },
+    "https://www.mengdaow.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:236"
+      ],
+      "titles": [
+        "漫岛动漫"
+      ]
+    },
+    "https://www.moefan.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 429,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:159"
+      ],
+      "titles": [
+        "萌番"
+      ]
+    },
+    "https://www.mplay47.cc": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:243"
+      ],
+      "titles": [
+        "萌玩ACG"
+      ]
+    },
+    "https://www.mjf2020.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:526"
+      ],
+      "titles": [
+        "美剧粉"
+      ]
+    },
+    "https://www.nbys.tv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:239"
+      ],
+      "titles": [
+        "泥巴影院"
+      ]
+    },
+    "https://www.netflixgc.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:106"
+      ],
+      "titles": [
+        "奈飞工厂"
+      ]
+    },
+    "https://www.novipnoad.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:281"
+      ],
+      "titles": [
+        "No视频"
+      ]
+    },
+    "https://www.mwcy.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:138"
+      ],
+      "titles": [
+        "喵物次元"
+      ]
+    },
+    "https://www.mgnacg.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:285"
+      ],
+      "titles": [
+        "橘子动漫"
+      ]
+    },
+    "https://www.nivod.vip/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:568"
+      ],
+      "titles": [
+        "泥视频"
+      ]
+    },
+    "https://www.seedhub.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:92"
+      ],
+      "titles": [
+        "SeedHub"
+      ]
+    },
+    "https://www.qifun.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:222"
+      ],
+      "titles": [
+        "柒番"
+      ]
+    },
+    "https://www.lyjxwl.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:302"
+      ],
+      "titles": [
+        "花姐影视"
+      ]
+    },
+    "https://www.opensubtitles.org/": {
+      "status": "ok",
+      "ok": true,
+      "code": 401,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:78"
+      ],
+      "titles": [
+        "OpenSubtitles"
+      ]
+    },
+    "https://www.rebozj.pro/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:316"
+      ],
+      "titles": [
+        "热播之家"
+      ]
+    },
+    "https://www.xmanhua.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:233"
+      ],
+      "titles": [
+        "XManHua"
+      ]
+    },
+    "https://www.manben.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:191"
+      ],
+      "titles": [
+        "漫本"
+      ]
+    },
+    "https://www.yfsp.tv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:218"
+      ],
+      "titles": [
+        "爱壹帆"
+      ]
+    },
+    "https://www.xiaolipan.com/index.html": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:170"
+      ],
+      "titles": [
+        "小力盘"
+      ]
+    },
+    "https://www.sunnafh.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:554"
+      ],
+      "titles": [
+        "新视讯影视"
+      ]
+    },
+    "https://www.ylsp.lv/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:337"
+      ],
+      "titles": [
+        "永乐视频"
+      ]
+    },
+    "https://www.ysttv.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:379"
+      ],
+      "titles": [
+        "影视天堂"
+      ]
+    },
+    "https://www.yoozhibo.net/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "tiyu.html:91"
+      ],
+      "titles": [
+        "优直播"
+      ]
+    },
+    "https://www.yymanhua.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:226"
+      ],
+      "titles": [
+        "YY漫画"
+      ]
+    },
+    "https://www.yckceo.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:156"
+      ],
+      "titles": [
+        "源仓库"
+      ]
+    },
+    "https://www.mwgu.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:107"
+      ],
+      "titles": [
+        "漫蛙"
+      ]
+    },
+    "https://www.yxxq8.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:253"
+      ],
+      "titles": [
+        "映像星球"
+      ]
+    },
+    "https://www.subtitlecat.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:134"
+      ],
+      "titles": [
+        "字幕翻译"
+      ]
+    },
+    "https://www.zhibo8.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "tiyu.html:105"
+      ],
+      "titles": [
+        "直播吧"
+      ]
+    },
+    "https://www.zxzjys.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:183"
+      ],
+      "titles": [
+        "在线之家"
+      ]
+    },
+    "https://www.tnhzmz.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 301,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:127"
+      ],
+      "titles": [
+        "东京不够热（日剧）"
+      ]
+    },
+    "https://www.yjys.cc.ua/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:190"
+      ],
+      "titles": [
+        "缘觉影视"
+      ]
+    },
+    "https://xl01.com.de/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:211"
+      ],
+      "titles": [
+        "修罗影视"
+      ]
+    },
+    "https://www.znds.com/jc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "app.html:96"
+      ],
+      "titles": [
+        "电视APP安装教程"
+      ]
+    },
+    "https://wwwnav.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:100"
+      ],
+      "titles": [
+        "Olib 开源图书"
+      ]
+    },
+    "https://www.toptoon.com": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:93"
+      ],
+      "titles": [
+        "Toptoon"
+      ]
+    },
+    "https://xmsoushu.com": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:149"
+      ],
+      "titles": [
+        "熊猫搜书"
+      ]
+    },
+    "https://yinghezhinan.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:155"
+      ],
+      "titles": [
+        "硬核指南"
+      ]
+    },
+    "https://xn--p3tv7h.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:582"
+      ],
+      "titles": [
+        "影搜"
+      ]
+    },
+    "https://ymck.pro/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:442"
+      ],
+      "titles": [
+        "影猫の仓库"
+      ]
+    },
+    "https://zhuiyingmao10.com/": {
+      "status": "ok",
+      "ok": true,
+      "code": 403,
+      "note": "soft-pass",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:197"
+      ],
+      "titles": [
+        "追影猫"
+      ]
+    },
+    "https://www.yysub.cc/": {
+      "status": "ok",
+      "ok": true,
+      "code": 200,
+      "note": "ok(curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:610",
+        "zimu.html:120"
+      ],
+      "titles": [
+        "人人影视",
+        "人人影视字幕"
+      ]
+    },
+    "https://beian.miit.gov.cn/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "404.html:94",
+        "app.html:164",
+        "dianshiju.html:156",
+        "dianzishu.html:247",
+        "dongman.html:397",
+        "index.html:546",
+        "jilupian.html:160",
+        "manhua.html:282",
+        "tiyu.html:139",
+        "yingshi.html:631",
+        "zimu.html:162"
+      ],
+      "titles": []
+    },
+    "https://01tvb.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>; curl: curl: (6…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:88"
+      ],
+      "titles": [
+        "TVB港剧网"
+      ]
+    },
+    "https://dydytt.net/index.htm": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 404",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:288"
+      ],
+      "titles": [
+        "电影天堂"
+      ]
+    },
+    "https://adys.tv/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 523",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:393"
+      ],
+      "titles": [
+        "爱迪影视"
+      ]
+    },
+    "http://www.88dm.fans/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 502",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:96"
+      ],
+      "titles": [
+        "樱花动漫"
+      ]
+    },
+    "https://olevod.me/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 502",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:232"
+      ],
+      "titles": [
+        "欧乐影院"
+      ]
+    },
+    "https://trace.moe": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:320"
+      ],
+      "titles": [
+        "trace.moe"
+      ]
+    },
+    "https://rumanhua1.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1000)>; curl: curl: (35) LibreSSL/3.3.6: erro…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:177"
+      ],
+      "titles": [
+        "如漫画"
+      ]
+    },
+    "https://www.4khdr.cn/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:260"
+      ],
+      "titles": [
+        "4KHDR世界"
+      ]
+    },
+    "https://www.2rk.cc/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:215"
+      ],
+      "titles": [
+        "二矿动漫"
+      ]
+    },
+    "https://www.5.movie/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:498"
+      ],
+      "titles": [
+        "5点电影"
+      ]
+    },
+    "https://www.agedm.org/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:187"
+      ],
+      "titles": [
+        "AGE动漫"
+      ]
+    },
+    "https://www.axutongxue.top/2023/06/blog-post.html": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "app.html:108"
+      ],
+      "titles": [
+        "ZY Player"
+      ]
+    },
+    "https://www.clicli.us/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 521",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:194"
+      ],
+      "titles": [
+        "clicli动漫"
+      ]
+    },
+    "https://www.a4k.net/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:113"
+      ],
+      "titles": [
+        "A4K字幕"
+      ]
+    },
+    "https://libgen.is": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:114"
+      ],
+      "titles": [
+        "Library Genesis"
+      ]
+    },
+    "https://www.gangjuw.net/index.html": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1000)>; curl: curl: (35) LibreSSL/3.3.6: erro…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:95"
+      ],
+      "titles": [
+        "港剧网"
+      ]
+    },
+    "https://www.jktv.app/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:274"
+      ],
+      "titles": [
+        "即看影视"
+      ]
+    },
+    "https://www.jianpian12.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>; curl: curl: (6…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "app.html:116"
+      ],
+      "titles": [
+        "荐片播放器"
+      ]
+    },
+    "https://www.55dy9.top/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:127"
+      ],
+      "titles": [
+        "555电影"
+      ]
+    },
+    "https://www.hskjjglo.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>; curl: curl: (6…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:477"
+      ],
+      "titles": [
+        "金牌影院"
+      ]
+    },
+    "https://wanwansub.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:113"
+      ],
+      "titles": [
+        "湾湾字幕组"
+      ]
+    },
+    "https://www.kpkr.com/movies": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: EE certificate key too weak (_ssl.c:1000)>; curl: curl…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:169"
+      ],
+      "titles": [
+        "看片狂人"
+      ]
+    },
+    "https://www.laodifang.tv/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1000)>; curl: curl: (6…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:533"
+      ],
+      "titles": [
+        "老地方影院"
+      ]
+    },
+    "https://www.4ksj.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:603"
+      ],
+      "titles": [
+        "4K世界"
+      ]
+    },
+    "https://www.meijutt.net/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:81"
+      ],
+      "titles": [
+        "美剧天堂"
+      ]
+    },
+    "https://www.libvio.cc/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1000)>; curl: curl: (6…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:176"
+      ],
+      "titles": [
+        "LIBVIO"
+      ]
+    },
+    "https://www.jiehua.tv/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:540"
+      ],
+      "titles": [
+        "捷华影视"
+      ]
+    },
+    "https://www.miaowumanhua.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure (_ssl.c:1000)>; curl: curl: (35) LibreSSL/3.3.6…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:163"
+      ],
+      "titles": [
+        "喵呜漫画"
+      ]
+    },
+    "https://m.87kkt.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:386"
+      ],
+      "titles": [
+        "87电影院"
+      ]
+    },
+    "https://www.nyafun.org/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:208"
+      ],
+      "titles": [
+        "NyaFun动漫"
+      ]
+    },
+    "https://www.ncat22.com": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 850",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:204"
+      ],
+      "titles": [
+        "网飞猫"
+      ]
+    },
+    "https://www.sssfun.cc/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "RemoteDisconnected: Remote end closed connection without response; curl: curl: (92) HTTP/2 stream 1 was not closed cleanly: PROTOCOL_ERROR…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:348"
+      ],
+      "titles": [
+        "嘶哩嘶哩"
+      ]
+    },
+    "https://www.podnapisi.net/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "zimu.html:141"
+      ],
+      "titles": [
+        "Podnapisi"
+      ]
+    },
+    "https://www.mxdm6.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:103"
+      ],
+      "titles": [
+        "MX动漫"
+      ]
+    },
+    "https://www.zhishimanhua.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:121"
+      ],
+      "titles": [
+        "芷士漫画"
+      ]
+    },
+    "https://www.yinfans.me/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:596"
+      ],
+      "titles": [
+        "音范丝"
+      ]
+    },
+    "https://www.zzzfun.net/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:341"
+      ],
+      "titles": [
+        "zzzFun"
+      ]
+    },
+    "https://www.zimuxia.cn/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianshiju.html:120",
+        "zimu.html:85"
+      ],
+      "titles": [
+        "FIX字幕侠",
+        "字幕组"
+      ]
+    },
+    "https://www.ntdm8.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 444",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dongman.html:110"
+      ],
+      "titles": [
+        "NT动漫"
+      ]
+    },
+    "https://zh.z-library.sk/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "http 503",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "dianzishu.html:86"
+      ],
+      "titles": [
+        "Z-Library"
+      ]
+    },
+    "https://txquu.com/": {
+      "status": "timeout",
+      "ok": false,
+      "code": null,
+      "note": "TimeoutError: The read operation timed out; http 500 (curl)",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:519"
+      ],
+      "titles": [
+        "泰小圈"
+      ]
+    },
+    "https://yingshi.shop/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:330"
+      ],
+      "titles": [
+        "影视工厂"
+      ]
+    },
+    "https://www.xxjio.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:463"
+      ],
+      "titles": [
+        "趣映坊影视"
+      ]
+    },
+    "https://www.yunman.cc/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "manhua.html:170"
+      ],
+      "titles": [
+        "云漫"
+      ]
+    },
+    "https://www.zjkrmv.com/": {
+      "status": "down",
+      "ok": false,
+      "code": null,
+      "note": "URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1000)>; curl: curl: (35) LibreSS…",
+      "checked_at": "2026-04-24T08:24:08.860352Z",
+      "sources": [
+        "yingshi.html:344"
+      ],
+      "titles": [
+        "追剧狂人"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2797 @@
+{
+    "update_time": "2026-03-16 11:26:07",
+    "douban_weekly": [
+        {
+            "rank": 1,
+            "name": "爱的证明",
+            "trend": "-",
+            "cover": "posters/爱的证明_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/36919136/"
+        },
+        {
+            "rank": 2,
+            "name": "东京出租车",
+            "trend": "-",
+            "cover": "posters/东京出租车_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/37213104/"
+        },
+        {
+            "rank": 3,
+            "name": "诗人",
+            "trend": "-",
+            "cover": "posters/诗人_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/36207047/"
+        },
+        {
+            "rank": 4,
+            "name": "好孩子",
+            "trend": "↑ 1",
+            "cover": "posters/好孩子_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/36085606/"
+        },
+        {
+            "rank": 5,
+            "name": "遇见世界",
+            "trend": "↓ 1",
+            "cover": "posters/遇见世界_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/36689647/"
+        },
+        {
+            "rank": 6,
+            "name": "新凯旋门",
+            "trend": "↑ 1",
+            "cover": "posters/新凯旋门_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/36728357/"
+        },
+        {
+            "rank": 7,
+            "name": "后来的我们",
+            "trend": "↓ 1",
+            "cover": "posters/后来的我们_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/35930441/"
+        },
+        {
+            "rank": 8,
+            "name": "局外人",
+            "trend": "-",
+            "cover": "posters/局外人_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/37284351/"
+        },
+        {
+            "rank": 9,
+            "name": "团战之夜",
+            "trend": "↑ 2",
+            "cover": "posters/团战之夜_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/36777886/"
+        },
+        {
+            "rank": 10,
+            "name": "孔雀舞曲",
+            "trend": "↑ 1",
+            "cover": "posters/孔雀舞曲_douban.jpg",
+            "platform": "",
+            "url": "https://movie.douban.com/subject/26335563/"
+        }
+    ],
+    "douban": {
+        "movie": {
+            "综合": [
+                {
+                    "rank": 1,
+                    "name": "至尊马蒂",
+                    "rating": "7.3",
+                    "cover": "posters/至尊马蒂_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36691620/"
+                },
+                {
+                    "rank": 2,
+                    "name": "侵略机器",
+                    "rating": "6.4",
+                    "cover": "posters/侵略机器_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35900174/"
+                },
+                {
+                    "rank": 3,
+                    "name": "危情蜻蜓",
+                    "rating": "7.0",
+                    "cover": "posters/危情蜻蜓_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36899331/"
+                },
+                {
+                    "rank": 4,
+                    "name": "马拉加街夕阳红",
+                    "rating": "7.5",
+                    "cover": "posters/马拉加街夕阳红_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36900800/"
+                },
+                {
+                    "rank": 5,
+                    "name": "火拼",
+                    "rating": "6.0",
+                    "cover": "posters/火拼_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36208896/"
+                },
+                {
+                    "rank": 6,
+                    "name": "东京出租车",
+                    "rating": "7.9",
+                    "cover": "posters/东京出租车_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37213104/"
+                },
+                {
+                    "rank": 7,
+                    "name": "用武之地",
+                    "rating": "7.2",
+                    "cover": "posters/用武之地_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35461578/"
+                },
+                {
+                    "rank": 8,
+                    "name": "哈姆奈特",
+                    "rating": "7.9",
+                    "cover": "posters/哈姆奈特_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35618471/"
+                },
+                {
+                    "rank": 9,
+                    "name": "家弑服务",
+                    "rating": "7.1",
+                    "cover": "posters/家弑服务_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36367195/"
+                },
+                {
+                    "rank": 10,
+                    "name": "你行！你上！",
+                    "rating": "6.7",
+                    "cover": "posters/你行你上_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36767956/"
+                },
+                {
+                    "rank": 11,
+                    "name": "你好，爱美丽",
+                    "rating": "8.0",
+                    "cover": "posters/你好爱美丽_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36394612/"
+                },
+                {
+                    "rank": 12,
+                    "name": "局外人",
+                    "rating": "7.2",
+                    "cover": "posters/局外人_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37284351/"
+                },
+                {
+                    "rank": 13,
+                    "name": "庇护之地",
+                    "rating": "6.0",
+                    "cover": "posters/庇护之地_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36892468/"
+                },
+                {
+                    "rank": 14,
+                    "name": "女孩",
+                    "rating": "7.2",
+                    "cover": "posters/女孩_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36986482/"
+                },
+                {
+                    "rank": 15,
+                    "name": "情感价值",
+                    "rating": "7.6",
+                    "cover": "posters/情感价值_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36413501/"
+                },
+                {
+                    "rank": 16,
+                    "name": "团战之夜",
+                    "rating": "6.8",
+                    "cover": "posters/团战之夜_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36777886/"
+                },
+                {
+                    "rank": 17,
+                    "name": "爱的证明",
+                    "rating": "8.1",
+                    "cover": "posters/爱的证明_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36919136/"
+                },
+                {
+                    "rank": 18,
+                    "name": "极限审判",
+                    "rating": "7.3",
+                    "cover": "posters/极限审判_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36749573/"
+                },
+                {
+                    "rank": 19,
+                    "name": "不过是上班",
+                    "rating": "6.0",
+                    "cover": "posters/不过是上班_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37193378/"
+                },
+                {
+                    "rank": 20,
+                    "name": "密探",
+                    "rating": "7.8",
+                    "cover": "posters/密探_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36697078/"
+                }
+            ],
+            "华语": [
+                {
+                    "rank": 1,
+                    "name": "哪吒之魔童闹海",
+                    "rating": "8.4",
+                    "cover": "posters/哪吒之魔童闹海_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/34780991/"
+                },
+                {
+                    "rank": 2,
+                    "name": "浪浪山小妖怪",
+                    "rating": "8.5",
+                    "cover": "posters/浪浪山小妖怪_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36438475/"
+                },
+                {
+                    "rank": 3,
+                    "name": "火拼",
+                    "rating": "6.0",
+                    "cover": "posters/火拼_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36208896/"
+                },
+                {
+                    "rank": 4,
+                    "name": "女孩不平凡",
+                    "rating": "7.2",
+                    "cover": "posters/女孩不平凡_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36576305/"
+                },
+                {
+                    "rank": 5,
+                    "name": "捕风追影",
+                    "rating": "8.1",
+                    "cover": "posters/捕风追影_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36600459/"
+                },
+                {
+                    "rank": 6,
+                    "name": "好东西",
+                    "rating": "8.9",
+                    "cover": "posters/好东西_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36154853/"
+                },
+                {
+                    "rank": 7,
+                    "name": "南京照相馆",
+                    "rating": "8.8",
+                    "cover": "posters/南京照相馆_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36809864/"
+                },
+                {
+                    "rank": 8,
+                    "name": "长安的荔枝",
+                    "rating": "7.5",
+                    "cover": "posters/长安的荔枝_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36185502/"
+                },
+                {
+                    "rank": 9,
+                    "name": "用武之地",
+                    "rating": "7.2",
+                    "cover": "posters/用武之地_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35461578/"
+                },
+                {
+                    "rank": 10,
+                    "name": "抓娃娃",
+                    "rating": "7.1",
+                    "cover": "posters/抓娃娃_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36653918/"
+                },
+                {
+                    "rank": 11,
+                    "name": "罗小黑战记2",
+                    "rating": "8.7",
+                    "cover": "posters/罗小黑战记2_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36448279/"
+                },
+                {
+                    "rank": 12,
+                    "name": "你行！你上！",
+                    "rating": "6.7",
+                    "cover": "posters/你行你上_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36767956/"
+                },
+                {
+                    "rank": 13,
+                    "name": "唐探1900",
+                    "rating": "6.4",
+                    "cover": "posters/唐探1900_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36282639/"
+                },
+                {
+                    "rank": 14,
+                    "name": "破·地狱",
+                    "rating": "8.3",
+                    "cover": "posters/破地狱_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36712987/"
+                },
+                {
+                    "rank": 15,
+                    "name": "震耳欲聋",
+                    "rating": "7.4",
+                    "cover": "posters/震耳欲聋_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37107063/"
+                },
+                {
+                    "rank": 16,
+                    "name": "戏台",
+                    "rating": "7.9",
+                    "cover": "posters/戏台_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35483395/"
+                },
+                {
+                    "rank": 17,
+                    "name": "出走的决心",
+                    "rating": "8.8",
+                    "cover": "posters/出走的决心_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36587974/"
+                },
+                {
+                    "rank": 18,
+                    "name": "我的朋友安德烈",
+                    "rating": "6.8",
+                    "cover": "posters/我的朋友安德烈_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35416504/"
+                },
+                {
+                    "rank": 19,
+                    "name": "寻秦记",
+                    "rating": "6.2",
+                    "cover": "posters/寻秦记_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26389539/"
+                },
+                {
+                    "rank": 20,
+                    "name": "匿杀",
+                    "rating": "5.5",
+                    "cover": "posters/匿杀_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36073533/"
+                }
+            ],
+            "欧美": [
+                {
+                    "rank": 1,
+                    "name": "疯狂动物城2",
+                    "rating": "8.3",
+                    "cover": "posters/疯狂动物城2_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26817136/"
+                },
+                {
+                    "rank": 2,
+                    "name": "非穷尽列举",
+                    "rating": "9.2",
+                    "cover": "posters/非穷尽列举_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37293378/"
+                },
+                {
+                    "rank": 3,
+                    "name": "团战之夜",
+                    "rating": "6.8",
+                    "cover": "posters/团战之夜_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36777886/"
+                },
+                {
+                    "rank": 4,
+                    "name": "眨眼之间",
+                    "rating": "6.6",
+                    "cover": "posters/眨眼之间_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36116692/"
+                },
+                {
+                    "rank": 5,
+                    "name": "悬崖绝壁",
+                    "rating": "6.1",
+                    "cover": "posters/悬崖绝壁_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35373284/"
+                },
+                {
+                    "rank": 6,
+                    "name": "F1：狂飙飞车",
+                    "rating": "8.7",
+                    "cover": "posters/F1狂飙飞车_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35689244/"
+                },
+                {
+                    "rank": 7,
+                    "name": "一战再战",
+                    "rating": "8.1",
+                    "cover": "posters/一战再战_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36176155/"
+                },
+                {
+                    "rank": 8,
+                    "name": "家弑服务",
+                    "rating": "7.1",
+                    "cover": "posters/家弑服务_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36367195/"
+                },
+                {
+                    "rank": 9,
+                    "name": "极限审判",
+                    "rating": "7.3",
+                    "cover": "posters/极限审判_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36749573/"
+                },
+                {
+                    "rank": 10,
+                    "name": "哈姆奈特",
+                    "rating": "7.9",
+                    "cover": "posters/哈姆奈特_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35618471/"
+                },
+                {
+                    "rank": 11,
+                    "name": "头脑特工队2",
+                    "rating": "8.4",
+                    "cover": "posters/头脑特工队2_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36090457/"
+                },
+                {
+                    "rank": 12,
+                    "name": "罪人",
+                    "rating": "7.7",
+                    "cover": "posters/罪人_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36742579/"
+                },
+                {
+                    "rank": 13,
+                    "name": "至尊马蒂",
+                    "rating": "7.3",
+                    "cover": "posters/至尊马蒂_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36691620/"
+                },
+                {
+                    "rank": 14,
+                    "name": "某种物质",
+                    "rating": "7.5",
+                    "cover": "posters/某种物质_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35882838/"
+                },
+                {
+                    "rank": 15,
+                    "name": "利刃出鞘3",
+                    "rating": "7.6",
+                    "cover": "posters/利刃出鞘3_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35419153/"
+                },
+                {
+                    "rank": 16,
+                    "name": "碟中谍8：最终清算",
+                    "rating": "7.6",
+                    "cover": "posters/碟中谍8最终清算_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/30433456/"
+                },
+                {
+                    "rank": 17,
+                    "name": "泳者之心",
+                    "rating": "9.0",
+                    "cover": "posters/泳者之心_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26656728/"
+                },
+                {
+                    "rank": 18,
+                    "name": "新·驯龙高手",
+                    "rating": "8.3",
+                    "cover": "posters/新驯龙高手_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36247731/"
+                },
+                {
+                    "rank": 19,
+                    "name": "异形：夺命舰",
+                    "rating": "7.3",
+                    "cover": "posters/异形夺命舰_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35792500/"
+                },
+                {
+                    "rank": 20,
+                    "name": "关于约会的一切",
+                    "rating": "8.1",
+                    "cover": "posters/关于约会的一切_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37067150/"
+                }
+            ],
+            "韩国": [
+                {
+                    "rank": 1,
+                    "name": "无可奈何",
+                    "rating": "7.3",
+                    "cover": "posters/无可奈何_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/4092781/"
+                },
+                {
+                    "rank": 2,
+                    "name": "凶降喜讯",
+                    "rating": "7.7",
+                    "cover": "posters/凶降喜讯_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36909418/"
+                },
+                {
+                    "rank": 3,
+                    "name": "大都市的爱情法",
+                    "rating": "7.9",
+                    "cover": "posters/大都市的爱情法_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36171172/"
+                },
+                {
+                    "rank": 4,
+                    "name": "杀人者报告",
+                    "rating": "7.1",
+                    "cover": "posters/杀人者报告_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36171173/"
+                },
+                {
+                    "rank": 5,
+                    "name": "后来的我们",
+                    "rating": "7.3",
+                    "cover": "posters/后来的我们_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35930441/"
+                },
+                {
+                    "rank": 6,
+                    "name": "3670",
+                    "rating": "7.7",
+                    "cover": "posters/3670_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37284269/"
+                },
+                {
+                    "rank": 7,
+                    "name": "隐藏的面孔",
+                    "rating": "6.3",
+                    "cover": "posters/隐藏的面孔_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35681325/"
+                },
+                {
+                    "rank": 8,
+                    "name": "全知读者视角",
+                    "rating": "6.3",
+                    "cover": "posters/全知读者视角_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35515145/"
+                },
+                {
+                    "rank": 9,
+                    "name": "终极对弈",
+                    "rating": "7.4",
+                    "cover": "posters/终极对弈_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35215516/"
+                },
+                {
+                    "rank": 10,
+                    "name": "野党",
+                    "rating": "6.7",
+                    "cover": "posters/野党_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36437002/"
+                },
+                {
+                    "rank": 11,
+                    "name": "当我的指尖触碰到你的温度时",
+                    "rating": "8.3",
+                    "cover": "posters/当我的指尖触碰到你的温度时_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36744087/"
+                },
+                {
+                    "rank": 12,
+                    "name": "我的僵尸女儿",
+                    "rating": "6.6",
+                    "cover": "posters/我的僵尸女儿_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36936356/"
+                },
+                {
+                    "rank": 13,
+                    "name": "在溪边",
+                    "rating": "7.5",
+                    "cover": "posters/在溪边_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36890035/"
+                },
+                {
+                    "rank": 14,
+                    "name": "大自然对你说了什么",
+                    "rating": "7.5",
+                    "cover": "posters/大自然对你说了什么_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36961962/"
+                },
+                {
+                    "rank": 15,
+                    "name": "逃脱",
+                    "rating": "6.3",
+                    "cover": "posters/逃脱_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35712796/"
+                },
+                {
+                    "rank": 16,
+                    "name": "超异能特攻",
+                    "rating": "6.2",
+                    "cover": "posters/超异能特攻_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35351910/"
+                },
+                {
+                    "rank": 17,
+                    "name": "帅哥们",
+                    "rating": "6.7",
+                    "cover": "posters/帅哥们_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35193100/"
+                },
+                {
+                    "rank": 18,
+                    "name": "孔雀舞曲",
+                    "rating": "6.9",
+                    "cover": "posters/孔雀舞曲_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26335563/"
+                },
+                {
+                    "rank": 19,
+                    "name": "卷卷初恋",
+                    "rating": "7.0",
+                    "cover": "posters/卷卷初恋_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36948664/"
+                },
+                {
+                    "rank": 20,
+                    "name": "梦境",
+                    "rating": "6.4",
+                    "cover": "posters/梦境_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/34453198/"
+                }
+            ],
+            "日本": [
+                {
+                    "rank": 1,
+                    "name": "鲁邦三世：钱形与两个鲁邦",
+                    "rating": "7.5",
+                    "cover": "posters/鲁邦三世钱形与两个鲁邦_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37344363/"
+                },
+                {
+                    "rank": 2,
+                    "name": "机动战士高达 闪光的哈萨维 喀耳刻的魔女",
+                    "rating": "8.0",
+                    "cover": "posters/机动战士高达闪光的哈萨维喀耳刻的魔女_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36117593/"
+                },
+                {
+                    "rank": 3,
+                    "name": "午夜之花",
+                    "rating": "6.1",
+                    "cover": "posters/午夜之花_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37388734/"
+                },
+                {
+                    "rank": 4,
+                    "name": "蓦然回首",
+                    "rating": "8.1",
+                    "cover": "posters/蓦然回首_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36765646/"
+                },
+                {
+                    "rank": 5,
+                    "name": "东京出租车",
+                    "rating": "7.9",
+                    "cover": "posters/东京出租车_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37213104/"
+                },
+                {
+                    "rank": 6,
+                    "name": "初吻",
+                    "rating": "8.0",
+                    "cover": "posters/初吻_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36894170/"
+                },
+                {
+                    "rank": 7,
+                    "name": "人偶之家",
+                    "rating": "7.6",
+                    "cover": "posters/人偶之家_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37134889/"
+                },
+                {
+                    "rank": 8,
+                    "name": "超时空辉夜姬！",
+                    "rating": "8.3",
+                    "cover": "posters/超时空辉夜姬_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37825206/"
+                },
+                {
+                    "rank": 9,
+                    "name": "名侦探柯南：独眼的残像",
+                    "rating": "6.8",
+                    "cover": "posters/名侦探柯南独眼的残像_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36851291/"
+                },
+                {
+                    "rank": 10,
+                    "name": "名侦探柯南：百万美元的五棱星",
+                    "rating": "6.6",
+                    "cover": "posters/名侦探柯南百万美元的五棱星_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36363001/"
+                },
+                {
+                    "rank": 11,
+                    "name": "8号出口",
+                    "rating": "6.3",
+                    "cover": "posters/8号出口_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37178027/"
+                },
+                {
+                    "rank": 12,
+                    "name": "昨日青春",
+                    "rating": "7.9",
+                    "cover": "posters/昨日青春_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36960439/"
+                },
+                {
+                    "rank": 13,
+                    "name": "国宝",
+                    "rating": "7.7",
+                    "cover": "posters/国宝_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36766190/"
+                },
+                {
+                    "rank": 14,
+                    "name": "哆啦A梦：大雄的绘画奇遇记",
+                    "rating": "8.2",
+                    "cover": "posters/哆啦A梦大雄的绘画奇遇记_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36809928/"
+                },
+                {
+                    "rank": 15,
+                    "name": "百米。",
+                    "rating": "7.9",
+                    "cover": "posters/百米_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36907263/"
+                },
+                {
+                    "rank": 16,
+                    "name": "临租家庭",
+                    "rating": "7.3",
+                    "cover": "posters/临租家庭_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36650662/"
+                },
+                {
+                    "rank": 17,
+                    "name": "远山淡影",
+                    "rating": "7.0",
+                    "cover": "posters/远山淡影_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36913048/"
+                },
+                {
+                    "rank": 18,
+                    "name": "孤独的美食家 剧场版",
+                    "rating": "7.9",
+                    "cover": "posters/孤独的美食家剧场版_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36959346/"
+                },
+                {
+                    "rank": 19,
+                    "name": "最后的里程",
+                    "rating": "7.0",
+                    "cover": "posters/最后的里程_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36680228/"
+                },
+                {
+                    "rank": 20,
+                    "name": "遇见世界",
+                    "rating": "7.3",
+                    "cover": "posters/遇见世界_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36689647/"
+                }
+            ]
+        },
+        "tv": {
+            "综合": [
+                {
+                    "rank": 1,
+                    "name": "逐玉",
+                    "rating": "",
+                    "cover": "posters/逐玉_douban.jpg",
+                    "platform": "爱奇艺 / 腾讯视频",
+                    "url": "https://movie.douban.com/subject/36554061/"
+                },
+                {
+                    "rank": 2,
+                    "name": "太平年",
+                    "rating": "8.3",
+                    "cover": "posters/太平年_douban.jpg",
+                    "platform": "爱奇艺 / CCTV",
+                    "url": "https://movie.douban.com/subject/36317421/"
+                },
+                {
+                    "rank": 3,
+                    "name": "海贼王(真人版) 第二季",
+                    "rating": "8.8",
+                    "cover": "posters/海贼王真人版第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36559697/"
+                },
+                {
+                    "rank": 4,
+                    "name": "女生规则：禁爱游戏",
+                    "rating": "9.0",
+                    "cover": "posters/女生规则禁爱游戏_douban.jpg",
+                    "platform": "爱奇艺 / GMMTV",
+                    "url": "https://movie.douban.com/subject/37133803/"
+                },
+                {
+                    "rank": 5,
+                    "name": "我的山与海",
+                    "rating": "",
+                    "cover": "posters/我的山与海_douban.jpg",
+                    "platform": "CCTV / 优酷",
+                    "url": "https://movie.douban.com/subject/35725771/"
+                },
+                {
+                    "rank": 6,
+                    "name": "纯真年代的爱情",
+                    "rating": "7.3",
+                    "cover": "posters/纯真年代的爱情_douban.jpg",
+                    "platform": "CCTV / 腾讯视频",
+                    "url": "https://movie.douban.com/subject/35943650/"
+                },
+                {
+                    "rank": 7,
+                    "name": "真相捕捉 第三季",
+                    "rating": "9.3",
+                    "cover": "posters/真相捕捉第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37168326/"
+                },
+                {
+                    "rank": 8,
+                    "name": "除恶",
+                    "rating": "7.4",
+                    "cover": "posters/除恶_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36566053/"
+                },
+                {
+                    "rank": 9,
+                    "name": "生命树",
+                    "rating": "8.3",
+                    "cover": "posters/生命树_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35424715/"
+                },
+                {
+                    "rank": 10,
+                    "name": "她的盛焰",
+                    "rating": "",
+                    "cover": "posters/她的盛焰_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36707547/"
+                },
+                {
+                    "rank": 11,
+                    "name": "莎拉的真伪人生",
+                    "rating": "7.6",
+                    "cover": "posters/莎拉的真伪人生_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/37019235/"
+                },
+                {
+                    "rank": 12,
+                    "name": "订阅男友",
+                    "rating": "7.5",
+                    "cover": "posters/订阅男友_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/37030864/"
+                },
+                {
+                    "rank": 13,
+                    "name": "成何体统",
+                    "rating": "7.2",
+                    "cover": "posters/成何体统_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36514978/"
+                },
+                {
+                    "rank": 14,
+                    "name": "在你灿烂的季节",
+                    "rating": "8.0",
+                    "cover": "posters/在你灿烂的季节_douban.jpg",
+                    "platform": "MBC / Disney+",
+                    "url": "https://movie.douban.com/subject/36544608/"
+                },
+                {
+                    "rank": 15,
+                    "name": "好好的时光",
+                    "rating": "",
+                    "cover": "posters/好好的时光_douban.jpg",
+                    "platform": "CCTV / 芒果TV",
+                    "url": "https://movie.douban.com/subject/36919162/"
+                },
+                {
+                    "rank": 16,
+                    "name": "首席女法医 第一季",
+                    "rating": "",
+                    "cover": "posters/首席女法医第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/3718398/"
+                },
+                {
+                    "rank": 17,
+                    "name": "唐宫奇案之青雾风鸣",
+                    "rating": "6.9",
+                    "cover": "posters/唐宫奇案之青雾风鸣_douban.jpg",
+                    "platform": "优酷 / Netflix",
+                    "url": "https://movie.douban.com/subject/36415590/"
+                },
+                {
+                    "rank": 18,
+                    "name": "神与律师事务所",
+                    "rating": "",
+                    "cover": "posters/神与律师事务所_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37060881/"
+                },
+                {
+                    "rank": 19,
+                    "name": "爱情怎么翻译？",
+                    "rating": "8.4",
+                    "cover": "posters/爱情怎么翻译_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36363991/"
+                },
+                {
+                    "rank": 20,
+                    "name": "七王国的骑士 第一季",
+                    "rating": "8.9",
+                    "cover": "posters/七王国的骑士第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35341071/"
+                }
+            ],
+            "国产剧": [
+                {
+                    "rank": 1,
+                    "name": "逐玉",
+                    "rating": "",
+                    "cover": "posters/逐玉_douban.jpg",
+                    "platform": "爱奇艺 / 腾讯视频",
+                    "url": "https://movie.douban.com/subject/36554061/"
+                },
+                {
+                    "rank": 2,
+                    "name": "太平年",
+                    "rating": "8.3",
+                    "cover": "posters/太平年_douban.jpg",
+                    "platform": "爱奇艺 / CCTV",
+                    "url": "https://movie.douban.com/subject/36317421/"
+                },
+                {
+                    "rank": 3,
+                    "name": "我的山与海",
+                    "rating": "",
+                    "cover": "posters/我的山与海_douban.jpg",
+                    "platform": "CCTV / 优酷",
+                    "url": "https://movie.douban.com/subject/35725771/"
+                },
+                {
+                    "rank": 4,
+                    "name": "纯真年代的爱情",
+                    "rating": "7.3",
+                    "cover": "posters/纯真年代的爱情_douban.jpg",
+                    "platform": "CCTV / 腾讯视频",
+                    "url": "https://movie.douban.com/subject/35943650/"
+                },
+                {
+                    "rank": 5,
+                    "name": "除恶",
+                    "rating": "7.4",
+                    "cover": "posters/除恶_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36566053/"
+                },
+                {
+                    "rank": 6,
+                    "name": "生命树",
+                    "rating": "8.3",
+                    "cover": "posters/生命树_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35424715/"
+                },
+                {
+                    "rank": 7,
+                    "name": "她的盛焰",
+                    "rating": "",
+                    "cover": "posters/她的盛焰_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36707547/"
+                },
+                {
+                    "rank": 8,
+                    "name": "成何体统",
+                    "rating": "7.2",
+                    "cover": "posters/成何体统_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36514978/"
+                },
+                {
+                    "rank": 9,
+                    "name": "好好的时光",
+                    "rating": "",
+                    "cover": "posters/好好的时光_douban.jpg",
+                    "platform": "CCTV / 芒果TV",
+                    "url": "https://movie.douban.com/subject/36919162/"
+                },
+                {
+                    "rank": 10,
+                    "name": "唐宫奇案之青雾风鸣",
+                    "rating": "6.9",
+                    "cover": "posters/唐宫奇案之青雾风鸣_douban.jpg",
+                    "platform": "优酷 / Netflix",
+                    "url": "https://movie.douban.com/subject/36415590/"
+                },
+                {
+                    "rank": 11,
+                    "name": "夜色正浓",
+                    "rating": "7.5",
+                    "cover": "posters/夜色正浓_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36722339/"
+                },
+                {
+                    "rank": 12,
+                    "name": "江湖夜雨十年灯",
+                    "rating": "5.5",
+                    "cover": "posters/江湖夜雨十年灯_douban.jpg",
+                    "platform": "腾讯视频",
+                    "url": "https://movie.douban.com/subject/36449471/"
+                },
+                {
+                    "rank": 13,
+                    "name": "玫瑰丛生",
+                    "rating": "6.3",
+                    "cover": "posters/玫瑰丛生_douban.jpg",
+                    "platform": "腾讯视频 / Viki",
+                    "url": "https://movie.douban.com/subject/35653016/"
+                },
+                {
+                    "rank": 14,
+                    "name": "海市蜃楼",
+                    "rating": "8.3",
+                    "cover": "posters/海市蜃楼_douban.jpg",
+                    "platform": "爱奇艺",
+                    "url": "https://movie.douban.com/subject/36382628/"
+                },
+                {
+                    "rank": 15,
+                    "name": "反人类暴行",
+                    "rating": "8.9",
+                    "cover": "posters/反人类暴行_douban.jpg",
+                    "platform": "江苏卫视 / 优酷",
+                    "url": "https://movie.douban.com/subject/37033221/"
+                },
+                {
+                    "rank": 16,
+                    "name": "大侦探 第十一季",
+                    "rating": "",
+                    "cover": "posters/大侦探第十一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37561280/"
+                },
+                {
+                    "rank": 17,
+                    "name": "九号秘事之黑帷背后",
+                    "rating": "7.3",
+                    "cover": "posters/九号秘事之黑帷背后_douban.jpg",
+                    "platform": "B站",
+                    "url": "https://movie.douban.com/subject/37196710/"
+                },
+                {
+                    "rank": 18,
+                    "name": "潜伏",
+                    "rating": "9.5",
+                    "cover": "posters/潜伏_douban.jpg",
+                    "platform": "东方卫视 / 北京卫视",
+                    "url": "https://movie.douban.com/subject/3314870/"
+                },
+                {
+                    "rank": 19,
+                    "name": "骄阳似我",
+                    "rating": "7.4",
+                    "cover": "posters/骄阳似我_douban.jpg",
+                    "platform": "腾讯视频 / Netflix",
+                    "url": "https://movie.douban.com/subject/35559998/"
+                },
+                {
+                    "rank": 20,
+                    "name": "大明王朝1566",
+                    "rating": "9.8",
+                    "cover": "posters/大明王朝1566_douban.jpg",
+                    "platform": "湖南卫视",
+                    "url": "https://movie.douban.com/subject/2210001/"
+                }
+            ],
+            "欧美剧": [
+                {
+                    "rank": 1,
+                    "name": "海贼王(真人版) 第二季",
+                    "rating": "8.8",
+                    "cover": "posters/海贼王真人版第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36559697/"
+                },
+                {
+                    "rank": 2,
+                    "name": "首席女法医 第一季",
+                    "rating": "",
+                    "cover": "posters/首席女法医第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/3718398/"
+                },
+                {
+                    "rank": 3,
+                    "name": "七王国的骑士 第一季",
+                    "rating": "8.9",
+                    "cover": "posters/七王国的骑士第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35341071/"
+                },
+                {
+                    "rank": 4,
+                    "name": "匹兹堡医护前线 第二季",
+                    "rating": "9.3",
+                    "cover": "posters/匹兹堡医护前线第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37239408/"
+                },
+                {
+                    "rank": 5,
+                    "name": "爱情故事：小约翰·肯尼迪与卡罗琳·贝塞特",
+                    "rating": "7.5",
+                    "cover": "posters/爱情故事小约翰肯尼迪与卡罗琳贝塞特_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35566412/"
+                },
+                {
+                    "rank": 6,
+                    "name": "怪奇物语 第五季",
+                    "rating": "9.2",
+                    "cover": "posters/怪奇物语第五季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35774681/"
+                },
+                {
+                    "rank": 7,
+                    "name": "都是她的错",
+                    "rating": "9.1",
+                    "cover": "posters/都是她的错_douban.jpg",
+                    "platform": "Sky Atlantic / HBO",
+                    "url": "https://movie.douban.com/subject/36778966/"
+                },
+                {
+                    "rank": 8,
+                    "name": "美丽毒素",
+                    "rating": "6.7",
+                    "cover": "posters/美丽毒素_douban.jpg",
+                    "platform": "FX / Hulu",
+                    "url": "https://movie.douban.com/subject/37059654/"
+                },
+                {
+                    "rank": 9,
+                    "name": "猫头鹰谋杀案",
+                    "rating": "8.3",
+                    "cover": "posters/猫头鹰谋杀案_douban.jpg",
+                    "platform": "BBC One / Prime Video",
+                    "url": "https://movie.douban.com/subject/36217454/"
+                },
+                {
+                    "rank": 10,
+                    "name": "可以开干",
+                    "rating": "7.9",
+                    "cover": "posters/可以开干_douban.jpg",
+                    "platform": "HBO / Spectrum On Demand",
+                    "url": "https://movie.douban.com/subject/37100988/"
+                },
+                {
+                    "rank": 11,
+                    "name": "泰迪熊 第二季",
+                    "rating": "8.6",
+                    "cover": "posters/泰迪熊第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36888431/"
+                },
+                {
+                    "rank": 12,
+                    "name": "高等教欲",
+                    "rating": "6.8",
+                    "cover": "posters/高等教欲_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/37260515/"
+                },
+                {
+                    "rank": 13,
+                    "name": "辐射 第二季",
+                    "rating": "8.2",
+                    "cover": "posters/辐射第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36846801/"
+                },
+                {
+                    "rank": 14,
+                    "name": "麦迪逊河谷 第一季",
+                    "rating": "",
+                    "cover": "posters/麦迪逊河谷第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36343500/"
+                },
+                {
+                    "rank": 15,
+                    "name": "同乐者 第一季",
+                    "rating": "8.2",
+                    "cover": "posters/同乐者第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36352371/"
+                },
+                {
+                    "rank": 16,
+                    "name": "雄鸡生活",
+                    "rating": "",
+                    "cover": "posters/雄鸡生活_douban.jpg",
+                    "platform": "HBO / Spectrum On Demand",
+                    "url": "https://movie.douban.com/subject/36904776/"
+                },
+                {
+                    "rank": 17,
+                    "name": "老友记 第十季",
+                    "rating": "9.8",
+                    "cover": "posters/老友记第十季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/3286552/"
+                },
+                {
+                    "rank": 18,
+                    "name": "救援高手 第四季",
+                    "rating": "9.5",
+                    "cover": "posters/救援高手第四季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/27077503/"
+                },
+                {
+                    "rank": 19,
+                    "name": "绝命毒师  第五季",
+                    "rating": "9.7",
+                    "cover": "posters/绝命毒师第五季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/6952149/"
+                },
+                {
+                    "rank": 20,
+                    "name": "绝望写手 第四季",
+                    "rating": "9.1",
+                    "cover": "posters/绝望写手第四季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36910966/"
+                }
+            ],
+            "日剧": [
+                {
+                    "rank": 1,
+                    "name": "钟表馆事件",
+                    "rating": "7.8",
+                    "cover": "posters/钟表馆事件_douban.jpg",
+                    "platform": "Hulu",
+                    "url": "https://movie.douban.com/subject/37168638/"
+                },
+                {
+                    "rank": 2,
+                    "name": "对比的我和你",
+                    "rating": "",
+                    "cover": "posters/对比的我和你_douban.jpg",
+                    "platform": "FOD / Prime Video",
+                    "url": "https://movie.douban.com/subject/38221203/"
+                },
+                {
+                    "rank": 3,
+                    "name": "被女孩子逆推不行吗？",
+                    "rating": "8.0",
+                    "cover": "posters/被女孩子逆推不行吗_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/38243036/"
+                },
+                {
+                    "rank": 4,
+                    "name": "非自然死亡",
+                    "rating": "9.5",
+                    "cover": "posters/非自然死亡_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/27140017/"
+                },
+                {
+                    "rank": 5,
+                    "name": "重启人生",
+                    "rating": "9.4",
+                    "cover": "posters/重启人生_douban.jpg",
+                    "platform": "Nippon TV / KKTV",
+                    "url": "https://movie.douban.com/subject/36156235/"
+                },
+                {
+                    "rank": 6,
+                    "name": "平屋慢生活",
+                    "rating": "8.8",
+                    "cover": "posters/平屋慢生活_douban.jpg",
+                    "platform": "NHK G / Prime Video",
+                    "url": "https://movie.douban.com/subject/37414697/"
+                },
+                {
+                    "rank": 7,
+                    "name": "白色巨塔",
+                    "rating": "9.7",
+                    "cover": "posters/白色巨塔_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/2150220/"
+                },
+                {
+                    "rank": 8,
+                    "name": "假面骑士ZZZ",
+                    "rating": "8.9",
+                    "cover": "posters/假面骑士ZZZ_douban.jpg",
+                    "platform": "tv asahi / Prime Video",
+                    "url": "https://movie.douban.com/subject/37284436/"
+                },
+                {
+                    "rank": 9,
+                    "name": "悠长假期",
+                    "rating": "9.3",
+                    "cover": "posters/悠长假期_douban.jpg",
+                    "platform": "Fuji TV / 东方卫视",
+                    "url": "https://movie.douban.com/subject/1436674/"
+                },
+                {
+                    "rank": 10,
+                    "name": "冬日的什么呀，春日的什么呢",
+                    "rating": "7.2",
+                    "cover": "posters/冬日的什么呀春日的什么呢_douban.jpg",
+                    "platform": "Nippon TV / Netflix",
+                    "url": "https://movie.douban.com/subject/37891202/"
+                },
+                {
+                    "rank": 11,
+                    "name": "四重奏",
+                    "rating": "9.1",
+                    "cover": "posters/四重奏_douban.jpg",
+                    "platform": "TBS / Netflix",
+                    "url": "https://movie.douban.com/subject/26895171/"
+                },
+                {
+                    "rank": 12,
+                    "name": "机动搜查队404",
+                    "rating": "9.1",
+                    "cover": "posters/机动搜查队404_douban.jpg",
+                    "platform": "TBS / Netflix",
+                    "url": "https://movie.douban.com/subject/34969016/"
+                },
+                {
+                    "rank": 13,
+                    "name": "吃饱睡足等幸福",
+                    "rating": "8.3",
+                    "cover": "posters/吃饱睡足等幸福_douban.jpg",
+                    "platform": "NHK G / Prime Video",
+                    "url": "https://movie.douban.com/subject/37113482/"
+                },
+                {
+                    "rank": 14,
+                    "name": "热点",
+                    "rating": "8.8",
+                    "cover": "posters/热点_douban.jpg",
+                    "platform": "Nippon TV / Netflix",
+                    "url": "https://movie.douban.com/subject/36990427/"
+                },
+                {
+                    "rank": 15,
+                    "name": "十角馆事件",
+                    "rating": "7.4",
+                    "cover": "posters/十角馆事件_douban.jpg",
+                    "platform": "Hulu",
+                    "url": "https://movie.douban.com/subject/36700709/"
+                },
+                {
+                    "rank": 16,
+                    "name": "再会～沉默的真相～",
+                    "rating": "7.1",
+                    "cover": "posters/再会沉默的真相_douban.jpg",
+                    "platform": "tv asahi / Netflix",
+                    "url": "https://movie.douban.com/subject/37855030/"
+                },
+                {
+                    "rank": 17,
+                    "name": "胜者即是正义",
+                    "rating": "9.4",
+                    "cover": "posters/胜者即是正义_douban.jpg",
+                    "platform": "Fuji TV / Watcha",
+                    "url": "https://movie.douban.com/subject/10491666/"
+                },
+                {
+                    "rank": 18,
+                    "name": "住宅区的两人",
+                    "rating": "9.3",
+                    "cover": "posters/住宅区的两人_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36902276/"
+                },
+                {
+                    "rank": 19,
+                    "name": "西瓜",
+                    "rating": "9.4",
+                    "cover": "posters/西瓜_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/1986021/"
+                },
+                {
+                    "rank": 20,
+                    "name": "北方谦三 水浒传",
+                    "rating": "7.0",
+                    "cover": "posters/北方谦三水浒传_douban.jpg",
+                    "platform": "WOWOW Prime",
+                    "url": "https://movie.douban.com/subject/37039217/"
+                }
+            ],
+            "韩剧": [
+                {
+                    "rank": 1,
+                    "name": "莎拉的真伪人生",
+                    "rating": "7.6",
+                    "cover": "posters/莎拉的真伪人生_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/37019235/"
+                },
+                {
+                    "rank": 2,
+                    "name": "订阅男友",
+                    "rating": "7.5",
+                    "cover": "posters/订阅男友_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/37030864/"
+                },
+                {
+                    "rank": 3,
+                    "name": "在你灿烂的季节",
+                    "rating": "8.0",
+                    "cover": "posters/在你灿烂的季节_douban.jpg",
+                    "platform": "MBC / Disney+",
+                    "url": "https://movie.douban.com/subject/36544608/"
+                },
+                {
+                    "rank": 4,
+                    "name": "神与律师事务所",
+                    "rating": "",
+                    "cover": "posters/神与律师事务所_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37060881/"
+                },
+                {
+                    "rank": 5,
+                    "name": "爱情怎么翻译？",
+                    "rating": "8.4",
+                    "cover": "posters/爱情怎么翻译_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36363991/"
+                },
+                {
+                    "rank": 6,
+                    "name": "依然闪亮",
+                    "rating": "7.6",
+                    "cover": "posters/依然闪亮_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37071038/"
+                },
+                {
+                    "rank": 7,
+                    "name": "在韩国成为房主的方法",
+                    "rating": "",
+                    "cover": "posters/在韩国成为房主的方法_douban.jpg",
+                    "platform": "tvN / HBO",
+                    "url": "https://movie.douban.com/subject/37194407/"
+                },
+                {
+                    "rank": 8,
+                    "name": "天机试炼场",
+                    "rating": "7.7",
+                    "cover": "posters/天机试炼场_douban.jpg",
+                    "platform": "Disney+ / Hulu",
+                    "url": "https://movie.douban.com/subject/37507947/"
+                },
+                {
+                    "rank": 9,
+                    "name": "卧底洪小姐",
+                    "rating": "7.8",
+                    "cover": "posters/卧底洪小姐_douban.jpg",
+                    "platform": "tvN / Netflix",
+                    "url": "https://movie.douban.com/subject/37070980/"
+                },
+                {
+                    "rank": 10,
+                    "name": "苦尽柑来遇见你",
+                    "rating": "9.4",
+                    "cover": "posters/苦尽柑来遇见你_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/36053256/"
+                },
+                {
+                    "rank": 11,
+                    "name": "模范出租车3",
+                    "rating": "8.6",
+                    "cover": "posters/模范出租车3_douban.jpg",
+                    "platform": "SBS / Netflix",
+                    "url": "https://movie.douban.com/subject/36363117/"
+                },
+                {
+                    "rank": 12,
+                    "name": "请回答1988",
+                    "rating": "9.7",
+                    "cover": "posters/请回答1988_douban.jpg",
+                    "platform": "tvN / Netflix",
+                    "url": "https://movie.douban.com/subject/26302614/"
+                },
+                {
+                    "rank": 13,
+                    "name": "四个愿望",
+                    "rating": "9.4",
+                    "cover": "posters/四个愿望_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/38188936/"
+                },
+                {
+                    "rank": 14,
+                    "name": "给你宇宙",
+                    "rating": "6.4",
+                    "cover": "posters/给你宇宙_douban.jpg",
+                    "platform": "tvN / HBO",
+                    "url": "https://movie.douban.com/subject/37233532/"
+                },
+                {
+                    "rank": 15,
+                    "name": "未婚男女的效率恋爱",
+                    "rating": "6.9",
+                    "cover": "posters/未婚男女的效率恋爱_douban.jpg",
+                    "platform": "JTBC / Viki",
+                    "url": "https://movie.douban.com/subject/37235821/"
+                },
+                {
+                    "rank": 16,
+                    "name": "荣耀：她们的法庭",
+                    "rating": "7.0",
+                    "cover": "posters/荣耀她们的法庭_douban.jpg",
+                    "platform": "ENA / Viu",
+                    "url": "https://movie.douban.com/subject/37261513/"
+                },
+                {
+                    "rank": 17,
+                    "name": "海岸村恰恰恰",
+                    "rating": "8.6",
+                    "cover": "posters/海岸村恰恰恰_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35296153/"
+                },
+                {
+                    "rank": 18,
+                    "name": "未知的首尔",
+                    "rating": "8.6",
+                    "cover": "posters/未知的首尔_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36744090/"
+                },
+                {
+                    "rank": 19,
+                    "name": "机智医生生活",
+                    "rating": "9.5",
+                    "cover": "posters/机智医生生活_douban.jpg",
+                    "platform": "tvN / Netflix",
+                    "url": "https://movie.douban.com/subject/33464863/"
+                },
+                {
+                    "rank": 20,
+                    "name": "公益律师",
+                    "rating": "8.3",
+                    "cover": "posters/公益律师_douban.jpg",
+                    "platform": "tvN / Netflix",
+                    "url": "https://movie.douban.com/subject/37172430/"
+                }
+            ],
+            "动画": [
+                {
+                    "rank": 1,
+                    "name": "逐玉",
+                    "rating": "",
+                    "cover": "posters/逐玉_douban.jpg",
+                    "platform": "爱奇艺 / 腾讯视频",
+                    "url": "https://movie.douban.com/subject/36554061/"
+                },
+                {
+                    "rank": 2,
+                    "name": "太平年",
+                    "rating": "8.3",
+                    "cover": "posters/太平年_douban.jpg",
+                    "platform": "爱奇艺 / CCTV",
+                    "url": "https://movie.douban.com/subject/36317421/"
+                },
+                {
+                    "rank": 3,
+                    "name": "海贼王(真人版) 第二季",
+                    "rating": "8.8",
+                    "cover": "posters/海贼王真人版第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36559697/"
+                },
+                {
+                    "rank": 4,
+                    "name": "女生规则：禁爱游戏",
+                    "rating": "9.0",
+                    "cover": "posters/女生规则禁爱游戏_douban.jpg",
+                    "platform": "爱奇艺 / GMMTV",
+                    "url": "https://movie.douban.com/subject/37133803/"
+                },
+                {
+                    "rank": 5,
+                    "name": "我的山与海",
+                    "rating": "",
+                    "cover": "posters/我的山与海_douban.jpg",
+                    "platform": "CCTV / 优酷",
+                    "url": "https://movie.douban.com/subject/35725771/"
+                },
+                {
+                    "rank": 6,
+                    "name": "纯真年代的爱情",
+                    "rating": "7.3",
+                    "cover": "posters/纯真年代的爱情_douban.jpg",
+                    "platform": "CCTV / 腾讯视频",
+                    "url": "https://movie.douban.com/subject/35943650/"
+                },
+                {
+                    "rank": 7,
+                    "name": "真相捕捉 第三季",
+                    "rating": "9.3",
+                    "cover": "posters/真相捕捉第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37168326/"
+                },
+                {
+                    "rank": 8,
+                    "name": "除恶",
+                    "rating": "7.4",
+                    "cover": "posters/除恶_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36566053/"
+                },
+                {
+                    "rank": 9,
+                    "name": "生命树",
+                    "rating": "8.3",
+                    "cover": "posters/生命树_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35424715/"
+                },
+                {
+                    "rank": 10,
+                    "name": "她的盛焰",
+                    "rating": "",
+                    "cover": "posters/她的盛焰_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36707547/"
+                },
+                {
+                    "rank": 11,
+                    "name": "莎拉的真伪人生",
+                    "rating": "7.6",
+                    "cover": "posters/莎拉的真伪人生_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/37019235/"
+                },
+                {
+                    "rank": 12,
+                    "name": "订阅男友",
+                    "rating": "7.5",
+                    "cover": "posters/订阅男友_douban.jpg",
+                    "platform": "Netflix",
+                    "url": "https://movie.douban.com/subject/37030864/"
+                },
+                {
+                    "rank": 13,
+                    "name": "成何体统",
+                    "rating": "7.2",
+                    "cover": "posters/成何体统_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36514978/"
+                },
+                {
+                    "rank": 14,
+                    "name": "在你灿烂的季节",
+                    "rating": "8.0",
+                    "cover": "posters/在你灿烂的季节_douban.jpg",
+                    "platform": "MBC / Disney+",
+                    "url": "https://movie.douban.com/subject/36544608/"
+                },
+                {
+                    "rank": 15,
+                    "name": "好好的时光",
+                    "rating": "",
+                    "cover": "posters/好好的时光_douban.jpg",
+                    "platform": "CCTV / 芒果TV",
+                    "url": "https://movie.douban.com/subject/36919162/"
+                },
+                {
+                    "rank": 16,
+                    "name": "首席女法医 第一季",
+                    "rating": "",
+                    "cover": "posters/首席女法医第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/3718398/"
+                },
+                {
+                    "rank": 17,
+                    "name": "唐宫奇案之青雾风鸣",
+                    "rating": "6.9",
+                    "cover": "posters/唐宫奇案之青雾风鸣_douban.jpg",
+                    "platform": "优酷 / Netflix",
+                    "url": "https://movie.douban.com/subject/36415590/"
+                },
+                {
+                    "rank": 18,
+                    "name": "神与律师事务所",
+                    "rating": "",
+                    "cover": "posters/神与律师事务所_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37060881/"
+                },
+                {
+                    "rank": 19,
+                    "name": "爱情怎么翻译？",
+                    "rating": "8.4",
+                    "cover": "posters/爱情怎么翻译_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36363991/"
+                },
+                {
+                    "rank": 20,
+                    "name": "七王国的骑士 第一季",
+                    "rating": "8.9",
+                    "cover": "posters/七王国的骑士第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35341071/"
+                }
+            ],
+            "纪录片": [
+                {
+                    "rank": 1,
+                    "name": "河西走廊",
+                    "rating": "9.7",
+                    "cover": "posters/河西走廊_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/24736278/"
+                },
+                {
+                    "rank": 2,
+                    "name": "舌尖上的中国 第一季",
+                    "rating": "9.4",
+                    "cover": "posters/舌尖上的中国第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/10606004/"
+                },
+                {
+                    "rank": 3,
+                    "name": "他乡的童年",
+                    "rating": "8.8",
+                    "cover": "posters/他乡的童年_douban.jpg",
+                    "platform": "优酷",
+                    "url": "https://movie.douban.com/subject/34807388/"
+                },
+                {
+                    "rank": 4,
+                    "name": "地球脉动 第三季",
+                    "rating": "9.7",
+                    "cover": "posters/地球脉动第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/33387357/"
+                },
+                {
+                    "rank": 5,
+                    "name": "中国通史",
+                    "rating": "9.2",
+                    "cover": "posters/中国通史_douban.jpg",
+                    "platform": "CCTV",
+                    "url": "https://movie.douban.com/subject/20515991/"
+                },
+                {
+                    "rank": 6,
+                    "name": "克拉克森的农场 第三季",
+                    "rating": "9.6",
+                    "cover": "posters/克拉克森的农场第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36181862/"
+                },
+                {
+                    "rank": 7,
+                    "name": "约翰·威尔逊的十万个怎么做 第三季",
+                    "rating": "9.1",
+                    "cover": "posters/约翰威尔逊的十万个怎么做第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36151441/"
+                },
+                {
+                    "rank": 8,
+                    "name": "七个世界，一个星球",
+                    "rating": "9.7",
+                    "cover": "posters/七个世界一个星球_douban.jpg",
+                    "platform": "BBC One / HBO",
+                    "url": "https://movie.douban.com/subject/33387353/"
+                },
+                {
+                    "rank": 9,
+                    "name": "人生第一次",
+                    "rating": "9.0",
+                    "cover": "posters/人生第一次_douban.jpg",
+                    "platform": "优酷 / B站",
+                    "url": "https://movie.douban.com/subject/34945795/"
+                },
+                {
+                    "rank": 10,
+                    "name": "守护解放西",
+                    "rating": "8.6",
+                    "cover": "posters/守护解放西_douban.jpg",
+                    "platform": "B站",
+                    "url": "https://movie.douban.com/subject/34800399/"
+                },
+                {
+                    "rank": 11,
+                    "name": "蓝色星球 第二季",
+                    "rating": "9.8",
+                    "cover": "posters/蓝色星球第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26979545/"
+                },
+                {
+                    "rank": 12,
+                    "name": "风味人间5·香料传奇",
+                    "rating": "9.1",
+                    "cover": "posters/风味人间5香料传奇_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37096658/"
+                },
+                {
+                    "rank": 13,
+                    "name": "风味人间 第一季",
+                    "rating": "9.0",
+                    "cover": "posters/风味人间第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/30156039/"
+                },
+                {
+                    "rank": 14,
+                    "name": "王朝 第二季",
+                    "rating": "9.2",
+                    "cover": "posters/王朝第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35306432/"
+                },
+                {
+                    "rank": 15,
+                    "name": "他乡的童年 第二季",
+                    "rating": "9.4",
+                    "cover": "posters/他乡的童年第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36967492/"
+                },
+                {
+                    "rank": 16,
+                    "name": "辛普森：美国制造",
+                    "rating": "9.4",
+                    "cover": "posters/辛普森美国制造_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26681664/"
+                },
+                {
+                    "rank": 17,
+                    "name": "解释一切 第三季",
+                    "rating": "8.3",
+                    "cover": "posters/解释一切第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35513263/"
+                },
+                {
+                    "rank": 18,
+                    "name": "东瀛大宝荐",
+                    "rating": "9.0",
+                    "cover": "posters/东瀛大宝荐_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36666715/"
+                },
+                {
+                    "rank": 19,
+                    "name": "大自然的女王",
+                    "rating": "9.6",
+                    "cover": "posters/大自然的女王_douban.jpg",
+                    "platform": "National Geographic / Disney+",
+                    "url": "https://movie.douban.com/subject/36631684/"
+                },
+                {
+                    "rank": 20,
+                    "name": "抽象：设计的艺术 第二季",
+                    "rating": "9.3",
+                    "cover": "posters/抽象设计的艺术第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/34840075/"
+                }
+            ]
+        },
+        "show": {
+            "综合": [
+                {
+                    "rank": 1,
+                    "name": "现在就出发 第二季",
+                    "rating": "8.8",
+                    "cover": "posters/现在就出发第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36540851/"
+                },
+                {
+                    "rank": 2,
+                    "name": "花儿与少年·丝路季",
+                    "rating": "9.3",
+                    "cover": "posters/花儿与少年丝路季_douban.jpg",
+                    "platform": "湖南卫视 / 芒果TV",
+                    "url": "https://movie.douban.com/subject/36247293/"
+                },
+                {
+                    "rank": 3,
+                    "name": "粉雄救兵 第九季",
+                    "rating": "8.1",
+                    "cover": "posters/粉雄救兵第九季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36642339/"
+                },
+                {
+                    "rank": 4,
+                    "name": "喜剧之王单口季",
+                    "rating": "8.2",
+                    "cover": "posters/喜剧之王单口季_douban.jpg",
+                    "platform": "爱奇艺",
+                    "url": "https://movie.douban.com/subject/36868615/"
+                },
+                {
+                    "rank": 5,
+                    "name": "再见爱人 第四季",
+                    "rating": "6.4",
+                    "cover": "posters/再见爱人第四季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36642447/"
+                },
+                {
+                    "rank": 6,
+                    "name": "明星大侦探 第五季",
+                    "rating": "8.3",
+                    "cover": "posters/明星大侦探第五季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/30446494/"
+                },
+                {
+                    "rank": 7,
+                    "name": "喜人奇妙夜",
+                    "rating": "7.5",
+                    "cover": "posters/喜人奇妙夜_douban.jpg",
+                    "platform": "腾讯视频",
+                    "url": "https://movie.douban.com/subject/36540857/"
+                },
+                {
+                    "rank": 8,
+                    "name": "思想验证区域：The Community",
+                    "rating": "9.5",
+                    "cover": "posters/思想验证区域TheCommunity_douban.jpg",
+                    "platform": "wavve",
+                    "url": "https://movie.douban.com/subject/36722428/"
+                },
+                {
+                    "rank": 9,
+                    "name": "明星大侦探 第一季",
+                    "rating": "9.4",
+                    "cover": "posters/明星大侦探第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26737158/"
+                },
+                {
+                    "rank": 10,
+                    "name": "黑白厨师：料理阶级战争 第一季",
+                    "rating": "8.7",
+                    "cover": "posters/黑白厨师料理阶级战争第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36598424/"
+                },
+                {
+                    "rank": 11,
+                    "name": "克拉克森的农场 第三季",
+                    "rating": "9.6",
+                    "cover": "posters/克拉克森的农场第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36181862/"
+                },
+                {
+                    "rank": 12,
+                    "name": "快乐再出发",
+                    "rating": "9.6",
+                    "cover": "posters/快乐再出发_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35918457/"
+                },
+                {
+                    "rank": 13,
+                    "name": "十三邀 第一季",
+                    "rating": "8.4",
+                    "cover": "posters/十三邀第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26801784/"
+                },
+                {
+                    "rank": 14,
+                    "name": "脱口秀和Ta的朋友们",
+                    "rating": "6.8",
+                    "cover": "posters/脱口秀和Ta的朋友们_douban.jpg",
+                    "platform": "腾讯视频",
+                    "url": "https://movie.douban.com/subject/36742889/"
+                },
+                {
+                    "rank": 15,
+                    "name": "极限挑战 第一季",
+                    "rating": "9.3",
+                    "cover": "posters/极限挑战第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26387728/"
+                },
+                {
+                    "rank": 16,
+                    "name": "女子推理社 第一季",
+                    "rating": "8.5",
+                    "cover": "posters/女子推理社第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35907888/"
+                },
+                {
+                    "rank": 17,
+                    "name": "女子推理社 第二季",
+                    "rating": "8.9",
+                    "cover": "posters/女子推理社第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36642543/"
+                },
+                {
+                    "rank": 18,
+                    "name": "一年一度喜剧大赛",
+                    "rating": "8.6",
+                    "cover": "posters/一年一度喜剧大赛_douban.jpg",
+                    "platform": "爱奇艺",
+                    "url": "https://movie.douban.com/subject/35467072/"
+                },
+                {
+                    "rank": 19,
+                    "name": "快乐再出发 第二季",
+                    "rating": "9.5",
+                    "cover": "posters/快乐再出发第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36036719/"
+                },
+                {
+                    "rank": 20,
+                    "name": "再见爱人 第一季",
+                    "rating": "8.9",
+                    "cover": "posters/再见爱人第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35438177/"
+                }
+            ],
+            "国内": [
+                {
+                    "rank": 1,
+                    "name": "一路前行 第二季",
+                    "rating": "",
+                    "cover": "posters/一路前行第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37021621/"
+                },
+                {
+                    "rank": 2,
+                    "name": "单排喜剧大赛",
+                    "rating": "",
+                    "cover": "posters/单排喜剧大赛_douban.jpg",
+                    "platform": "腾讯视频",
+                    "url": "https://movie.douban.com/subject/36882206/"
+                },
+                {
+                    "rank": 3,
+                    "name": "火星情报局 第七季",
+                    "rating": "",
+                    "cover": "posters/火星情报局第七季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36923907/"
+                },
+                {
+                    "rank": 4,
+                    "name": "她的房间",
+                    "rating": "9.1",
+                    "cover": "posters/她的房间_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37156488/"
+                },
+                {
+                    "rank": 5,
+                    "name": "太阳市集",
+                    "rating": "",
+                    "cover": "posters/太阳市集_douban.jpg",
+                    "platform": "腾讯视频",
+                    "url": "https://movie.douban.com/subject/36941361/"
+                },
+                {
+                    "rank": 6,
+                    "name": "名侦探学院 第八季",
+                    "rating": "",
+                    "cover": "posters/名侦探学院第八季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36642487/"
+                },
+                {
+                    "rank": 7,
+                    "name": "快乐再出发·山海季",
+                    "rating": "8.9",
+                    "cover": "posters/快乐再出发山海季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36533898/"
+                },
+                {
+                    "rank": 8,
+                    "name": "粉雄救兵 第九季",
+                    "rating": "8.1",
+                    "cover": "posters/粉雄救兵第九季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36642339/"
+                },
+                {
+                    "rank": 9,
+                    "name": "名侦探的假期",
+                    "rating": "8.5",
+                    "cover": "posters/名侦探的假期_douban.jpg",
+                    "platform": "芒果TV",
+                    "url": "https://movie.douban.com/subject/37037824/"
+                },
+                {
+                    "rank": 10,
+                    "name": "闪耀的恒星",
+                    "rating": "8.5",
+                    "cover": "posters/闪耀的恒星_douban.jpg",
+                    "platform": "腾讯视频 / Douyin",
+                    "url": "https://movie.douban.com/subject/37116523/"
+                },
+                {
+                    "rank": 11,
+                    "name": "芬兰租房生活",
+                    "rating": "7.6",
+                    "cover": "posters/芬兰租房生活_douban.jpg",
+                    "platform": "tvN / Viu",
+                    "url": "https://movie.douban.com/subject/36978171/"
+                },
+                {
+                    "rank": 12,
+                    "name": "我家那小子·好好生活季",
+                    "rating": "",
+                    "cover": "posters/我家那小子好好生活季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37105453/"
+                },
+                {
+                    "rank": 13,
+                    "name": "白种元的悲惨世界",
+                    "rating": "7.6",
+                    "cover": "posters/白种元的悲惨世界_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36884319/"
+                },
+                {
+                    "rank": 14,
+                    "name": "你们说了算之里院来福战",
+                    "rating": "",
+                    "cover": "posters/你们说了算之里院来福战_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37006231/"
+                },
+                {
+                    "rank": 15,
+                    "name": "声生不息·大湾区季",
+                    "rating": "7.1",
+                    "cover": "posters/声生不息大湾区季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36219121/"
+                },
+                {
+                    "rank": 16,
+                    "name": "风向GO",
+                    "rating": "8.3",
+                    "cover": "posters/风向GO_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/37071142/"
+                },
+                {
+                    "rank": 17,
+                    "name": "奔跑吧·茶马古道篇",
+                    "rating": "6.2",
+                    "cover": "posters/奔跑吧茶马古道篇_douban.jpg",
+                    "platform": "爱奇艺 / 优酷",
+                    "url": "https://movie.douban.com/subject/37090553/"
+                },
+                {
+                    "rank": 18,
+                    "name": "团建不能停",
+                    "rating": "7.2",
+                    "cover": "posters/团建不能停_douban.jpg",
+                    "platform": "腾讯视频",
+                    "url": "https://movie.douban.com/subject/36936178/"
+                },
+                {
+                    "rank": 19,
+                    "name": "丧尸宇宙2：新血",
+                    "rating": "6.8",
+                    "cover": "posters/丧尸宇宙2新血_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36671931/"
+                },
+                {
+                    "rank": 20,
+                    "name": "血战 第三季",
+                    "rating": "7.9",
+                    "cover": "posters/血战第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/36754399/"
+                }
+            ],
+            "国外": [
+                {
+                    "rank": 1,
+                    "name": "艺术创想 第一季",
+                    "rating": "9.8",
+                    "cover": "posters/艺术创想第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/4927787/"
+                },
+                {
+                    "rank": 2,
+                    "name": "GOING SEVENTEEN 2020",
+                    "rating": "9.7",
+                    "cover": "posters/GOINGSEVENTEEN2020_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35196730/"
+                },
+                {
+                    "rank": 3,
+                    "name": "新西游记 第四季",
+                    "rating": "9.7",
+                    "cover": "posters/新西游记第四季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26995050/"
+                },
+                {
+                    "rank": 4,
+                    "name": "新西游记 第六季",
+                    "rating": "9.7",
+                    "cover": "posters/新西游记第六季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/30364974/"
+                },
+                {
+                    "rank": 5,
+                    "name": "天下足球",
+                    "rating": "9.7",
+                    "cover": "posters/天下足球_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26415300/"
+                },
+                {
+                    "rank": 6,
+                    "name": "Going Seventeen 2021",
+                    "rating": "9.6",
+                    "cover": "posters/GoingSeventeen2021_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35727229/"
+                },
+                {
+                    "rank": 7,
+                    "name": "嵐の宿題くん",
+                    "rating": "9.7",
+                    "cover": "posters/嵐の宿題くん_douban.jpg",
+                    "platform": "Nippon TV",
+                    "url": "https://movie.douban.com/subject/11584389/"
+                },
+                {
+                    "rank": 8,
+                    "name": "SEVENTEEN: Hit the Road",
+                    "rating": "9.7",
+                    "cover": "posters/SEVENTEENHittheRoad_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35071106/"
+                },
+                {
+                    "rank": 9,
+                    "name": "Mago Mago Arashi",
+                    "rating": "9.6",
+                    "cover": "posters/MagoMagoArashi_douban.jpg",
+                    "platform": "Fuji TV",
+                    "url": "https://movie.douban.com/subject/21356412/"
+                },
+                {
+                    "rank": 10,
+                    "name": "関パニ",
+                    "rating": "9.6",
+                    "cover": "posters/関パニ_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/24858836/"
+                },
+                {
+                    "rank": 11,
+                    "name": "快乐再出发",
+                    "rating": "9.6",
+                    "cover": "posters/快乐再出发_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35918457/"
+                },
+                {
+                    "rank": 12,
+                    "name": "人间世 第一季",
+                    "rating": "9.6",
+                    "cover": "posters/人间世第一季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26815163/"
+                },
+                {
+                    "rank": 13,
+                    "name": "Running Man",
+                    "rating": "9.6",
+                    "cover": "posters/RunningMan_douban.jpg",
+                    "platform": "SBS / Viu",
+                    "url": "https://movie.douban.com/subject/10509888/"
+                },
+                {
+                    "rank": 14,
+                    "name": "新西游记 第五季",
+                    "rating": "9.6",
+                    "cover": "posters/新西游记第五季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/30231957/"
+                },
+                {
+                    "rank": 15,
+                    "name": "姜食堂",
+                    "rating": "9.5",
+                    "cover": "posters/姜食堂_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/27180848/"
+                },
+                {
+                    "rank": 16,
+                    "name": "姜食堂 第三季",
+                    "rating": "9.6",
+                    "cover": "posters/姜食堂第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/33441897/"
+                },
+                {
+                    "rank": 17,
+                    "name": "姜食堂 第二季",
+                    "rating": "9.6",
+                    "cover": "posters/姜食堂第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/30394638/"
+                },
+                {
+                    "rank": 18,
+                    "name": "新西游记 第三季",
+                    "rating": "9.6",
+                    "cover": "posters/新西游记第三季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26895418/"
+                },
+                {
+                    "rank": 19,
+                    "name": "新西游记 第八季",
+                    "rating": "9.6",
+                    "cover": "posters/新西游记第八季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/35161298/"
+                },
+                {
+                    "rank": 20,
+                    "name": "新西游记 第二季",
+                    "rating": "9.6",
+                    "cover": "posters/新西游记第二季_douban.jpg",
+                    "platform": "",
+                    "url": "https://movie.douban.com/subject/26775520/"
+                }
+            ]
+        }
+    },
+    "maoyan": [
+        {
+            "rank": 1,
+            "name": "飞驰人生3",
+            "cover": "posters/飞驰人生3_douban.jpg",
+            "share": "23.1%",
+            "showing": "26.5%",
+            "total": "42.38亿",
+            "days": "上映28天"
+        },
+        {
+            "rank": 2,
+            "name": "惊蛰无声",
+            "cover": "posters/惊蛰无声_douban.jpg",
+            "share": "16.1%",
+            "showing": "14.6%",
+            "total": "12.94亿",
+            "days": "上映28天"
+        },
+        {
+            "rank": 3,
+            "name": "镖人：风起大漠",
+            "cover": "posters/镖人风起大漠_douban.jpg",
+            "share": "14.0%",
+            "showing": "16.9%",
+            "total": "13.52亿",
+            "days": "上映28天"
+        },
+        {
+            "rank": 4,
+            "name": "呼啸山庄",
+            "cover": "posters/呼啸山庄_douban.jpg",
+            "share": "12.5%",
+            "showing": "4.4%",
+            "total": "982.4万",
+            "days": "上映4天"
+        },
+        {
+            "rank": 5,
+            "name": "夜王",
+            "cover": "posters/夜王_douban.jpg",
+            "share": "5.2%",
+            "showing": "3.8%",
+            "total": "2.03亿",
+            "days": "上映25天"
+        },
+        {
+            "rank": 6,
+            "name": "奇迹梦之队",
+            "cover": "posters/奇迹梦之队_douban.jpg",
+            "share": "4.6%",
+            "showing": "9.9%",
+            "total": "2245.3万",
+            "days": "上映3天"
+        },
+        {
+            "rank": 7,
+            "name": "拼桌",
+            "cover": "posters/拼桌_douban.jpg",
+            "share": "3.7%",
+            "showing": "5.3%",
+            "total": "458.3万",
+            "days": "上映3天"
+        },
+        {
+            "rank": 8,
+            "name": "天空依旧",
+            "cover": "posters/天空依旧_douban.jpg",
+            "share": "2.9%",
+            "showing": "<0.1%",
+            "total": "78.2万",
+            "days": "上映9天"
+        },
+        {
+            "rank": 9,
+            "name": "熊出没·年年有熊",
+            "cover": "posters/熊出没年年有熊_douban.jpg",
+            "share": "2.0%",
+            "showing": "4.7%",
+            "total": "10.37亿",
+            "days": "上映28天"
+        },
+        {
+            "rank": 10,
+            "name": "熊猫计划之部落奇遇记",
+            "cover": "posters/熊猫计划之部落奇遇记_douban.jpg",
+            "share": "1.9%",
+            "showing": "3.8%",
+            "total": "2.76亿",
+            "days": "上映28天"
+        }
+    ],
+    "airing_today": [
+        {
+            "rank": 1,
+            "name": "侵略机器",
+            "rating": "7.2",
+            "cover": "posters/侵略机器_douban.jpg",
+            "days": "上映32天 · 热度 554",
+            "platform": "Netflix",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 2,
+            "name": "庇护之地",
+            "rating": "6.6",
+            "cover": "posters/庇护之地_douban.jpg",
+            "days": "上映45天 · 热度 316",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 3,
+            "name": "悬崖绝壁",
+            "rating": "6.3",
+            "cover": "posters/悬崖绝壁_douban.jpg",
+            "days": "上映27天 · 热度 210",
+            "platform": "Prime Video",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 4,
+            "name": "末日逃生2：迁移",
+            "rating": "6.5",
+            "cover": "posters/末日逃生2迁移_douban.jpg",
+            "days": "上映44天 · 热度 147",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 5,
+            "name": "极限审判",
+            "rating": "7.1",
+            "cover": "posters/极限审判_douban.jpg",
+            "days": "上映55天 · 热度 141",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 6,
+            "name": "索命哨",
+            "rating": "6.1",
+            "cover": "posters/索命哨_douban.jpg",
+            "days": "上映55天 · 热度 127",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 7,
+            "name": "地狱烈焰",
+            "rating": "6.9",
+            "cover": "posters/地狱烈焰_douban.jpg",
+            "days": "上映39天 · 热度 124",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 8,
+            "name": "特工迷阵",
+            "rating": "6.9",
+            "cover": "posters/特工迷阵_douban.jpg",
+            "days": "上映47天 · 热度 120",
+            "platform": "Prime Video",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 9,
+            "name": "团战之夜",
+            "rating": "6.9",
+            "cover": "posters/团战之夜_douban.jpg",
+            "days": "上映31天 · 热度 111",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 10,
+            "name": "末裔骑士",
+            "rating": "7.0",
+            "cover": "posters/末裔骑士_douban.jpg",
+            "days": "上映31天 · 热度 111",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 11,
+            "name": "呼啸山庄",
+            "rating": "6.4",
+            "cover": "posters/呼啸山庄_douban.jpg",
+            "days": "上映3天 · 热度 108",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 12,
+            "name": "逐玉",
+            "rating": "7.6",
+            "cover": "posters/逐玉_douban.jpg",
+            "days": "更新至 第22集 · 热度 105",
+            "platform": "爱奇艺 / 腾讯视频",
+            "country_label": "剧集热播"
+        },
+        {
+            "rank": 13,
+            "name": "阿凡达：火与烬",
+            "rating": "7.3",
+            "cover": "posters/阿凡达火与烬_douban.jpg",
+            "days": "上映89天 · 热度 105",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 14,
+            "name": "重返寂静岭",
+            "rating": "5.0",
+            "cover": "posters/重返寂静岭_douban.jpg",
+            "days": "上映52天 · 热度 92",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 15,
+            "name": "家弑服务",
+            "rating": "7.2",
+            "cover": "posters/家弑服务_douban.jpg",
+            "days": "上映88天 · 热度 91",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 16,
+            "name": "挽救计划",
+            "rating": "8.7",
+            "cover": "posters/挽救计划_douban.jpg",
+            "days": "上映0天 · 热度 85",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 17,
+            "name": "惊声尖叫7",
+            "rating": "6.0",
+            "cover": "posters/惊声尖叫7_douban.jpg",
+            "days": "上映19天 · 热度 75",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 18,
+            "name": "绿液惊魂",
+            "rating": "6.6",
+            "cover": "posters/绿液惊魂_douban.jpg",
+            "days": "上映0天 · 热度 74",
+            "platform": "即将更新",
+            "country_label": "电影热播"
+        },
+        {
+            "rank": 19,
+            "name": "你好，星期六",
+            "rating": "6.4",
+            "cover": "posters/你好星期六_douban.jpg",
+            "days": "第5季 第12集 · 热度 74",
+            "platform": "湖南卫视 / 芒果TV",
+            "country_label": "综艺热播"
+        },
+        {
+            "rank": 20,
+            "name": "明星大侦探",
+            "rating": "8.4",
+            "cover": "posters/明星大侦探_douban.jpg",
+            "days": "第11季 第12集 · 热度 73",
+            "platform": "芒果TV",
+            "country_label": "综艺热播"
+        }
+    ]
+}

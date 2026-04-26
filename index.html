@@ -15,7 +15,7 @@
     <meta property="og:description" content="精选200+优质站点直达入口，涵盖电影、电视剧、动漫、漫画、电子书等全品类内容导航。">
     <meta property="og:site_name" content="极映空间">
     <meta property="og:url" content="https://jys66.top/index.html">
-    <link rel="icon" href="assets/icons/ui-favicon-premium.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/brand/jys-brand-favicon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
     <script type="application/ld+json">
     {
@@ -39,7 +39,7 @@
     <nav class="nav-bar" id="nav-bar">
         <div class="nav-inner">
             <a href="https://jys66.top/index.html" class="nav-brand">
-                <span class="nav-brand-icon" aria-hidden="true"><img class="ui-icon" src="assets/icons/ui-rocket.svg"
+                <span class="nav-brand-icon" aria-hidden="true"><img class="brand-mark" src="assets/brand/jys-brand-app.png"
                         alt="" aria-hidden="true"></span>
                 极映空间
             </a>
@@ -226,12 +226,86 @@
 
 
     <main class="container" id="main">
-        <div class="search-wrap" role="search">
+        <div class="search-wrap search-wrap-pan" role="search">
             <span class="search-icon" aria-hidden="true"><img class="ui-icon" src="assets/icons/ui-search.svg" alt=""
                     aria-hidden="true"></span>
-            <input type="search" id="site-search" name="q" autocomplete="off" aria-label="站内搜索" placeholder="搜索分类或描述…">
+            <input type="search" id="site-search" name="q" autocomplete="off" aria-label="网盘搜索" placeholder="搜索网盘资源，如：绝命毒师">
+            <div class="pan-search-actions">
+                <div id="pan-drive-filters" class="pan-drive-filters" role="group" aria-label="网盘类型筛选">
+                    <button type="button" class="pan-drive-chip is-active" data-drive-type="all" aria-pressed="true">全部</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="quark" aria-pressed="false">夸克网盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="baidu" aria-pressed="false">百度网盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="aliyun" aria-pressed="false">阿里云盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="tianyi" aria-pressed="false">天翼云盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="uc" aria-pressed="false">UC网盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="xunlei" aria-pressed="false">迅雷网盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="123" aria-pressed="false">123网盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="115" aria-pressed="false">115网盘</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="pikpak" aria-pressed="false">PikPak</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="magnet" aria-pressed="false">磁力</button>
+                    <button type="button" class="pan-drive-chip" data-drive-type="ed2k" aria-pressed="false">电驴</button>
+                </div>
+                <button id="pan-search-btn" class="pan-search-btn" type="button">网盘搜索</button>
+            </div>
             <div class="search-count" id="search-count" aria-live="polite" role="status"></div>
         </div>
+        <section id="pan-search-modal" class="pan-search-modal" hidden aria-hidden="true" role="dialog" aria-modal="true"
+            aria-labelledby="pan-search-modal-title">
+            <div class="pan-search-modal-backdrop" data-modal-close="true"></div>
+            <div class="pan-search-modal-panel">
+                <div class="pan-search-modal-head">
+                    <div class="pan-search-modal-title-group">
+                        <h2 id="pan-search-modal-title">网盘搜索结果</h2>
+                        <p id="pan-search-modal-subtitle" class="pan-search-modal-subtitle">输入关键词后查看聚合结果</p>
+                    </div>
+                    <div class="pan-search-modal-head-side">
+                        <div id="pan-search-modal-summary" class="pan-search-modal-summary">等待搜索</div>
+                    </div>
+                    <button id="pan-search-modal-close" class="pan-search-modal-close" type="button"
+                        aria-label="关闭搜索结果">×</button>
+                </div>
+                <div class="pan-search-modal-meta-wrap">
+                    <div class="pan-search-meta" id="pan-search-meta"></div>
+                </div>
+                <div id="pan-search-active-filter" class="pan-search-active-filter" hidden></div>
+                <div class="pan-search-list" id="pan-search-results"></div>
+                <div class="pan-search-pagination" id="pan-search-pagination">
+                    <div class="pan-search-page-info" id="pan-search-page-info"></div>
+                    <div class="pan-search-page-actions">
+                        <button id="pan-search-prev" class="pan-search-page-btn" type="button">上一页</button>
+                        <button id="pan-search-next" class="pan-search-page-btn" type="button">下一页</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest-pan-resources" id="latest-pan-resources" aria-labelledby="latest-pan-title">
+            <div class="latest-pan-head">
+                <div>
+                    <div class="section-bar" id="latest-pan-title">今日网盘新增</div>
+                    <p class="latest-pan-desc">自动汇总今天新出现在网盘索引里的影视、动漫资源，短剧和其它分类不在这里展示</p>
+                </div>
+                <div class="latest-pan-summary" id="latest-pan-summary" aria-live="polite">正在加载今日新增...</div>
+            </div>
+            <div class="latest-pan-list" id="latest-pan-list" aria-live="polite"></div>
+            <button class="latest-pan-more" id="latest-pan-more" type="button" hidden>查看更多今日新增</button>
+        </section>
+
+        <section class="latest-pan-detail-modal" id="latest-pan-detail-modal" role="dialog" aria-modal="true" aria-labelledby="latest-pan-detail-title" hidden>
+            <div class="latest-pan-detail-backdrop" id="latest-pan-detail-backdrop"></div>
+            <div class="latest-pan-detail-panel">
+                <div class="latest-pan-detail-head">
+                    <div>
+                        <p class="latest-pan-detail-kicker">今日新增分享</p>
+                        <h3 id="latest-pan-detail-title" class="latest-pan-detail-title">资源详情</h3>
+                        <p id="latest-pan-detail-summary" class="latest-pan-detail-summary"></p>
+                    </div>
+                    <button class="latest-pan-detail-close" id="latest-pan-detail-close" type="button" aria-label="关闭">×</button>
+                </div>
+                <div class="latest-pan-detail-filters" id="latest-pan-detail-filters"></div>
+                <div class="latest-pan-detail-list" id="latest-pan-detail-list"></div>
+            </div>
+        </section>
 
         <section class="daily-rankings" id="daily-rankings" aria-labelledby="daily-rankings-title">
             <div class="daily-rankings-head">
@@ -239,7 +313,48 @@
                 <div class="daily-rankings-update" id="daily-rankings-update">更新日期：--</div>
             </div>
 
+            <div class="airing-section">
+                <div class="airing-section-head">
+                    <h3 class="airing-section-title">一周口碑榜</h3>
+                    <span class="daily-rank-panel-badge is-weekly">口碑</span>
+                    <span class="airing-section-sub">豆瓣一周热门口碑佳作</span>
+                </div>
+                <div class="airing-carousel">
+                    <button class="airing-arrow airing-arrow--prev" id="weekly-prev" type="button" aria-label="上一组">‹</button>
+                    <div class="airing-card-scroll" id="daily-rank-weekly-list"></div>
+                    <button class="airing-arrow airing-arrow--next" id="weekly-next" type="button" aria-label="下一组">›</button>
+                </div>
+            </div>
+
+            <div class="airing-section">
+                <div class="airing-section-head">
+                    <h3 class="airing-section-title">今日热播动态</h3>
+                    <span class="daily-rank-panel-badge is-airing">热播</span>
+                    <span class="airing-section-sub">正在更新的剧集与动画</span>
+                </div>
+                <div class="airing-carousel">
+                    <button class="airing-arrow airing-arrow--prev" id="airing-prev" type="button" aria-label="上一组">‹</button>
+                    <div class="airing-card-scroll" id="daily-rank-airing-list"></div>
+                    <button class="airing-arrow airing-arrow--next" id="airing-next" type="button" aria-label="下一组">›</button>
+                </div>
+            </div>
+
             <div class="daily-rankings-board" aria-live="polite">
+                <article class="daily-rank-panel">
+                    <div class="daily-rank-panel-head">
+                        <h3 class="daily-rank-panel-title">豆瓣热门电影榜</h3>
+                        <span class="daily-rank-panel-badge is-movie">豆瓣</span>
+                    </div>
+                    <div class="daily-rank-tabs-shell" data-tabs-shell>
+                        <button class="daily-rank-tabs-nav" type="button" aria-label="向左查看更多分类" data-scroll="prev"
+                            data-target="daily-rank-movie-tabs">‹</button>
+                        <div class="daily-rank-panel-tabs" id="daily-rank-movie-tabs" role="tablist" aria-label="豆瓣电影分类"></div>
+                        <button class="daily-rank-tabs-nav" type="button" aria-label="向右查看更多分类" data-scroll="next"
+                            data-target="daily-rank-movie-tabs">›</button>
+                    </div>
+                    <div class="daily-rank-panel-list" id="daily-rank-movie-list"></div>
+                </article>
+
                 <article class="daily-rank-panel">
                     <div class="daily-rank-panel-head">
                         <h3 class="daily-rank-panel-title">豆瓣热播剧集榜</h3>
@@ -452,6 +567,7 @@
     <footer>
         <div class="container">
             <p>资源均来源于网络，仅供学习交流使用，如有侵权请联系删除</p>
+            <p class="complaint-channel">投诉渠道：<a href="mailto:1379138976@qq.com">1379138976@qq.com</a></p>
             <p class="copyright">&copy; 2026 极映空间 · 持续更新优质资源</p>
             <p class="visit-counter"><img class="ui-icon" src="assets/icons/lucide/eye.svg" alt="" aria-hidden="true"> 总访问数：<span id="visit-count" aria-live="polite">加载中...</span> 次</p>
             <p class="disclaimer"><img class="ui-icon" src="assets/icons/material/shield.svg" alt="" aria-hidden="true"> 免责声明：本站仅提供导航链接服务，不存储、不制作任何影视资源，所有内容均来自第三方网站。</p>
@@ -461,32 +577,49 @@
     </footer>
 
     <button class="back-to-top" id="back-to-top" title="返回顶部" aria-label="返回顶部">↑</button>
+    <script>
+        window.PAN_SEARCH_API_BASE = "https://api.jys66.top";
+    </script>
     <script src="common.js"></script>
     <!-- 访问统计脚本 -->
     <script>
         (async function () {
-            const API_URL = "https://1345213200-6mmyto5z4j.ap-nanjing.tencentscf.com";
+            const API_BASE = (window.PAN_SEARCH_API_BASE || '').replace(/\/+$/, '');
+            const API_URL = `${API_BASE}/api/visit`;
+            const visitCountNode = document.getElementById("visit-count");
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 5000);
             try {
                 const response = await fetch(API_URL, {
-                    method: "GET",
-                    cache: "no-cache",
+                    method: "POST",
+                    mode: "cors",
+                    cache: "no-store",
+                    keepalive: true,
                     signal: controller.signal
                 });
                 clearTimeout(timeoutId);
                 const result = await response.json();
-                if (result.code === 200) {
-                    document.getElementById("visit-count").innerText = result.total;
+                const total = Number(result?.data?.total ?? result?.total);
+                if (response.ok && Number.isFinite(total)) {
+                    visitCountNode.innerText = String(total);
                 } else {
-                    document.getElementById("visit-count").innerText = '--';
+                    visitCountNode.innerText = '--';
                     console.log("统计失败：", result.msg);
                 }
             } catch (error) {
                 clearTimeout(timeoutId);
-                document.getElementById("visit-count").innerText = '--';
-                console.log("调用云函数失败：", error);
+                visitCountNode.innerText = '--';
+                console.log("调用访问统计接口失败：", error);
             }
+        })();
+    </script>
+    <script>
+        var _hmt = _hmt || [];
+        (function() {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?9715dcf5609b96f95ee4730ae9cc5a3d";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
         })();
     </script>
 </body>

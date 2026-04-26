@@ -25,7 +25,7 @@ A_HREF_RE = re.compile(r'<a\b[^>]*href="([^"]+)"', re.I)
 ID_RE = re.compile(r'id="([^"]+)"')
 RESOURCE_LINK_RE = re.compile(
     r'<div class="resource-card">\s*'
-    r'<div class="resource-icon">.*?</div>\s*'
+    r'<div class="resource-icon[^"]*".*?</div>\s*'
     r'<div class="resource-name">(.*?)</div>\s*'
     r'.*?'
     r'<a\s+[^>]*href="(.*?)"[^>]*class="btn-visit"[^>]*>立即访问</a>',
@@ -502,6 +502,52 @@ def write_human_report(
     output_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
+def health_status_from_result(ok: bool, note: str) -> str:
+    if ok:
+        return "ok"
+    normalized = note.lower()
+    if "timed out" in normalized or "timeout" in normalized:
+        return "timeout"
+    return "down"
+
+
+def write_health_json(
+    output_path: Path,
+    *,
+    external_total: int,
+    external_passed: list[dict],
+    external_failures: list[dict],
+) -> None:
+    checked_at = dt.datetime.now(dt.timezone.utc).isoformat().replace("+00:00", "Z")
+    links: dict[str, dict] = {}
+
+    for ok, records in ((True, external_passed), (False, external_failures)):
+        for item in records:
+            url = str(item["url"])
+            note = str(item.get("note") or "")
+            links[url] = {
+                "status": health_status_from_result(ok, note),
+                "ok": ok,
+                "code": item.get("status"),
+                "note": compact_note(note),
+                "checked_at": checked_at,
+                "sources": item.get("sources") or [],
+                "titles": item.get("titles") or [],
+            }
+
+    payload = {
+        "generated_at": checked_at,
+        "summary": {
+            "external_total": external_total,
+            "ok": len(external_passed),
+            "failed": len(external_failures),
+        },
+        "links": links,
+    }
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check internal and external links in HTML pages")
     parser.add_argument("--internal", action="store_true", help="Only check internal links")
@@ -512,6 +558,8 @@ def main() -> int:
     parser.add_argument("--retry-pause", type=float, default=0.6, help="Pause between retries")
     parser.add_argument("--report", type=Path, help="Optional JSON report path")
     parser.add_argument("--human-report", type=Path, help="Optional markdown report path")
+    parser.add_argument("--health-json", type=Path, help="Optional frontend link-health JSON output path")
+    parser.add_argument("--allow-fail", action="store_true", help="Exit 0 even when link failures are found")
     parser.add_argument("--no-prompt", action="store_true", help="Disable interactive mode selection when no flags are provided")
     args = parser.parse_args()
 
@@ -560,6 +608,15 @@ def main() -> int:
         args.report.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"WROTE_JSON_REPORT {args.report}")
 
+    if args.health_json:
+        write_health_json(
+            args.health_json,
+            external_total=external_total,
+            external_passed=external_passed,
+            external_failures=external_failures,
+        )
+        print(f"WROTE_HEALTH_JSON {args.health_json}")
+
     human_report = args.human_report
     if human_report is None and interactive_selected:
         human_report = DEFAULT_HUMAN_REPORT
@@ -578,6 +635,8 @@ def main() -> int:
         print(f"WROTE_HUMAN_REPORT {human_report}")
 
     failed = bool(internal_failures or external_failures)
+    if args.allow_fail:
+        return 0
     return 1 if failed else 0
 
 
