@@ -62,6 +62,170 @@ test.describe('极映空间 - 核心功能测试', () => {
         await expect(page.locator('#pan-search-btn')).toBeVisible();
     });
 
+    test('首页展示今日网盘新增模块', async ({ page }) => {
+        await page.route('**/data/**', async (route) => {
+            await route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({
+                    douban: {
+                        movie: {
+                            综合: [
+                                {
+                                    name: '黑袍纠察队',
+                                    cover: 'posters/the-boys.webp',
+                                },
+                            ],
+                        },
+                        tv: {},
+                        show: {},
+                    },
+                    maoyan: [],
+                    airing_today: [],
+                    douban_weekly: [],
+                }),
+            });
+        });
+        await page.route('**/posters/the-boys.webp', async (route) => {
+            await route.fulfill({
+                status: 200,
+                contentType: 'image/png',
+                body: Buffer.from(
+                    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/p9sAAAAASUVORK5CYII=',
+                    'base64',
+                ),
+            });
+        });
+        await page.route('**/api/latest-resources**', async (route) => {
+            await route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({
+                    code: 0,
+                    message: 'success',
+                    data: {
+                        total: 2,
+                        total_items: 4,
+                        total_groups: 2,
+                        groups: [
+                            {
+                                id: 'theboys',
+                                title: '黑袍纠察队',
+                                poster: 'posters/the-boys.webp',
+                                share_count: 3,
+                                latest_seen_at: '2026-04-25T09:30:00+08:00',
+                                drive_counts: { quark: 1, '115': 2 },
+                                drive_types: ['115', 'quark'],
+                                items: [
+                                    {
+                                        drive_type: 'quark',
+                                        url: 'https://pan.quark.cn/s/today-quark',
+                                        password: 'q123',
+                                        note: '📺 黑袍纠察队 (2019) S05E04 ✨ 4K WEB-DL',
+                                        source: 'tg:demo',
+                                        datetime: '2026-04-25T09:30:00+08:00',
+                                        seen_at: '2026-04-25T09:30:00+08:00',
+                                    },
+                                    {
+                                        drive_type: '115',
+                                        url: 'https://115cdn.com/s/today115',
+                                        password: '',
+                                        note: '电视剧：黑袍纠察队 (2019) - S05E04',
+                                        source: 'plugin:test',
+                                        datetime: '2026-04-25T08:00:00+08:00',
+                                        seen_at: '2026-04-25T08:00:00+08:00',
+                                    },
+                                    {
+                                        drive_type: '115',
+                                        url: 'https://115cdn.com/s/today115-2',
+                                        password: '',
+                                        note: '黑袍纠察队 S05E03',
+                                        source: 'tg:demo',
+                                        datetime: '2026-04-25T07:30:00+08:00',
+                                        seen_at: '2026-04-25T07:30:00+08:00',
+                                    },
+                                ],
+                            },
+                            {
+                                id: 'anime-demo',
+                                title: '新番动漫合集',
+                                poster: '',
+                                share_count: 1,
+                                latest_seen_at: '2026-04-25T08:30:00+08:00',
+                                drive_counts: { baidu: 1 },
+                                drive_types: ['baidu'],
+                                items: [
+                                    {
+                                        drive_type: 'baidu',
+                                        url: 'https://pan.baidu.com/s/today-anime',
+                                        password: '',
+                                        note: '新番动漫合集 1080P',
+                                        source: 'tg:demo',
+                                        datetime: '2026-04-25T08:30:00+08:00',
+                                        seen_at: '2026-04-25T08:30:00+08:00',
+                                    },
+                                ],
+                            },
+                        ],
+                        items: [
+                            {
+                                drive_type: 'quark',
+                                url: 'https://pan.quark.cn/s/today-quark',
+                                password: 'q123',
+                                note: '今日新增电影 4K',
+                                source: 'tg:demo',
+                                datetime: '2026-04-25T09:30:00+08:00',
+                                seen_at: '2026-04-25T09:30:00+08:00',
+                            },
+                            {
+                                drive_type: '115',
+                                url: 'https://115cdn.com/s/today115',
+                                password: 't58d',
+                                note: '今日新增剧集全集',
+                                source: 'plugin:test',
+                                datetime: '2026-04-25T08:00:00+08:00',
+                                seen_at: '2026-04-25T08:00:00+08:00',
+                            },
+                        ],
+                        meta: {
+                            date: '2026-04-25',
+                            timezone: 'Asia/Shanghai',
+                        },
+                    },
+                }),
+            });
+        });
+
+        await page.goto('/');
+
+        await expect(page.locator('#latest-pan-resources')).toBeVisible();
+        await expect(page.locator('#latest-pan-summary')).toContainText('今天已整理 2 个作品');
+        await expect(page.locator('#latest-pan-list .latest-pan-card')).toHaveCount(2);
+        await expect(page.locator('#latest-pan-list')).toContainText('黑袍纠察队');
+        await expect(page.locator('#latest-pan-list')).toContainText('3 个分享');
+        await expect(page.locator('#latest-pan-list')).toContainText('新番动漫合集');
+        await expect(page.locator('#latest-pan-list .latest-pan-card').filter({ hasText: '黑袍纠察队' }).locator('.latest-pan-poster img')).toHaveAttribute('src', /posters\/the-boys\.webp/);
+        await expect(page.locator('#latest-pan-list .latest-pan-card').filter({ hasText: '黑袍纠察队' }).locator('.latest-pan-card-title')).not.toHaveAttribute('title');
+        await expect(page.locator('#latest-pan-list .latest-pan-card').filter({ hasText: '新番动漫合集' }).locator('.latest-pan-poster-fallback')).toBeVisible();
+        await expect(page.locator('#latest-pan-list')).not.toContainText('夸克网盘');
+        await expect(page.locator('#latest-pan-list')).not.toContainText('提取码');
+        await expect(page.locator('#latest-pan-resources')).toContainText('影视、动漫资源');
+        await expect(page.locator('#latest-pan-resources')).not.toContainText('电子书资源');
+
+        await page.locator('#latest-pan-list .latest-pan-card').filter({ hasText: '黑袍纠察队' }).click();
+        await expect(page.locator('#latest-pan-detail-modal')).toBeVisible();
+        await expect(page.locator('#latest-pan-detail-title')).toContainText('黑袍纠察队');
+        await expect(page.locator('#latest-pan-detail-filters')).toContainText('全部 3');
+        await expect(page.locator('#latest-pan-detail-filters')).toContainText('115网盘 2');
+        await expect(page.locator('#latest-pan-detail-filters')).toContainText('夸克网盘 1');
+        await expect(page.locator('#latest-pan-detail-list')).toContainText('夸克网盘');
+        await expect(page.locator('#latest-pan-detail-list')).toContainText('提取码：q123');
+
+        await page.locator('#latest-pan-detail-filters button').filter({ hasText: '115网盘 2' }).click();
+        await expect(page.locator('#latest-pan-detail-list .latest-pan-detail-item')).toHaveCount(2);
+        await expect(page.locator('#latest-pan-detail-list')).not.toContainText('提取码：word');
+    });
+
     test('首页网盘类型支持单选双选多选与回到全部', async ({ page }) => {
         await page.goto('/');
 
@@ -1111,6 +1275,80 @@ test.describe('极映空间 - 外部链接安全性测试', () => {
             expect(rel).toContain('noopener');
             expect(rel).toContain('noreferrer');
         }
+    });
+
+    test('子页面会提示异常外链并在访问前二次确认', async ({ page }) => {
+        await page.route('**/data/link_health.json', async (route) => {
+            await route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({
+                    generated_at: '2026-04-24T00:00:00.000Z',
+                    links: {
+                        'https://www.seedhub.cc/': {
+                            status: 'down',
+                            ok: false,
+                            code: 404,
+                            note: 'http 404',
+                            checked_at: '2026-04-24T00:00:00.000Z'
+                        }
+                    }
+                })
+            });
+        });
+
+        await page.goto('/yingshi.html');
+
+        const firstCard = page.locator('.resource-card').first();
+        await expect(firstCard.locator('.resource-health')).toContainText('可能失效');
+
+        let sawDialog = false;
+        page.on('dialog', async (dialog) => {
+            sawDialog = true;
+            expect(dialog.message()).toContain('最近检测异常');
+            await dialog.dismiss();
+        });
+
+        const popupPromise = page.waitForEvent('popup', { timeout: 800 }).catch(() => null);
+        await firstCard.locator('.btn-visit').click();
+        const popup = await popupPromise;
+
+        expect(sawDialog).toBe(true);
+        expect(popup).toBeNull();
+    });
+
+    test('子页面会用文字展示正常与异常外链状态', async ({ page }) => {
+        await page.route('**/data/link_health.json', async (route) => {
+            await route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify({
+                    generated_at: '2026-04-24T00:00:00.000Z',
+                    links: {
+                        'https://www.seedhub.cc/': {
+                            status: 'ok',
+                            ok: true,
+                            code: 200,
+                            note: 'ok',
+                            checked_at: '2026-04-24T00:00:00.000Z'
+                        },
+                        'https://www.czzymovie.com/': {
+                            status: 'timeout',
+                            ok: false,
+                            code: null,
+                            note: 'timed out',
+                            checked_at: '2026-04-24T00:00:00.000Z'
+                        }
+                    }
+                })
+            });
+        });
+
+        await page.goto('/yingshi.html');
+
+        const cards = page.locator('.resource-card');
+        await expect(cards.nth(0).locator('.resource-health')).toContainText('最近可访问');
+        await expect(cards.nth(1).locator('.resource-health')).toContainText('近期异常');
     });
 });
 

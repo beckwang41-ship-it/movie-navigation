@@ -11,6 +11,7 @@
     "tg:index": "node scripts/tg-indexer.js",
     "tg:merge": "node scripts/merge-pan-index.js",
     "tg:sync": "bash scripts/sync-tg-index.sh",
+    "links:health": "python3 scripts/check_links.py --external --health-json data/link_health.json --human-report reports/link-check-report.md --allow-fail --no-prompt",
     "test": "npx playwright test",
     "test:e2e": "npx playwright test",
     "test:e2e:headed": "npx playwright test --headed"

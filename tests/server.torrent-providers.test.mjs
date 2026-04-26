@@ -198,6 +198,34 @@ async function startMockTorrentServer() {
       return;
     }
 
+    if (url.pathname === '/xinjuc-115' || url.pathname === '/xinjuc-115/') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <div class="row-xs post-list">
+            <article class="post-item">
+              <div class="post-image"><a href="/115case.html">封面</a></div>
+              <h5 class="post-title"><a href="/115case.html">八千里路云和月（2026）</a></h5>
+            </article>
+          </div>
+        </body></html>
+      `);
+      return;
+    }
+
+    if (url.pathname === '/115case.html') {
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+      res.end(`
+        <html><body>
+          <article class="article-content">
+            <p>115 网盘：https://115cdn.com/s/abcdefg123?password=t58d</p>
+            <p>提取码：t58d</p>
+          </article>
+        </body></html>
+      `);
+      return;
+    }
+
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('not found');
   });
@@ -419,4 +447,67 @@ test('xinjuc + hdmoli 插件可返回网盘结果', async (t) => {
   assert.ok(Array.isArray(search.data.merged_by_type.aliyun));
   assert.ok(search.data.merged_by_type.baidu.length >= 1);
   assert.ok(search.data.merged_by_type.aliyun.length >= 1);
+});
+
+test('115cdn 分享链接会被识别为 115 网盘', async (t) => {
+  const upstream = await startMockTorrentServer();
+  t.after(async () => {
+    await upstream.close();
+  });
+
+  const port = 19136;
+  const localIndexPath = path.join(os.tmpdir(), `pan_index_115cdn_${Date.now()}.json`);
+  const child = spawn(process.execPath, ['server.js'], {
+    cwd: PROJECT_ROOT,
+    env: {
+      ...process.env,
+      PORT: String(port),
+      SEARCH_PROVIDER: 'embedded_multi',
+      LOCAL_INDEX_PATH: localIndexPath,
+      HAISOU_ENABLED: 'false',
+      TG_ENABLED: 'false',
+      HUNHEPAN_ENABLED: 'false',
+      WANOU_ENABLED: 'false',
+      QUARK4K_ENABLED: 'false',
+      PANTA_ENABLED: 'false',
+      MUOU_ENABLED: 'false',
+      PS138039_ENABLED: 'false',
+      SUSU_ENABLED: 'false',
+      JIKEPAN_ENABLED: 'false',
+      QUPANSOU_ENABLED: 'false',
+      GYING_ENABLED: 'false',
+      PANSEARCH_ENABLED: 'false',
+      THEPIRATEBAY_ENABLED: 'false',
+      NYAA_ENABLED: 'false',
+      CLDI_ENABLED: 'false',
+      PAN666_ENABLED: 'false',
+      XDPAN_ENABLED: 'false',
+      XINJUC_ENABLED: 'true',
+      XINJUC_BASE_URL: `${upstream.origin}/xinjuc-115`,
+      HDMOLI_ENABLED: 'false',
+      EMBEDDED_PROVIDER_TIMEOUT_MS: '12000',
+    },
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+
+  t.after(async () => {
+    if (child.exitCode === null) {
+      child.kill('SIGTERM');
+      await once(child, 'exit').catch(() => {});
+    }
+    try {
+      fs.unlinkSync(localIndexPath);
+    } catch {}
+  });
+
+  await waitForServer(child, port);
+
+  const searchResp = await fetch(`http://127.0.0.1:${port}/api/search?kw=${encodeURIComponent('八千里路云和月')}&res=merge&src=all`);
+  const search = await searchResp.json();
+
+  assert.equal(search.code, 0);
+  assert.ok(search.data.meta.provider_stats.xinjuc.count >= 1);
+  assert.ok(Array.isArray(search.data.merged_by_type['115']));
+  assert.ok(search.data.merged_by_type['115'].length >= 1);
+  assert.equal(search.data.merged_by_type['115'][0].password, 't58d');
 });

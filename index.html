@@ -15,7 +15,7 @@
     <meta property="og:description" content="精选200+优质站点直达入口，涵盖电影、电视剧、动漫、漫画、电子书等全品类内容导航。">
     <meta property="og:site_name" content="极映空间">
     <meta property="og:url" content="https://jys66.top/index.html">
-    <link rel="icon" href="assets/icons/ui-favicon-premium.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/brand/jys-brand-favicon.png" type="image/png">
     <link rel="stylesheet" href="style.css">
     <script type="application/ld+json">
     {
@@ -39,7 +39,7 @@
     <nav class="nav-bar" id="nav-bar">
         <div class="nav-inner">
             <a href="https://jys66.top/index.html" class="nav-brand">
-                <span class="nav-brand-icon" aria-hidden="true"><img class="ui-icon" src="assets/icons/ui-rocket.svg"
+                <span class="nav-brand-icon" aria-hidden="true"><img class="brand-mark" src="assets/brand/jys-brand-app.png"
                         alt="" aria-hidden="true"></span>
                 极映空间
             </a>
@@ -276,6 +276,34 @@
                         <button id="pan-search-next" class="pan-search-page-btn" type="button">下一页</button>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="latest-pan-resources" id="latest-pan-resources" aria-labelledby="latest-pan-title">
+            <div class="latest-pan-head">
+                <div>
+                    <div class="section-bar" id="latest-pan-title">今日网盘新增</div>
+                    <p class="latest-pan-desc">自动汇总今天新出现在网盘索引里的影视、动漫资源，短剧和其它分类不在这里展示</p>
+                </div>
+                <div class="latest-pan-summary" id="latest-pan-summary" aria-live="polite">正在加载今日新增...</div>
+            </div>
+            <div class="latest-pan-list" id="latest-pan-list" aria-live="polite"></div>
+            <button class="latest-pan-more" id="latest-pan-more" type="button" hidden>查看更多今日新增</button>
+        </section>
+
+        <section class="latest-pan-detail-modal" id="latest-pan-detail-modal" role="dialog" aria-modal="true" aria-labelledby="latest-pan-detail-title" hidden>
+            <div class="latest-pan-detail-backdrop" id="latest-pan-detail-backdrop"></div>
+            <div class="latest-pan-detail-panel">
+                <div class="latest-pan-detail-head">
+                    <div>
+                        <p class="latest-pan-detail-kicker">今日新增分享</p>
+                        <h3 id="latest-pan-detail-title" class="latest-pan-detail-title">资源详情</h3>
+                        <p id="latest-pan-detail-summary" class="latest-pan-detail-summary"></p>
+                    </div>
+                    <button class="latest-pan-detail-close" id="latest-pan-detail-close" type="button" aria-label="关闭">×</button>
+                </div>
+                <div class="latest-pan-detail-filters" id="latest-pan-detail-filters"></div>
+                <div class="latest-pan-detail-list" id="latest-pan-detail-list"></div>
             </div>
         </section>
 

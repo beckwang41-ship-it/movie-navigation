@@ -12,6 +12,18 @@ const PANSOU_API_BASE = (process.env.PANSOU_API_BASE || 'http://127.0.0.1:8888')
 const LOCAL_INDEX_PATH = process.env.LOCAL_INDEX_PATH || path.join(ROOT, 'data', 'pan_index.json');
 const VISIT_STATS_PATH = process.env.VISIT_STATS_PATH || path.join(ROOT, 'data', 'visit_stats.json');
 const LOCAL_INDEX_LIMIT = Math.max(1000, Math.min(Number(process.env.LOCAL_INDEX_LIMIT || 20000), 100000));
+const LATEST_RESOURCES_TIMEZONE = process.env.LATEST_RESOURCES_TIMEZONE || 'Asia/Shanghai';
+const LATEST_RESOURCES_DEFAULT_LIMIT = Math.max(1, Math.min(Number(process.env.LATEST_RESOURCES_DEFAULT_LIMIT || 60), 200));
+const LATEST_RESOURCES_RELEASE_YEAR = Math.max(1900, Math.min(Number(process.env.LATEST_RESOURCES_RELEASE_YEAR || 2026), 2100));
+const LATEST_RESOURCES_SOURCE = String(process.env.LATEST_RESOURCES_SOURCE || 'tg:leoziyuan').trim();
+const LATEST_RESOURCES_REQUIRE_POSTER =
+  process.env.LATEST_RESOURCES_REQUIRE_POSTER !== 'false'
+  && process.env.LATEST_RESOURCES_REQUIRE_DOUBAN_RANKING !== 'false';
+const LATEST_RESOURCES_POSTER_DATA_PATHS = String(process.env.LATEST_RESOURCES_POSTER_DATA_PATHS || [
+  path.join(ROOT, 'data', 'daily_rankings.json'),
+  path.join(ROOT, 'data', 'latest.json'),
+  path.join(ROOT, 'data', 'poster_manifest.json'),
+].join(path.delimiter)).split(path.delimiter).map((v) => v.trim()).filter(Boolean);
 
 const HAISOU_ENABLED = process.env.HAISOU_ENABLED !== 'false';
 const HAISOU_SEARCH_PAGES_PER_TYPE = Math.max(1, Math.min(Number(process.env.HAISOU_SEARCH_PAGES_PER_TYPE || 1), 3));
@@ -20,7 +32,7 @@ const HAISOU_CONCURRENCY = Math.max(2, Math.min(Number(process.env.HAISOU_CONCUR
 const HAISOU_SUPPORTED_PAN_TYPES = ['ali', 'baidu', 'quark', 'xunlei', 'tianyi'];
 
 const TG_ENABLED = process.env.TG_ENABLED !== 'false';
-const TG_CHANNELS = (process.env.TG_CHANNELS || 'dianying4k,QukanMovie,vip115hot,Lsp115,Quark_Movies,shareAliyun,leoziyuan,Netdisk_Movies,bdwpzhpd,yunpanx,yunpanuc,yunpan139,yp123pan,wp123zy,yingshifenxiang123,tyypzhpd,tianyirigeng,cloudtianyi,ucwpzy,pikpakpan,yunpan189,zyfb123')
+const TG_CHANNELS = (process.env.TG_CHANNELS || 'dianying4k,QukanMovie,vip115hot,Lsp115,Quark_Movies,shareAliyun,leoziyuan,Netdisk_Movies,bdwpzhpd,yunpanx,yunpanuc,yunpan139,yp123pan,wp123zy,yingshifenxiang123,tyypzhpd,tianyirigeng,cloudtianyi,ucwpzy,pikpakpan,yunpan189,zyfb123,clouddriveresources,gimy115')
   .split(',')
   .map((v) => v.trim())
   .filter(Boolean);
@@ -279,7 +291,7 @@ const SHARE_URL_PATTERNS = [
   { type: 'tianyi', re: /https?:\/\/cloud\.189\.cn\/t\/[^\s"'<>]+/i },
   { type: 'uc', re: /https?:\/\/(?:drive\.)?uc\.cn\/s\/[^\s"'<>]+/i },
   { type: 'mobile', re: /https?:\/\/caiyun\.139\.com\/[^\s"'<>]+/i },
-  { type: '115', re: /https?:\/\/115\.com\/s\/[^\s"'<>]+/i },
+  { type: '115', re: /https?:\/\/(?:115(?:cdn)?\.com)\/s\/[^\s"'<>]+/i },
   { type: 'xunlei', re: /https?:\/\/pan\.xunlei\.com\/s\/[^\s"'<>]+/i },
   { type: '123', re: /https?:\/\/(?:www\.)?123(?:684)?pan\.com\/s\/[^\s"'<>]+/i },
   { type: 'pikpak', re: /https?:\/\/(?:www\.)?mypikpak\.com\/s\/[^\s"'<>]+/i },
@@ -289,6 +301,9 @@ const SHARE_URL_PATTERNS = [
 
 let localIndex = null;
 let localIndexLoadedAt = 0;
+let localIndexUpdatedAt = '';
+let latestPosterIndex = null;
+let latestDoubanRankingIndex = null;
 let pansearchBuildId = '';
 let pansearchBuildIdLoadedAt = 0;
 let pansearchBuildIdRefreshPromise = null;
@@ -512,8 +527,19 @@ function detectDriveType(url) {
 }
 
 function extractPassword(text) {
-  const m = String(text || '').match(/(?:提取码|密码|pass(?:word)?)[：:\s]*([a-zA-Z0-9]{3,8})/i);
-  return m ? m[1] : '';
+  const content = String(text || '');
+  const queryMatch = content.match(/[?&](?:pwd|password|pass)=([a-zA-Z0-9]{3,8})(?=$|[&#\s"'<>])/i);
+  if (queryMatch && queryMatch[1]) return queryMatch[1];
+
+  const patterns = [
+    /(?:提取码|提取碼|密码|密碼)\s*[：:=]?\s*([a-zA-Z0-9]{3,8})/i,
+    /\b(?:password|pass|pwd)\b\s*[：:=]\s*([a-zA-Z0-9]{3,8})/i,
+  ];
+  for (const p of patterns) {
+    const m = content.match(p);
+    if (m && m[1]) return m[1];
+  }
+  return '';
 }
 
 function keywordMatch(text, keyword) {
@@ -578,6 +604,31 @@ function parseSearchStage(searchParams) {
   if (raw === 'fast') return 'fast';
   if (raw === 'tg_live') return 'tg_live';
   return 'full';
+}
+
+function parsePositiveInt(value, fallback, min = 1, max = 200) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(Math.floor(n), max));
+}
+
+function dateKeyInTimeZone(value, timeZone = LATEST_RESOURCES_TIMEZONE) {
+  const dt = value instanceof Date ? value : new Date(value || Date.now());
+  if (Number.isNaN(dt.getTime())) return '';
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(dt);
+  const map = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return map.year && map.month && map.day ? `${map.year}-${map.month}-${map.day}` : '';
+}
+
+function normalizeDateParam(raw) {
+  const value = String(raw || '').trim();
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) return value;
+  return dateKeyInTimeZone(new Date(), LATEST_RESOURCES_TIMEZONE);
 }
 
 function maskUsername(name) {
@@ -876,11 +927,14 @@ function ensureLocalIndexLoaded() {
     if (fs.existsSync(LOCAL_INDEX_PATH)) {
       const parsed = JSON.parse(fs.readFileSync(LOCAL_INDEX_PATH, 'utf8'));
       localIndex = Array.isArray(parsed.items) ? parsed.items : [];
+      localIndexUpdatedAt = parsed && parsed.updated_at ? String(parsed.updated_at) : '';
     } else {
       localIndex = [];
+      localIndexUpdatedAt = '';
     }
   } catch (_) {
     localIndex = [];
+    localIndexUpdatedAt = '';
   }
   localIndexLoadedAt = Date.now();
 }
@@ -891,6 +945,7 @@ function persistLocalIndex() {
     fs.mkdirSync(dir, { recursive: true });
     const payload = { updated_at: new Date().toISOString(), items: localIndex.slice(0, LOCAL_INDEX_LIMIT) };
     fs.writeFileSync(LOCAL_INDEX_PATH, JSON.stringify(payload, null, 2), 'utf8');
+    localIndexUpdatedAt = payload.updated_at;
   } catch (err) {
     console.warn('[server] 本地索引写入失败:', String(err && err.message ? err.message : err));
   }
@@ -955,6 +1010,482 @@ function searchLocalIndex(keyword, cloudTypes) {
       source: it.source || 'local:index',
       datetime: it.datetime || it.last_seen_at || new Date().toISOString(),
     }));
+}
+
+function getLatestResourceSeenAt(item) {
+  if (!item) return '';
+  return item.first_seen_at || item.datetime || item.last_seen_at || '';
+}
+
+function sanitizeLatestPassword(password) {
+  const value = String(password || '').trim();
+  if (!value) return '';
+  // Some Telegram captions contain English prose such as "password protected";
+  // older extraction logic could accidentally persist "word" as the code.
+  if (/^word$/i.test(value)) return '';
+  return value;
+}
+
+function chineseSeasonToNumber(value) {
+  const raw = String(value || '').trim();
+  if (/^\d+$/.test(raw)) return String(Number(raw));
+  const digits = {
+    零: 0,
+    一: 1,
+    二: 2,
+    两: 2,
+    三: 3,
+    四: 4,
+    五: 5,
+    六: 6,
+    七: 7,
+    八: 8,
+    九: 9,
+  };
+  if (raw === '十') return '10';
+  const tenMatch = raw.match(/^([一二两三四五六七八九])?十([一二两三四五六七八九])?$/);
+  if (tenMatch) {
+    const tens = tenMatch[1] ? digits[tenMatch[1]] : 1;
+    const ones = tenMatch[2] ? digits[tenMatch[2]] : 0;
+    return String(tens * 10 + ones);
+  }
+  if (raw.length === 1 && digits[raw]) return String(digits[raw]);
+  return '';
+}
+
+function cleanLatestText(value) {
+  return String(value || '')
+    .replace(/&(?:lrm|rlm);?/gi, ' ')
+    .replace(/[\u200e\u200f\u202a-\u202e]/g, ' ')
+    .replace(/\b(?:lrm|rlm)\b/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractLatestSeasonSuffix(text) {
+  const value = cleanLatestText(text);
+  const special = value.match(/(?:探索季|探案季|特别季|番外季|先导季)/);
+  if (special) return special[0];
+  const cnSeason = value.match(/第\s*([一二两三四五六七八九十\d]{1,4})\s*季/);
+  if (cnSeason) return chineseSeasonToNumber(cnSeason[1]);
+  const sSeason = value.match(/\bS0?(\d{1,2})(?:E\d{1,3})?\b/i);
+  if (sSeason) return String(Number(sSeason[1]));
+  const trailingSeason = value.match(/(?![更第])[\u4e00-\u9fa5]\s*(\d{1,2})(?!\.\d)(?=\s*(?:$|[【\[\(（]|全|更|已|上映|首映|首播|年份|。|,|，))/);
+  if (trailingSeason) return String(Number(trailingSeason[1]));
+  return '';
+}
+
+function normalizeLatestKnownTitle(title, seasonSuffix) {
+  const value = cleanLatestText(title);
+  if (/(?:^|\s)(?:明星)?大侦探/.test(value)) {
+    const season = value.match(/(?:明星)?大侦探\s*(\d{1,2})/);
+    return `大侦探${season ? String(Number(season[1])) : (seasonSuffix || '')}`;
+  }
+  return value;
+}
+
+function extractLatestReleaseYear(note) {
+  const text = String(note || '').replace(/\s+/g, ' ').trim();
+  if (!text) return 0;
+
+  const strongPatterns = [
+    /(?:年份|年代|上映|首映|首播|开播|出品|发行)\s*[:：]?\s*((?:19|20)\d{2})/,
+    /[（(【\[]\s*((?:19|20)\d{2})(?:\s*[-–—~至]\s*(?:19|20)?\d{2})?\s*[）)】\]]/,
+    /(?:^|[^\d])((?:19|20)\d{2})\s*年(?!\s*\d{1,2}\s*月)(?=\s*(?:电影|影片|剧集|电视剧|国产剧|国剧|欧美剧|韩剧|日剧|美剧|动漫|动画|番剧|综艺|纪录片|新片|院线|上映|出品|$))/,
+    /(?:^|[\s:：|｜《【\[])(?:电影|影片|剧集|电视剧|动漫|动画|纪录片|综艺|名称|片名|资源标题|资源名称)[\s\S]{0,80}?(?<!\d)((?:19|20)\d{2})(?!\d)(?!\s*[-/]\s*\d{1,2})/,
+  ];
+
+  for (const pattern of strongPatterns) {
+    const match = text.match(pattern);
+    if (match) return Number(match[1]);
+  }
+
+  const titleChunk = text
+    .replace(/\d{4}\s*[-/.年]\s*\d{1,2}\s*[-/.月]\s*\d{1,2}\s*日?/g, ' ')
+    .replace(/\d{8}/g, ' ')
+    .split(/\s*[.。]?\s*(?:描述|简介|导演|主演|更新|豆瓣|TMDB\s*ID|评分|类型|地区|语言|链接)\s*[:：]/i)[0]
+    .slice(0, 120);
+  const fallback = titleChunk.match(/(?:^|[^\d])((?:19|20)\d{2})(?!\d)/);
+  return fallback ? Number(fallback[1]) : 0;
+}
+
+function extractLatestWorkTitle(note) {
+  let title = cleanLatestText(note);
+  if (!title) return '未命名资源';
+
+  title = title
+    .replace(/^[\s#>*\-–—·•]+/, '')
+    .replace(/^[^\p{L}\p{N}\u4e00-\u9fa5]+/u, '')
+    .replace(/^(?:名称|片名|剧名|动画|动漫|电影|电视剧|资源标题|资源名称|资源描述)\s*[:：|｜]\s*/i, '')
+    .replace(/^(?:name|title)\s*[:：]\s*/i, '')
+    .trim();
+
+  title = title
+    .replace(/^(?:【|\[)?\s*(?:电视剧|电影|动漫|动画|纪录片|国剧|国产剧|欧美剧|美剧|韩剧|日剧|剧集)\s*(?:】|\])?\s*[:：|｜]?\s*/i, '')
+    .replace(/^(?:名称|片名|剧名|资源标题|资源名称)\s+/i, '')
+    .replace(/^[A-Z]\s+(?=[\u4e00-\u9fa5])/i, '')
+    .trim();
+  title = cleanLatestText(title);
+  const seasonSuffix = extractLatestSeasonSuffix(title);
+
+  const bracketMatches = /^[\[【]/.test(title.trim())
+    ? Array.from(title.matchAll(/[\[【]\s*([^\]】]{1,60})\s*[\]】]/g))
+    : [];
+  const bracketTitle = bracketMatches
+    .map((match) => String(match[1] || '').replace(/\s+/g, '').trim())
+    .find((candidate) => {
+      if (!candidate) return false;
+      if (!/[\u4e00-\u9fa5]/.test(candidate)) return false;
+      return !/^(?:欧美剧|国产剧|国剧|电视剧|电影|动漫|动画|韩剧|日剧|美剧|英剧|更\d*集|更新\d*集|更至\d*集|全?\d+.*|英语中字|中字|内封|4k|hdr|web|bd|blu|remux|\d+(?:\.\d+)?g)$/i.test(candidate);
+    });
+  if (bracketTitle) {
+    title = bracketTitle;
+  }
+
+  title = title
+    .split(/\s*[.。]?\s*(?:描述|简介|导演|主演|上映|更新|豆瓣|TMDB\s*ID|评分|类型|地区|语言)\s*[:：]/i)[0]
+    .trim();
+
+  const titleMatch = title.match(/《([^》]{1,60})》/);
+  if (titleMatch) {
+    title = titleMatch[1];
+  } else {
+    title = title
+      .split(/\s(?:WEB|BluRay|BD|HD|UHD|HDR|REMUX|DV|DDP|Atmos|TMDB|评分|类型|主演|导演|内封|中字|国语|英语|日语)\b/i)[0]
+      .split(/\s+(?=(?:4k|8k|1080p|2160p|720p|blu|remux|sdr|hdr|dv|内封|内嵌|外挂|中字|中文字幕|简中|高码率))/i)[0]
+      .split(/[|｜]/)[0]
+      .split(/\s*\/\s*/)[0]
+      .split(/\s[-–—]\s/)[0]
+      .split(/[【\[]/)[0]
+      .split(/(?:更至|更新至|更新|更\d+集?|全\d+集|完结|全集)/)[0]
+      .trim();
+  }
+
+  const leadingChineseAlias = title.match(/^([\u4e00-\u9fa5]{2,12})\s+[\u4e00-\u9fa5]{2,16}之\1/);
+  if (leadingChineseAlias) title = leadingChineseAlias[1];
+
+  const latinChineseAlias = title.match(/^[A-Za-z][A-Za-z0-9 .'\-]{1,48}\s+([\u4e00-\u9fa5][\u4e00-\u9fa5\s]{1,30})/);
+  if (latinChineseAlias) title = latinChineseAlias[1];
+
+  title = title
+    .replace(/&(?:lrm|rlm);?/gi, ' ')
+    .replace(/[\u200e\u200f\u202a-\u202e]/g, ' ')
+    .replace(/^[^\p{L}\p{N}\u4e00-\u9fa5]+/u, '')
+    .replace(/^(?:电视剧|电影|动漫|动画|纪录片|国剧|国产剧|欧美剧|美剧|韩剧|日剧|剧集)\s+/i, '')
+    .replace(/名称\s+/i, '')
+    .replace(/(?:探索季|探案季|特别季|番外季|先导季)$/g, '')
+    .replace(/[（(][^）)]*(?:季合集|合集)[^）)]*[）)]/gi, '')
+    .replace(/[（(]\s*(?:19|20)\d{2}\s*[）)]/g, '')
+    .replace(/\b(?:19|20)\d{2}\b/g, '')
+    .replace(/\bS\d{1,2}E\d{1,3}\b/gi, '')
+    .replace(/\bS\d{1,2}\b/gi, '')
+    .replace(/第[一二三四五六七八九十0-9]+季/g, '')
+    .replace(/第\s*\d+\s*[-~至]\s*\d+\s*集/g, '')
+    .replace(/\d+\s*[-~至]\s*\d+\s*季/g, '')
+    .replace(/\d+\s*季/g, '')
+    .replace(/\d+\s*[-~至]\s*\d+\s*集/g, '')
+    .replace(/第?\d+\s*集/g, '')
+    .replace(/\b\d+\s*[-~至]\s*\d+\b$/g, '')
+    .replace(/(?<=[\u4e00-\u9fa5])\s*\d{1,2}$/g, '')
+    .replace(/^([\u4e00-\u9fa5]{2,20})\s+[A-Za-z][A-Za-z0-9 .'\-]{1,48}$/g, '$1')
+    .replace(/([\u4e00-\u9fa5])\s+[a-z]{2,6}$/g, '$1')
+    .replace(/([\u4e00-\u9fa5])\s+[A-Za-z][A-Za-z0-9 .'\-]{1,48}$/g, '$1')
+    .replace(/\b(?:4k|8k)(?:hdr)?(?:\d+fps)?\b/gi, '')
+    .replace(/\b(?:1080p|2160p|720p|web[-\s]?dl|hdr\d*|ddp|atmos|remux)\b/gi, '')
+    .replace(/[^\p{L}\p{N}\u4e00-\u9fa5\s]+/gu, ' ')
+    .replace(/[._]+/g, ' ')
+    .replace(/[\s:：\-–—,，;；]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  title = normalizeLatestKnownTitle(title, seasonSuffix);
+
+  const repeatedTitle = title.match(/^(.{2,20})\s+\1(?:\s|$)/);
+  if (repeatedTitle) title = repeatedTitle[1].trim();
+
+  const compactTitle = title.replace(/\s+/g, '');
+  const repeatedCompact = compactTitle.match(/^(.{2,12})(?:探索季|探案季)?\1\d{0,2}$/);
+  if (repeatedCompact) title = repeatedCompact[1];
+  else if (/^[\u4e00-\u9fa5\s]{2,18}$/.test(title)) title = compactTitle;
+
+  if (seasonSuffix && title && !title.endsWith(seasonSuffix)) {
+    title = `${title}${seasonSuffix}`;
+  }
+
+  return title || '未命名资源';
+}
+
+function normalizeLatestGroupKey(title) {
+  const value = String(title || '').replace(/第\s*([一二两三四五六七八九十\d]{1,4})\s*季/g, (_, season) => {
+    const numericSeason = chineseSeasonToNumber(season);
+    return numericSeason ? numericSeason : season;
+  });
+  return value
+    .toLowerCase()
+    .replace(/[\s"'“”‘’《》【】\[\]（）(){}<>:：,，.。!！?？\-–—_·•|｜/\\]+/g, '')
+    .trim() || 'untitled';
+}
+
+function normalizeLatestPosterPath(cover) {
+  const value = String(cover || '').trim();
+  if (!value) return '';
+  if (/^https?:\/\//i.test(value)) return value;
+  return value.replace(/^\/+/, '');
+}
+
+function addLatestTitleKeyAliases(keys, title) {
+  const value = cleanLatestText(title);
+  const key = normalizeLatestGroupKey(value);
+  if (key) keys.add(key);
+  if (/\d{1,2}$/.test(value)) {
+    const noSeason = value.replace(/\d{1,2}$/g, '').trim();
+    const noSeasonKey = normalizeLatestGroupKey(noSeason);
+    if (noSeasonKey) keys.add(noSeasonKey);
+  }
+  if (/^大侦探\d+$/.test(value)) keys.add(normalizeLatestGroupKey('明星大侦探'));
+  if (/^明星大侦探\s*$/.test(value)) keys.add(normalizeLatestGroupKey('大侦探'));
+}
+
+function getLatestTitleKeys(title) {
+  const keys = new Set();
+  addLatestTitleKeyAliases(keys, title);
+  return Array.from(keys).filter(Boolean);
+}
+
+function addLatestPosterEntry(index, item) {
+  if (!item || typeof item !== 'object') return;
+  const name = String(item.name || item.title || '').trim();
+  const poster = normalizeLatestPosterPath(item.cover || item.poster || item.src || item.image || '');
+  if (!name || !poster) return;
+  getLatestTitleKeys(name).forEach((key) => {
+    if (key && !index.has(key)) index.set(key, poster);
+  });
+}
+
+function addLatestDoubanRankingEntry(index, item, category) {
+  if (!item || typeof item !== 'object') return;
+  const name = cleanLatestText(item.name || item.title || '');
+  const poster = normalizeLatestPosterPath(item.cover || item.poster || item.src || item.image || '');
+  if (!name || !poster) return;
+  const entry = { name, poster, category };
+  getLatestTitleKeys(name).forEach((key) => {
+    if (key && !index.has(key)) index.set(key, entry);
+  });
+}
+
+function collectLatestDoubanRankingEntries(payload, index) {
+  const douban = payload && payload.douban && typeof payload.douban === 'object' ? payload.douban : {};
+  [
+    ['movie', douban.movie && douban.movie['综合']],
+    ['tv', douban.tv && douban.tv['综合']],
+    ['show', douban.show && douban.show['综合']],
+  ].forEach(([category, list]) => {
+    (Array.isArray(list) ? list : []).forEach((item) => addLatestDoubanRankingEntry(index, item, category));
+  });
+}
+
+function collectLatestPosterEntries(value, index) {
+  if (Array.isArray(value)) {
+    value.forEach((item) => collectLatestPosterEntries(item, index));
+    return;
+  }
+  if (!value || typeof value !== 'object') return;
+
+  addLatestPosterEntry(index, value);
+  Object.values(value).forEach((child) => collectLatestPosterEntries(child, index));
+}
+
+function loadLatestResourceDataFiles(onPayload) {
+  LATEST_RESOURCES_POSTER_DATA_PATHS.forEach((filePath) => {
+    try {
+      if (!filePath || !fs.existsSync(filePath)) return;
+      const parsed = JSON.parse(fs.readFileSync(filePath, 'utf8'));
+      onPayload(parsed);
+      const pointedFile = parsed && typeof parsed === 'object' ? String(parsed.file || '').trim() : '';
+      if (pointedFile && !path.isAbsolute(pointedFile)) {
+        const pointedPath = path.join(path.dirname(filePath), pointedFile);
+        if (fs.existsSync(pointedPath)) {
+          onPayload(JSON.parse(fs.readFileSync(pointedPath, 'utf8')));
+        }
+      }
+    } catch (_) {}
+  });
+}
+
+function loadLatestPosterIndex() {
+  if (latestPosterIndex) return latestPosterIndex;
+  const index = new Map();
+  loadLatestResourceDataFiles((payload) => collectLatestPosterEntries(payload, index));
+  latestPosterIndex = index;
+  return latestPosterIndex;
+}
+
+function loadLatestDoubanRankingIndex() {
+  if (latestDoubanRankingIndex) return latestDoubanRankingIndex;
+  const index = new Map();
+  loadLatestResourceDataFiles((payload) => collectLatestDoubanRankingEntries(payload, index));
+  latestDoubanRankingIndex = index;
+  return latestDoubanRankingIndex;
+}
+
+function findLatestPoster(title) {
+  const index = loadLatestPosterIndex();
+  for (const key of getLatestTitleKeys(title)) {
+    const hit = index.get(key);
+    if (hit) return hit;
+  }
+  return '';
+}
+
+function findLatestDoubanRanking(title) {
+  const index = loadLatestDoubanRankingIndex();
+  for (const key of getLatestTitleKeys(title)) {
+    const hit = index.get(key);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+function isLatestFirstSeasonEpisodeTitle(item, title) {
+  if (!/[\u4e00-\u9fa5]1$/.test(String(title || ''))) return false;
+  const note = cleanLatestText(item && item.note);
+  return /\bS0?1(?:E\d{1,3})?\b/i.test(note) || /第\s*(?:一|1)\s*季/.test(note);
+}
+
+function normalizeLatestResourceItem(item, seenAt, releaseYear) {
+  return {
+    drive_type: item.drive_type || '',
+    url: item.url || '',
+    password: sanitizeLatestPassword(item.password),
+    note: item.note || '未命名资源',
+    source: item.source || 'unknown',
+    datetime: item.datetime || '',
+    first_seen_at: item.first_seen_at || '',
+    last_seen_at: item.last_seen_at || '',
+    seen_at: seenAt || '',
+    release_year: releaseYear || 0,
+  };
+}
+
+function isLatestMediaResource(item) {
+  const rawNote = String(item?.note || '').trim();
+  const text = `${rawNote} ${item?.source || ''}`.toLowerCase();
+  if (!rawNote) return false;
+
+  const excluded = [
+    /短剧|微短剧|爽剧|短視劇|短视频剧|小程序剧/,
+    /(?:电影|剧集|动漫|影视|热门影视剧).*合集\s*\d{6,8}/,
+    /(?:更新目录|资源目录|每日更新|日更目录)\s*\d*/,
+    /资源描述[:：]\s*\d{4}-\d{2}-\d{2}[\s\S]{0,160}(?:爽感|高密度冲突|命运转向|突发变故|复杂局势)/,
+    /资源标题[:：][\s\S]{0,80}[（(]\s*\d{1,3}\s*集\s*[）)]/,
+    /电子书|電子書|图书|圖書|书籍|書籍|小说|小說|网文|網文|有声书|有聲書|广播剧|廣播劇/,
+    /\b(?:epub|mobi|azw3|kindle|pdf|txt)\b/i,
+    /漫画|漫畫|韩漫|韓漫|国漫漫画|日漫漫画/,
+    /软件|軟件|app合集|apk|ipa|破解|绿色版|安装包|工具包|插件|脚本/,
+    /游戏|遊戲|手游|端游|switch|ps4|ps5|xbox|steam/,
+    /课程|課程|教程|教学|教學|讲座|講座|资料|資料|素材|模板|尚硅谷/,
+    /音乐|音樂|专辑|專輯|flac|mp3|无损音乐|無損音樂/,
+  ];
+
+  return !excluded.some((pattern) => pattern.test(text));
+}
+
+function buildLatestResourceGroups(items) {
+  const groupMap = new Map();
+  (Array.isArray(items) ? items : []).forEach((item) => {
+    const rawTitle = extractLatestWorkTitle(item.note);
+    if (!rawTitle || rawTitle === '未命名资源') return;
+    let ranking = findLatestDoubanRanking(rawTitle);
+    let title = ranking ? ranking.name : rawTitle;
+    let poster = (ranking && ranking.poster) || findLatestPoster(rawTitle) || findLatestPoster(title);
+    if (!ranking && isLatestFirstSeasonEpisodeTitle(item, title)) {
+      const baseTitle = title.replace(/1$/g, '').trim();
+      const baseRanking = findLatestDoubanRanking(baseTitle);
+      const basePoster = (baseRanking && baseRanking.poster) || findLatestPoster(baseTitle);
+      if (baseRanking || basePoster) {
+        ranking = baseRanking;
+        title = baseRanking ? baseRanking.name : baseTitle;
+        poster = (baseRanking && baseRanking.poster) || basePoster;
+      }
+    }
+    if (LATEST_RESOURCES_REQUIRE_POSTER && !poster) return;
+    const key = normalizeLatestGroupKey(title);
+    const seenTs = Date.parse(item.seen_at || item.first_seen_at || item.datetime || '') || 0;
+    const driveType = String(item.drive_type || '').trim();
+    const prev = groupMap.get(key) || {
+      id: key,
+      title,
+      poster,
+      rank_category: ranking ? ranking.category : '',
+      share_count: 0,
+      drive_counts: {},
+      drive_types: [],
+      latest_seen_at: '',
+      latest_seen_ts: 0,
+      items: [],
+    };
+
+    prev.share_count += 1;
+    if (driveType) {
+      prev.drive_counts[driveType] = (prev.drive_counts[driveType] || 0) + 1;
+      if (!prev.drive_types.includes(driveType)) prev.drive_types.push(driveType);
+    }
+    if (seenTs > prev.latest_seen_ts) {
+      prev.latest_seen_ts = seenTs;
+      prev.latest_seen_at = item.seen_at || item.first_seen_at || item.datetime || '';
+    }
+    prev.items.push(item);
+    groupMap.set(key, prev);
+  });
+
+  return Array.from(groupMap.values())
+    .map((group) => ({
+      ...group,
+      drive_types: group.drive_types.sort((a, b) => String(a).localeCompare(String(b))),
+      items: group.items.sort((a, b) => {
+        const at = Date.parse(a.seen_at || a.first_seen_at || a.datetime || '') || 0;
+        const bt = Date.parse(b.seen_at || b.first_seen_at || b.datetime || '') || 0;
+        return bt - at;
+      }),
+    }))
+    .sort((a, b) => b.latest_seen_ts - a.latest_seen_ts)
+    .map(({ latest_seen_ts, ...group }) => group);
+}
+
+function getLatestResources({ dateKey, limit, cloudTypes }) {
+  ensureLocalIndexLoaded();
+  const filters = Array.isArray(cloudTypes) && cloudTypes.length ? new Set(cloudTypes) : null;
+  const items = (Array.isArray(localIndex) ? localIndex : [])
+    .map((item) => {
+      const seenAt = getLatestResourceSeenAt(item);
+      return {
+        item,
+        seenAt,
+        seenTs: Date.parse(seenAt || '') || 0,
+        releaseYear: extractLatestReleaseYear(item && item.note),
+      };
+    })
+    .filter(({ item, seenAt, releaseYear }) => {
+      if (!item || !item.url || !item.drive_type) return false;
+      if (LATEST_RESOURCES_SOURCE && String(item.source || '') !== LATEST_RESOURCES_SOURCE) return false;
+      if (filters && !filters.has(item.drive_type)) return false;
+      if (!isLatestMediaResource(item)) return false;
+      if (releaseYear !== LATEST_RESOURCES_RELEASE_YEAR) return false;
+      if (!seenAt) return false;
+      return dateKeyInTimeZone(seenAt, LATEST_RESOURCES_TIMEZONE) === dateKey;
+    })
+    .sort((a, b) => b.seenTs - a.seenTs)
+    .map(({ item, seenAt, releaseYear }) => normalizeLatestResourceItem(item, seenAt, releaseYear));
+  const groups = buildLatestResourceGroups(items);
+  const groupedItems = groups.flatMap((group) => group.items || []);
+
+  return {
+    total: groups.length,
+    total_items: groupedItems.length,
+    total_groups: groups.length,
+    groups: groups.slice(0, limit),
+    items: groupedItems.slice(0, limit),
+  };
 }
 
 async function fetchJson(url, timeoutMs = 15000) {
@@ -3444,6 +3975,47 @@ async function handleSearch(req, res) {
   }
 }
 
+function handleLatestResources(req, res) {
+  try {
+    const incoming = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const dateKey = normalizeDateParam(incoming.searchParams.get('date'));
+    const limit = parsePositiveInt(
+      incoming.searchParams.get('limit'),
+      LATEST_RESOURCES_DEFAULT_LIMIT,
+      1,
+      200,
+    );
+    const cloudTypes = parseCloudTypes(incoming.searchParams);
+    const latest = getLatestResources({ dateKey, limit, cloudTypes });
+
+    writeJson(res, 200, {
+      code: 0,
+      message: 'success',
+      data: {
+        total: latest.total,
+        total_items: latest.total_items,
+        total_groups: latest.total_groups,
+        groups: latest.groups,
+        items: latest.items,
+        meta: {
+          date: dateKey,
+          timezone: LATEST_RESOURCES_TIMEZONE,
+          source: LATEST_RESOURCES_SOURCE,
+          limit,
+          cloud_types: cloudTypes,
+          local_index_path: LOCAL_INDEX_PATH,
+          local_index_updated_at: localIndexUpdatedAt,
+        },
+      },
+    });
+  } catch (err) {
+    writeJson(res, 502, {
+      code: 502,
+      message: `今日新增资源读取失败: ${String(err && err.message ? err.message : err)}`,
+    });
+  }
+}
+
 function handleVisit(req, res) {
   if (req.method === 'OPTIONS') {
     writeNoContent(res);
@@ -3507,6 +4079,16 @@ const server = http.createServer(async (req, res) => {
       return;
     }
     await handleSearch(req, res);
+    return;
+  }
+
+  if (pathname === '/api/latest-resources') {
+    const clientIp = getClientIp(req);
+    if (!checkRateLimit(clientIp, 'latest_resources', RATE_LIMIT_SEARCH_RPM)) {
+      writeJson(res, 429, { code: 429, message: '请求过于频繁，请稍后再试' });
+      return;
+    }
+    handleLatestResources(req, res);
     return;
   }
 

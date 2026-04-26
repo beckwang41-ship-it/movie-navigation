@@ -54,7 +54,7 @@ function detectDriveType(url) {
   if (/https?:\/\/cloud\.189\.cn\/t\//i.test(target)) return 'tianyi';
   if (/https?:\/\/(?:drive\.)?uc\.cn\/s\//i.test(target)) return 'uc';
   if (/https?:\/\/caiyun\.139\.com\//i.test(target)) return 'mobile';
-  if (/https?:\/\/115\.com\/s\//i.test(target)) return '115';
+  if (/https?:\/\/(?:115(?:cdn)?\.com)\/s\//i.test(target)) return '115';
   if (/https?:\/\/pan\.xunlei\.com\/s\//i.test(target)) return 'xunlei';
   if (/https?:\/\/(?:www\.)?123(?:684)?pan\.com\/s\//i.test(target)) return '123';
   if (/https?:\/\/(?:www\.)?mypikpak\.com\/s\//i.test(target)) return 'pikpak';

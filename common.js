@@ -126,6 +126,536 @@ function getPanSearchPath() {
     return base.endsWith('/api') ? `${base}/search` : `${base}/api/search`;
 }
 
+function getLatestResourcesEndpoint(limit = 60) {
+    const baseRaw = (window.PAN_SEARCH_API_BASE || safeGetStorage('pan_search_api_base') || '/api').trim();
+    const base = baseRaw.replace(/\/+$/, '');
+    const latestPath = base.endsWith('/api') ? `${base}/latest-resources` : `${base}/api/latest-resources`;
+    const params = new URLSearchParams({ range: 'today', limit: String(limit) });
+    return `${latestPath}?${params.toString()}`;
+}
+
+function initLatestPanResources() {
+    const section = document.getElementById('latest-pan-resources');
+    const summaryNode = document.getElementById('latest-pan-summary');
+    const listNode = document.getElementById('latest-pan-list');
+    const moreBtn = document.getElementById('latest-pan-more');
+    const detailModal = document.getElementById('latest-pan-detail-modal');
+    const detailBackdrop = document.getElementById('latest-pan-detail-backdrop');
+    const detailClose = document.getElementById('latest-pan-detail-close');
+    const detailTitle = document.getElementById('latest-pan-detail-title');
+    const detailSummary = document.getElementById('latest-pan-detail-summary');
+    const detailFilters = document.getElementById('latest-pan-detail-filters');
+    const detailList = document.getElementById('latest-pan-detail-list');
+    if (!section || !summaryNode || !listNode || !moreBtn) return;
+
+    const DRIVE_LABELS = {
+        baidu: '百度网盘',
+        aliyun: '阿里云盘',
+        quark: '夸克网盘',
+        tianyi: '天翼云盘',
+        uc: 'UC网盘',
+        xunlei: '迅雷网盘',
+        '115': '115网盘',
+        '123': '123网盘',
+        mobile: '移动云盘',
+        pikpak: 'PikPak',
+        magnet: '磁力',
+        ed2k: '电驴'
+    };
+    const INITIAL_COUNT = 12;
+    let allGroups = [];
+    let expanded = false;
+    let activeGroup = null;
+    let activeDriveType = 'all';
+
+    const getDriveLabel = (type) => DRIVE_LABELS[String(type || '').trim().toLowerCase()] || '网盘资源';
+    const formatTime = (raw) => {
+        const dt = new Date(raw || '');
+        if (Number.isNaN(dt.getTime())) return '今日';
+        return `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+    };
+    const formatSource = (source) => {
+        const raw = String(source || '').trim();
+        if (raw.startsWith('tg:')) return 'TG';
+        if (raw.startsWith('plugin:')) return '插件';
+        return raw || '索引';
+    };
+    const truncate = (text, max = 52) => {
+        const value = String(text || '').replace(/\s+/g, ' ').trim();
+        if (!value) return '未命名资源';
+        return value.length > max ? `${value.slice(0, max)}…` : value;
+    };
+    const cleanPassword = (password) => {
+        const value = String(password || '').trim();
+        return /^word$/i.test(value) ? '' : value;
+    };
+    const cleanLatestText = (value) => String(value || '')
+        .replace(/&(?:lrm|rlm);?/gi, ' ')
+        .replace(/[\u200e\u200f\u202a-\u202e]/g, ' ')
+        .replace(/\b(?:lrm|rlm)\b/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    const chineseSeasonToNumber = (value) => {
+        const raw = String(value || '').trim();
+        if (/^\d+$/.test(raw)) return String(Number(raw));
+        const digits = { 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 };
+        if (raw === '十') return '10';
+        const tenMatch = raw.match(/^([一二两三四五六七八九])?十([一二两三四五六七八九])?$/);
+        if (tenMatch) {
+            const tens = tenMatch[1] ? digits[tenMatch[1]] : 1;
+            const ones = tenMatch[2] ? digits[tenMatch[2]] : 0;
+            return String(tens * 10 + ones);
+        }
+        if (raw.length === 1 && digits[raw]) return String(digits[raw]);
+        return '';
+    };
+    const extractFallbackSeasonSuffix = (text) => {
+        const value = cleanLatestText(text);
+        const special = value.match(/(?:探索季|探案季|特别季|番外季|先导季)/);
+        if (special) return special[0];
+        const cnSeason = value.match(/第\s*([一二两三四五六七八九十\d]{1,4})\s*季/);
+        if (cnSeason) return chineseSeasonToNumber(cnSeason[1]);
+        const trailingSeason = value.match(/[\u4e00-\u9fa5]\s*(\d{1,2})(?!\.\d)(?=\s*(?:$|[【\[\(（]|全|更|已|。|,|，))/);
+        return trailingSeason ? String(Number(trailingSeason[1])) : '';
+    };
+    const normalizeKnownLatestTitle = (title, seasonSuffix) => {
+        const value = cleanLatestText(title);
+        if (/(?:^|\s)(?:明星)?大侦探/.test(value)) {
+            const season = value.match(/(?:明星)?大侦探\s*(\d{1,2})/);
+            return `大侦探${season ? String(Number(season[1])) : (seasonSuffix || '')}`;
+        }
+        return value;
+    };
+    const normalizeFallbackTitle = (note) => {
+        let title = cleanLatestText(note);
+        title = title
+            .replace(/^[^\p{L}\p{N}\u4e00-\u9fa5]+/u, '')
+            .replace(/^(?:名称|片名|剧名|动画|动漫|电影|电视剧|资源标题|资源名称|资源描述)\s*[:：|｜]\s*/i, '')
+            .replace(/^(?:【|\[)?\s*(?:电视剧|电影|动漫|动画|纪录片|国剧|国产剧|欧美剧|美剧|韩剧|日剧|剧集)\s*(?:】|\])?\s*[:：|｜]?\s*/i, '')
+            .replace(/^(?:名称|片名|剧名|资源标题|资源名称)\s+/i, '')
+            .replace(/^[A-Z]\s+(?=[\u4e00-\u9fa5])/i, '');
+        title = cleanLatestText(title);
+        const seasonSuffix = extractFallbackSeasonSuffix(title);
+        const bracketMatches = /^[\[【]/.test(title.trim())
+            ? Array.from(title.matchAll(/[\[【]\s*([^\]】]{1,60})\s*[\]】]/g))
+            : [];
+        const bracketTitle = bracketMatches
+            .map((match) => String(match[1] || '').replace(/\s+/g, '').trim())
+            .find((candidate) => {
+                if (!candidate || !/[\u4e00-\u9fa5]/.test(candidate)) return false;
+                return !/^(?:欧美剧|国产剧|国剧|电视剧|电影|动漫|动画|韩剧|日剧|美剧|英剧|更\d*集|更新\d*集|更至\d*集|全?\d+.*|英语中字|中字|内封|4k|hdr|web|bd|blu|remux|\d+(?:\.\d+)?g)$/i.test(candidate);
+            });
+        if (bracketTitle) title = bracketTitle;
+        title = title
+            .split(/\s*[.。]?\s*(?:描述|简介|导演|主演|上映|更新|豆瓣|TMDB\s*ID|评分|类型|地区|语言)\s*[:：]/i)[0]
+            .split(/\s(?:WEB|BluRay|BD|HD|UHD|HDR|REMUX|DV|DDP|Atmos|TMDB|评分|类型|主演|导演)\b/i)[0]
+            .split(/\s+(?=(?:4k|8k|1080p|2160p|720p|blu|remux|sdr|hdr|dv|内封|内嵌|外挂|中字|中文字幕|简中|高码率))/i)[0]
+            .split(/[|｜]/)[0]
+            .split(/\s*\/\s*/)[0]
+            .split(/\s[-–—]\s/)[0]
+            .split(/[【\[]/)[0]
+            .replace(/^(?:电视剧|电影|动漫|动画|纪录片|国剧|国产剧|欧美剧|美剧|韩剧|日剧|剧集)\s+/i, '')
+            .replace(/名称\s+/i, '')
+            .replace(/&(?:lrm|rlm);?/gi, ' ')
+            .replace(/[\u200e\u200f\u202a-\u202e]/g, ' ')
+            .replace(/(?:探索季|探案季|特别季|番外季|先导季)$/g, '')
+            .replace(/[（(][^）)]*(?:季合集|合集)[^）)]*[）)]/gi, '')
+            .replace(/[（(]\s*(?:19|20)\d{2}\s*[）)]/g, '')
+            .replace(/\bS\d{1,2}E\d{1,3}\b/gi, '')
+            .replace(/第[一二三四五六七八九十0-9]+季/g, '')
+            .replace(/第\s*\d+\s*[-~至]\s*\d+\s*集/g, '')
+            .replace(/\d+\s*[-~至]\s*\d+\s*季/g, '')
+            .replace(/\d+\s*季/g, '')
+            .replace(/\d+\s*[-~至]\s*\d+\s*集/g, '')
+            .replace(/第?\d+\s*集/g, '')
+            .replace(/\b\d+\s*[-~至]\s*\d+\b$/g, '')
+            .replace(/(?<=[\u4e00-\u9fa5])\s*\d{1,2}$/g, '')
+            .replace(/^([\u4e00-\u9fa5]{2,20})\s+[A-Za-z][A-Za-z0-9 .'\-]{1,48}$/g, '$1')
+            .replace(/([\u4e00-\u9fa5])\s+[a-z]{2,6}$/g, '$1')
+            .replace(/([\u4e00-\u9fa5])\s+[A-Za-z][A-Za-z0-9 .'\-]{1,48}$/g, '$1')
+            .replace(/\b(?:4k|8k)(?:hdr)?(?:\d+fps)?\b/gi, '')
+            .replace(/\b(?:4k|8k|1080p|2160p|720p)\b/gi, '')
+            .replace(/[^\p{L}\p{N}\u4e00-\u9fa5\s]+/gu, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        title = normalizeKnownLatestTitle(title, seasonSuffix);
+        const leadingChineseAlias = title.match(/^([\u4e00-\u9fa5]{2,12})\s+[\u4e00-\u9fa5]{2,16}之\1/);
+        if (leadingChineseAlias) title = leadingChineseAlias[1];
+        const latinChineseAlias = title.match(/^[A-Za-z][A-Za-z0-9 .'\-]{1,48}\s+([\u4e00-\u9fa5][\u4e00-\u9fa5\s]{1,30})/);
+        if (latinChineseAlias) title = latinChineseAlias[1].replace(/\s+/g, '');
+        const compactTitle = title.replace(/\s+/g, '');
+        const repeatedCompact = compactTitle.match(/^(.{2,12})(?:探索季|探案季)?\1\d{0,2}$/);
+        if (repeatedCompact) title = repeatedCompact[1];
+        else if (/^[\u4e00-\u9fa5\s]{2,18}$/.test(title)) title = compactTitle;
+        if (seasonSuffix && title && !title.endsWith(seasonSuffix)) {
+            title = `${title}${seasonSuffix}`;
+        }
+        return title || '未命名资源';
+    };
+    const isDisplayableLatestGroup = (group) => {
+        const title = String(group && group.title || '').trim();
+        if (!title || /^(?:未命名资源|电视剧|电影|动漫|动画|剧集|国剧|国产剧)$/i.test(title)) return false;
+        if (/(?:电影|剧集|动漫|影视|热门影视剧).*合集\s*\d{6,8}/.test(title)) return false;
+        return true;
+    };
+    const normalizeGroupKey = (title) => String(title || '')
+        .toLowerCase()
+        .replace(/[\s"'“”‘’《》【】\[\]（）(){}<>:：,，.。!！?？\-–—_·•|｜/\\]+/g, '')
+        .trim() || 'untitled';
+    const normalizeGroup = (group) => {
+        const items = Array.isArray(group.items) ? group.items.map((item) => ({
+            ...item,
+            password: cleanPassword(item.password)
+        })) : [];
+        const driveCounts = group.drive_counts && typeof group.drive_counts === 'object' ? group.drive_counts : {};
+        return {
+            id: group.id || normalizeGroupKey(group.title || ''),
+            title: group.title || normalizeFallbackTitle(items[0] && items[0].note),
+            poster: group.poster || group.cover || '',
+            share_count: Number(group.share_count || items.length) || 0,
+            drive_counts: driveCounts,
+            drive_types: Array.isArray(group.drive_types) ? group.drive_types : Object.keys(driveCounts),
+            latest_seen_at: group.latest_seen_at || (items[0] && (items[0].seen_at || items[0].datetime)) || '',
+            items
+        };
+    };
+    const buildGroupsFromItems = (items) => {
+        const map = new Map();
+        (Array.isArray(items) ? items : []).forEach((rawItem) => {
+            if (!rawItem || !rawItem.url) return;
+            const item = { ...rawItem, password: cleanPassword(rawItem.password) };
+            const title = normalizeFallbackTitle(item.note);
+            const key = normalizeGroupKey(title);
+            const group = map.get(key) || {
+                id: key,
+                title,
+                share_count: 0,
+                drive_counts: {},
+                drive_types: [],
+                latest_seen_at: '',
+                items: []
+            };
+            const driveType = String(item.drive_type || '').trim();
+            group.share_count += 1;
+            if (driveType) {
+                group.drive_counts[driveType] = (group.drive_counts[driveType] || 0) + 1;
+                if (!group.drive_types.includes(driveType)) group.drive_types.push(driveType);
+            }
+            const seenAt = item.seen_at || item.first_seen_at || item.datetime || '';
+            if (!group.latest_seen_at || Date.parse(seenAt || '') > Date.parse(group.latest_seen_at || '')) {
+                group.latest_seen_at = seenAt;
+            }
+            group.items.push(item);
+            map.set(key, group);
+        });
+        return Array.from(map.values()).sort((a, b) => Date.parse(b.latest_seen_at || '') - Date.parse(a.latest_seen_at || ''));
+    };
+    const buildPosterLookup = (payload) => {
+        const map = new Map();
+        const visit = (value) => {
+            if (Array.isArray(value)) {
+                value.forEach(visit);
+                return;
+            }
+            if (!value || typeof value !== 'object') return;
+            const name = String(value.name || value.title || '').trim();
+            const cover = String(value.cover || value.poster || value.src || value.image || '').trim();
+            if (name && cover) {
+                const key = normalizeGroupKey(name);
+                if (key && !map.has(key)) map.set(key, cover);
+            }
+            Object.values(value).forEach(visit);
+        };
+        visit(payload);
+        return map;
+    };
+    const attachPoster = (group, posterLookup) => {
+        if (!group) return group;
+        if (group.poster) return group;
+        const poster = posterLookup && posterLookup.get(normalizeGroupKey(group.title));
+        return poster ? { ...group, poster } : group;
+    };
+    const getGeneratedPosterSources = (title) => {
+        const cleanTitle = cleanLatestText(title).replace(/\s+/g, '');
+        if (!cleanTitle) return [];
+        const names = [cleanTitle];
+        if (/^大侦探\d+$/.test(cleanTitle)) names.push('明星大侦探');
+        const sources = [];
+        names.forEach((name) => {
+            ['douban', 'tmdb', 'maoyan'].forEach((provider) => {
+                sources.push(`posters/${name}_${provider}.webp`);
+                sources.push(`posters/${name}_${provider}.jpg`);
+            });
+        });
+        return Array.from(new Set(sources));
+    };
+
+    const renderEmpty = (text, isError = false) => {
+        listNode.innerHTML = '';
+        const empty = document.createElement('div');
+        empty.className = isError ? 'latest-pan-empty is-error' : 'latest-pan-empty';
+        empty.textContent = text;
+        listNode.appendChild(empty);
+        moreBtn.hidden = true;
+    };
+
+    const renderDetailItems = () => {
+        if (!activeGroup || !detailList) return;
+        detailList.innerHTML = '';
+        const items = activeDriveType === 'all'
+            ? activeGroup.items
+            : activeGroup.items.filter((item) => String(item.drive_type || '') === activeDriveType);
+
+        if (!items.length) {
+            const empty = document.createElement('div');
+            empty.className = 'latest-pan-detail-empty';
+            empty.textContent = '这个网盘暂时没有可展示的分享';
+            detailList.appendChild(empty);
+            return;
+        }
+
+        items.forEach((item) => {
+            const row = document.createElement('article');
+            row.className = 'latest-pan-detail-item';
+
+            const meta = document.createElement('div');
+            meta.className = 'latest-pan-detail-meta';
+
+            const type = document.createElement('span');
+            type.className = 'latest-pan-type';
+            type.textContent = getDriveLabel(item.drive_type);
+
+            const time = document.createElement('span');
+            time.className = 'latest-pan-time';
+            time.textContent = formatTime(item.seen_at || item.first_seen_at || item.datetime);
+
+            const source = document.createElement('span');
+            source.className = 'latest-pan-source';
+            source.textContent = formatSource(item.source);
+
+            const title = document.createElement('h4');
+            title.className = 'latest-pan-detail-item-title';
+            title.textContent = truncate(item.note, 86);
+            title.title = item.note || '未命名资源';
+
+            const footer = document.createElement('div');
+            footer.className = 'latest-pan-detail-footer';
+
+            const password = document.createElement('span');
+            password.className = 'latest-pan-password';
+            password.textContent = `提取码：${cleanPassword(item.password) || '无'}`;
+
+            const link = document.createElement('a');
+            link.className = 'latest-pan-link';
+            link.href = item.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.textContent = '打开';
+            link.title = item.url;
+
+            meta.appendChild(type);
+            meta.appendChild(time);
+            meta.appendChild(source);
+            footer.appendChild(password);
+            footer.appendChild(link);
+            row.appendChild(meta);
+            row.appendChild(title);
+            row.appendChild(footer);
+            detailList.appendChild(row);
+        });
+    };
+
+    const renderDetailFilters = () => {
+        if (!activeGroup || !detailFilters) return;
+        detailFilters.innerHTML = '';
+        const options = [
+            ['all', `全部 ${activeGroup.share_count || activeGroup.items.length}`],
+            ...Object.entries(activeGroup.drive_counts || {})
+                .sort((a, b) => b[1] - a[1])
+                .map(([driveType, count]) => [driveType, `${getDriveLabel(driveType)} ${count}`])
+        ];
+
+        options.forEach(([driveType, label]) => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = driveType === activeDriveType ? 'latest-pan-detail-filter is-active' : 'latest-pan-detail-filter';
+            button.textContent = label;
+            button.addEventListener('click', () => {
+                activeDriveType = driveType;
+                renderDetailFilters();
+                renderDetailItems();
+            });
+            detailFilters.appendChild(button);
+        });
+    };
+
+    const closeDetail = () => {
+        if (!detailModal) return;
+        detailModal.hidden = true;
+        document.body.classList.remove('latest-pan-detail-open');
+        activeGroup = null;
+        activeDriveType = 'all';
+    };
+
+    const openDetail = (group) => {
+        if (!detailModal || !detailTitle || !detailSummary || !detailFilters || !detailList) return;
+        activeGroup = group;
+        activeDriveType = 'all';
+        detailTitle.textContent = group.title || '资源详情';
+        const driveCount = Object.keys(group.drive_counts || {}).length;
+        detailSummary.textContent = `今天新增 ${group.share_count || group.items.length} 个分享，覆盖 ${driveCount || 1} 个网盘`;
+        renderDetailFilters();
+        renderDetailItems();
+        detailModal.hidden = false;
+        document.body.classList.add('latest-pan-detail-open');
+    };
+
+    const render = () => {
+        listNode.innerHTML = '';
+        const visibleGroups = expanded ? allGroups : allGroups.slice(0, INITIAL_COUNT);
+        visibleGroups.forEach((group) => {
+            const card = document.createElement('article');
+            card.className = 'latest-pan-card';
+            card.setAttribute('role', 'button');
+            card.setAttribute('tabindex', '0');
+            card.setAttribute('aria-label', `查看 ${group.title} 的网盘分享`);
+
+            const poster = document.createElement('div');
+            poster.className = 'latest-pan-poster';
+            const renderPosterFallback = () => {
+                poster.innerHTML = '';
+                const fallback = document.createElement('div');
+                fallback.className = 'latest-pan-poster-fallback';
+                fallback.textContent = truncate(group.title, 6);
+                poster.appendChild(fallback);
+            };
+            if (group.poster) {
+                const img = document.createElement('img');
+                img.alt = `${group.title || '作品'}海报`;
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                applyImageSourceChain(
+                    img,
+                    [
+                        ...resolveRankingCover(group.poster, { includeGlobalFallback: false }),
+                        ...getGeneratedPosterSources(group.title)
+                    ],
+                    { onExhausted: renderPosterFallback }
+                );
+                poster.appendChild(img);
+            } else {
+                const img = document.createElement('img');
+                img.alt = `${group.title || '作品'}海报`;
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                applyImageSourceChain(
+                    img,
+                    getGeneratedPosterSources(group.title),
+                    { onExhausted: renderPosterFallback }
+                );
+                if (img.getAttribute('src')) poster.appendChild(img);
+                else renderPosterFallback();
+            }
+
+            const body = document.createElement('div');
+            body.className = 'latest-pan-card-body';
+
+            const title = document.createElement('h3');
+            title.className = 'latest-pan-card-title';
+            title.textContent = truncate(group.title, 34);
+
+            const meta = document.createElement('div');
+            meta.className = 'latest-pan-card-meta latest-pan-card-meta--group';
+
+            const share = document.createElement('span');
+            share.className = 'latest-pan-share-count';
+            share.textContent = `${group.share_count || group.items.length} 个分享`;
+
+            const drives = document.createElement('span');
+            drives.className = 'latest-pan-drive-count';
+            const driveCount = Object.keys(group.drive_counts || {}).length;
+            drives.textContent = `${driveCount || 1} 个网盘可选`;
+
+            const time = document.createElement('span');
+            time.className = 'latest-pan-time';
+            time.textContent = formatTime(group.latest_seen_at);
+
+            const footer = document.createElement('div');
+            footer.className = 'latest-pan-card-footer';
+
+            const hint = document.createElement('span');
+            hint.className = 'latest-pan-card-hint';
+            hint.textContent = '点击选择网盘';
+
+            const arrow = document.createElement('span');
+            arrow.className = 'latest-pan-card-arrow';
+            arrow.textContent = '›';
+
+            meta.appendChild(share);
+            meta.appendChild(drives);
+            meta.appendChild(time);
+            body.appendChild(title);
+            body.appendChild(meta);
+            footer.appendChild(hint);
+            footer.appendChild(arrow);
+            body.appendChild(footer);
+            card.appendChild(poster);
+            card.appendChild(body);
+            card.addEventListener('click', () => openDetail(group));
+            card.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openDetail(group);
+                }
+            });
+            listNode.appendChild(card);
+        });
+
+        moreBtn.hidden = allGroups.length <= INITIAL_COUNT;
+        moreBtn.textContent = expanded ? '收起今日新增' : `查看更多今日新增（${Math.max(0, allGroups.length - INITIAL_COUNT)}）`;
+    };
+
+    moreBtn.addEventListener('click', () => {
+        expanded = !expanded;
+        render();
+    });
+    if (detailBackdrop) detailBackdrop.addEventListener('click', closeDetail);
+    if (detailClose) detailClose.addEventListener('click', closeDetail);
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && detailModal && !detailModal.hidden) closeDetail();
+    });
+
+    (async () => {
+        try {
+            const resp = await fetch(getLatestResourcesEndpoint(60), { method: 'GET' });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const payload = await resp.json();
+            if (!payload || payload.code !== 0 || !payload.data) {
+                throw new Error(payload && payload.message ? payload.message : '响应格式错误');
+            }
+
+            allGroups = Array.isArray(payload.data.groups) && payload.data.groups.length
+                ? payload.data.groups.map(normalizeGroup)
+                : buildGroupsFromItems(payload.data.items);
+            const posterPayload = await fetchDailyRankingPayload().catch(() => null);
+            const posterLookup = posterPayload ? buildPosterLookup(posterPayload) : new Map();
+            allGroups = allGroups.map((group) => attachPoster(group, posterLookup));
+            allGroups = allGroups.filter(isDisplayableLatestGroup);
+            const totalGroups = allGroups.length;
+            const totalItems = allGroups.reduce((sum, group) => sum + (group.share_count || group.items.length), 0);
+            summaryNode.textContent = totalGroups > 0 ? `今天已整理 ${totalGroups} 个作品 · ${totalItems} 条分享` : '今天暂未发现新资源';
+            if (!allGroups.length) {
+                renderEmpty('今天暂未发现新资源，稍后自动同步后会出现在这里');
+                return;
+            }
+            render();
+        } catch (_) {
+            summaryNode.textContent = '今日新增暂时不可用';
+            renderEmpty('今日新增加载失败，请稍后刷新重试', true);
+        }
+    })();
+}
+
 function extractPanItems(searchData, selectedDriveTypes) {
     const merged = (searchData && searchData.merged_by_type) || {};
     const entries = [];
@@ -848,6 +1378,97 @@ async function initHomeCounts() {
         });
     } catch (_) {
         // Keep fallback static text when JSON is unavailable.
+    }
+}
+
+function normalizeExternalHref(href) {
+    try {
+        const url = new URL(href, window.location.href);
+        url.hash = '';
+        return url.href;
+    } catch (_) {
+        return String(href || '').split('#', 1)[0];
+    }
+}
+
+function getLinkHealthRecord(links, href) {
+    const normalized = normalizeExternalHref(href);
+    return links[normalized] || links[normalized.replace(/\/$/, '')] || null;
+}
+
+function normalizeLinkHealthStatus(record) {
+    if (!record) return null;
+    const rawStatus = String(record.status || '').toLowerCase();
+    if (record.ok === true || rawStatus === 'ok') {
+        return { key: 'ok', label: '最近可访问', className: 'is-ok' };
+    }
+    if (rawStatus === 'timeout' || rawStatus === 'warning' || rawStatus === 'suspect') {
+        return { key: 'warning', label: '近期异常', className: 'is-warning' };
+    }
+    return { key: 'down', label: '可能失效', className: 'is-down' };
+}
+
+function addLinkHealthBadge(card, status, record) {
+    const existing = card.querySelector('.resource-health');
+    if (existing) existing.remove();
+
+    const badge = document.createElement('div');
+    badge.className = `resource-health ${status.className}`;
+    badge.textContent = status.label;
+
+    const detailParts = [];
+    if (record.code) detailParts.push(`HTTP ${record.code}`);
+    if (record.note) detailParts.push(record.note);
+    if (detailParts.length) badge.title = detailParts.join(' · ');
+
+    const button = card.querySelector('.btn-visit');
+    if (button) {
+        card.insertBefore(badge, button);
+    } else {
+        card.appendChild(badge);
+    }
+}
+
+function attachLinkHealthGuard(button, status, record) {
+    if (status.key === 'ok' || button.dataset.linkHealthGuard === '1') return;
+    button.dataset.linkHealthGuard = '1';
+    button.addEventListener('click', (event) => {
+        const name = button.closest('.resource-card')?.querySelector('.resource-name')?.textContent?.trim() || '该站点';
+        const reason = record.note ? `\n检测结果：${record.note}` : '';
+        const shouldContinue = window.confirm(`${name} 最近检测异常，可能无法访问。${reason}\n\n是否继续打开？`);
+        if (!shouldContinue) {
+            event.preventDefault();
+            event.stopPropagation();
+        }
+    });
+}
+
+async function initLinkHealth() {
+    const buttons = Array.from(document.querySelectorAll('.resource-card .btn-visit[href^="http"]'));
+    if (!buttons.length) return;
+
+    try {
+        const resp = await fetch('data/link_health.json', { cache: 'no-store' });
+        if (!resp.ok) return;
+
+        const payload = await resp.json();
+        const links = payload && payload.links ? payload.links : {};
+
+        buttons.forEach((button) => {
+            const record = getLinkHealthRecord(links, button.getAttribute('href'));
+            const status = normalizeLinkHealthStatus(record);
+            if (!record || !status) return;
+
+            const card = button.closest('.resource-card');
+            if (!card) return;
+
+            card.dataset.linkHealth = status.key;
+            button.dataset.linkHealth = status.key;
+            addLinkHealthBadge(card, status, record);
+            attachLinkHealthGuard(button, status, record);
+        });
+    } catch (_) {
+        // Health data is an optional enhancement; pages should remain usable without it.
     }
 }
 
@@ -1584,8 +2205,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initBackToTop();
     initNavScrollState();
     initSubNavOverflowHint();
+    initLatestPanResources();
     initDailyRankings();
     initHomeCounts();
+    initLinkHealth();
     initCardObserver();
     initCardHoverEffect();
 });
